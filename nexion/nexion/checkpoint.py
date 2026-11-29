@@ -1,6 +1,8 @@
 """Experimental single-writer, offline checkpoint for adaptation and health.
 
-Only trusted local files: SHA-256 detects corruption, not malicious changes.
+Unkeyed SHA-256 detects corruption, not malicious changes. Optional HMAC
+authenticates state with a caller-provided secret; it does not encrypt state.
+Use a securely generated key kept outside the file and require it on every load.
 Callers must serialize access, supply the expected scope/policy/limit, and
 maintain any trusted anti-rollback watermark outside the checkpoint.
 """
@@ -19,6 +21,29 @@ MAX_BYTES = 1024 * 1024
 def _encode(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'),
                       allow_nan=False, ensure_ascii=True).encode('ascii')
+
+
+
+def _validate_key(auth_key):
+    if auth_key is not None and (type(auth_key) is not bytes or len(auth_key) < 32):
+        raise ValueError('auth_key must be at least 32 bytes or None')
+
+
+def _tag(state, auth_key):
+    raw = _encode(state)
+    if auth_key is None:
+        return 'sha256', hashlib.sha256(raw).hexdigest()
+    return 'hmac_sha256', hmac.new(auth_key, b'NEXION-checkpoint-v1\x00' + raw,
+                                  hashlib.sha256).hexdigest()
+
+
+def _unique_members(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError('duplicate JSON member')
+        obj[key] = value
+    return obj
 
 
 def _restore(state, policy, limit, scope, min_sequence):
@@ -48,13 +73,15 @@ def _restore(state, policy, limit, scope, min_sequence):
     return engine, health
 
 
-def save_checkpoint(path, engine, health, *, scope):
+def save_checkpoint(path, engine, health, *, scope, auth_key=None):
     """Flush a validated checkpoint then atomically replace the target file."""
+    _validate_key(auth_key)
     state = dict(version=1, scope=scope, policy=asdict(engine.policy),
                  last=engine._last, pairs=[list(p) for p in engine._pairs],
                  health=dict(limit=health.limit, failures=health.failures, open=health.open))
     _restore(state, engine.policy, health.limit, scope, -1)
-    raw = _encode(dict(state=state, sha256=hashlib.sha256(_encode(state)).hexdigest()))
+    field, tag = _tag(state, auth_key)
+    raw = _encode({'state': state, field: tag})
     if len(raw) > MAX_BYTES:
         raise ValueError('checkpoint too large')
     path = Path(path)
@@ -74,17 +101,19 @@ def save_checkpoint(path, engine, health, *, scope):
                 pass
 
 
-def load_checkpoint(path, *, policy, limit, scope, min_sequence=-1):
+def load_checkpoint(path, *, policy, limit, scope, min_sequence=-1, auth_key=None):
     """Return new objects; corrupt or missing state never silently resets."""
+    _validate_key(auth_key)
     with open(path, 'rb') as stream:
         raw = stream.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise ValueError('checkpoint too large')
     try:
-        doc = json.loads(raw)
+        doc = json.loads(raw, object_pairs_hook=_unique_members)
         state = doc['state']
-        if not hmac.compare_digest(doc['sha256'], hashlib.sha256(_encode(state)).hexdigest()):
-            raise ValueError('checkpoint checksum mismatch')
+        field, tag = _tag(state, auth_key)
+        if set(doc) != {'state', field} or not hmac.compare_digest(doc[field], tag):
+            raise ValueError('checkpoint authentication or checksum mismatch')
         return _restore(state, policy, limit, scope, min_sequence)
     except (TypeError, KeyError, ValueError, OverflowError, RecursionError) as exc:
         raise ValueError('invalid checkpoint') from exc
