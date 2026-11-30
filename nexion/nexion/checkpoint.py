@@ -18,6 +18,22 @@ from .adaptive import AdaptiveEngine, HealthMonitor
 MAX_BYTES = 1024 * 1024
 
 
+class CheckpointDurabilityError(OSError):
+    """Replacement succeeded, but persistence of the directory entry is uncertain."""
+
+
+def _sync_parent(path):
+    # POSIX rename durability also requires synchronizing the containing directory.
+    # Windows has no equivalent directory-fsync guarantee through this API.
+    if os.name != 'posix':
+        return
+    fd = os.open(path.parent, os.O_RDONLY | getattr(os, 'O_DIRECTORY', 0))
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def _encode(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'),
                       allow_nan=False, ensure_ascii=True).encode('ascii')
@@ -74,7 +90,12 @@ def _restore(state, policy, limit, scope, min_sequence):
 
 
 def save_checkpoint(path, engine, health, *, scope, auth_key=None):
-    """Flush a validated checkpoint then atomically replace the target file."""
+    """Flush and replace a validated checkpoint, then sync its parent on POSIX.
+
+    CheckpointDurabilityError means replacement already occurred; reload and
+    review before advancing any external watermark or retrying. A successful
+    call is not proof of power-loss safety on every filesystem or platform.
+    """
     _validate_key(auth_key)
     state = dict(version=1, scope=scope, policy=asdict(engine.policy),
                  last=engine._last, pairs=[list(p) for p in engine._pairs],
@@ -93,6 +114,12 @@ def save_checkpoint(path, engine, health, *, scope, auth_key=None):
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temp, path)
+        temp = None
+        try:
+            _sync_parent(path)
+        except OSError as exc:
+            raise CheckpointDurabilityError(
+                'checkpoint replaced; directory durability uncertain') from exc
     finally:
         if temp is not None:
             try:
