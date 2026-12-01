@@ -92,3 +92,8 @@ async function renderOwnerArchive() {
 
 window.addEventListener("load", () => setTimeout(renderOwnerArchive, 400));
 window.addEventListener("hashchange", () => setTimeout(renderOwnerArchive, 400));
+document.addEventListener("click", (event) => {
+  if (event.target.closest('[data-go="workspace"]')) {
+    setTimeout(renderOwnerArchive, 400);
+  }
+});
