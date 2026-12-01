@@ -101,6 +101,26 @@
         </div>
         <div class="chart-legend" aria-label="그래프 범례"><span><i class="legend-central"></i>중앙·기준 방식</span><span><i class="legend-direct"></i>직접 공유·재계획·TTL</span><span><i class="legend-confirm"></i>추가 확인 방식</span></div>
       </section>
+      <section class="physical-ai" aria-labelledby="physicalAiHeading">
+        <div class="archive-heading"><div><span class="eyebrow">PHYSICAL AI APPLICATIONS</span><h3 id="physicalAiHeading">실제 Physical AI에 어떻게 쓸 수 있나</h3></div><p class="muted">아래는 현재 오프라인 연구 결과를 실제 장비에 적용할 때의 구체적 사용 예입니다. 아직 현장 실증이 끝난 기능으로 표현하지 않습니다.</p></div>
+        <div class="physical-flow" aria-label="Physical AI 적용 흐름">
+          <div><strong>로봇·센서 상태</strong><span>위치, 배터리, 건강도, 관측 시각</span></div><b>→</b><div><strong>NEXION 판단 관문</strong><span>최신성·권한·장애·철회 검사</span></div><b>→</b><div><strong>작업 재계획 제안</strong><span>가능한 개체에 임무 재배정</span></div><b>→</b><div class="future-step"><strong>사람·안전 제어 승인</strong><span>현재 미구현인 실제 장비 명령 단계</span></div>
+        </div>
+        <div class="use-case-grid">
+          <article><span class="case-label">물류 로봇</span><h4>멈춘 운반 로봇의 작업 인계</h4><p>로봇 A의 배터리·센서 상태가 기준 아래로 내려가면 진행 중 운반 작업을 대기 상태로 되돌리고, 같은 능력을 가진 로봇 B에 재배정하는 데 사용할 수 있습니다.</p><dl><div><dt>연결되는 연구</dt><dd>Swarm 장애 재배정, 상태 최신성, 체크포인트</dd></div><div><dt>현장 적용 전 필요</dt><dd>ROS 2 어댑터, 충돌 회피, 지도 검증, E-stop, 작업자 승인</dd></div></dl></article>
+          <article><span class="case-label">설비 점검 로봇</span><h4>오래된 센서 판단 차단</h4><p>배관·전력 설비를 점검하는 이동 로봇이 통신 지연으로 오래된 온도나 진동 값을 받았을 때, TTL을 넘은 상태를 근거로 다음 행동을 준비하지 않도록 차단할 수 있습니다.</p><dl><div><dt>연결되는 연구</dt><dd>TTL 1·2·4틱 비교, 오류 수용과 정상 보류 절충</dd></div><div><dt>현장 적용 전 필요</dt><dd>센서 시간 동기화, 안전 임계값 검증, 읽기 전용 시범, 현장 안전 평가</dd></div></dl></article>
+          <article><span class="case-label">농업 로봇</span><h4>작업 구역 변경과 안전한 재계획</h4><p>주행 경로에 사람·동물·새 장애물이 나타나면 기존 경로를 계속 따르지 않고 정지하거나 안전한 경로를 다시 계산하는 판단 관문으로 확장할 수 있습니다.</p><dl><div><dt>연결되는 연구</dt><dd>새 장애물 조건 재계획 210/300, 목표 봉쇄 시 0/300</dd></div><div><dt>현장 적용 전 필요</dt><dd>실시간 인식 검증, 지형·날씨 시험, 보수적 정지 정책, 감독자 승인</dd></div></dl></article>
+          <article><span class="case-label">재난 대응 로봇</span><h4>통신 단절 중 잘못된 합의 방지</h4><p>연결이 불안정한 구조 현장에서 여러 로봇이 서로 다른 상태를 갖게 될 때, 오래되거나 검증되지 않은 정보를 근거로 임무를 실행하지 않고 보류·검토하도록 만들 수 있습니다.</p><dl><div><dt>연결되는 연구</dt><dd>직접 상태 공유, 허브 격리, 복구 확인, 철회 저널</dd></div><div><dt>현장 적용 전 필요</dt><dd>실제 무선망 시험, 다중 로봇 합의, 인명 안전 규칙, 독립 안전성 평가</dd></div></dl></article>
+        </div>
+        <div class="outcome-grid">
+          <article><strong>고장에 강한 작업 배정</strong><p>한 개체의 실패가 전체 작업 중단으로 번지지 않도록 재배정 규칙과 감사 기록을 제공합니다.</p></article>
+          <article><strong>오래된 정보의 명시적 차단</strong><p>상태가 최신인지 확인하고 불확실하면 실행보다 보류를 선택하는 안전 관문을 제공합니다.</p></article>
+          <article><strong>재현 가능한 사전 검증</strong><p>실제 장비에 연결하기 전에 같은 조건·시드·추적 로그로 정책을 비교할 수 있습니다.</p></article>
+          <article><strong>실패를 숨기지 않는 개발 근거</strong><p>성공률뿐 아니라 통신 비용, 정상 보류, 회귀 오류와 미구현 항목을 함께 남깁니다.</p></article>
+        </div>
+        <div class="roadmap"><strong>현실적인 적용 순서</strong><span class="current">현재: 오프라인 시뮬레이션</span><span>다음: 디지털 트윈·읽기 전용 원격측정</span><span>그다음: Hardware-in-the-loop</span><span>마지막: 감독형 현장 시험</span></div>
+        <p class="physical-warning"><strong>현재 경계:</strong> NEXION v0.2.0은 로봇, 공장, 차량 또는 구매 시스템에 명령을 보내지 않습니다. 실제 Physical AI 적용에는 별도의 장치 어댑터, 인증, 인간 승인, 독립 안전성 평가와 비상 정지 체계가 필요합니다.</p>
+      </section>
       <section class="full-report" aria-labelledby="fullReportHeading">
         <div class="archive-heading"><div><span class="eyebrow">FULL TEST & DEVELOPMENT REPORT</span><h3 id="fullReportHeading">시험 내용·결과·개발 변경</h3></div><p class="muted">링크를 열지 않아도 핵심 조건, 수치, 실패와 코드 변경 내용을 이 화면에서 확인할 수 있습니다.</p></div>
         <details class="report-entry" open>
