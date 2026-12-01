@@ -40,6 +40,29 @@
 
     <section id="research" class="panel-view section-shell">
       <div class="section-head"><div><span class="eyebrow">RESEARCH</span><h2>ENGINE · CORE SDK</h2></div><p>검증된 결과만 SDK로 이동하며, 버전·해시·테스트 근거를 함께 관리합니다.</p></div>
+      <section class="research-primer" aria-labelledby="researchPrimerHeading">
+        <div class="primer-intro">
+          <span class="eyebrow">WHAT NEXION DOES</span>
+          <h3 id="researchPrimerHeading">여러 AI 개체가 장애 속에서도 일을 이어갈 수 있는지 시험합니다.</h3>
+          <p>NEXION은 아직 실제 로봇이나 공장을 움직이는 제품이 아닙니다. Python으로 만든 <strong>오프라인 분산 지능 실험실</strong>입니다. 가상 개체에 일을 배정하고, 한 개체가 멈추거나 오래된 정보를 보내면 다른 개체가 안전하게 이어받는지 반복 측정합니다.</p>
+          <div class="scope-pills"><span>현재: 오프라인 시뮬레이션</span><span>검증: 실패·복구·동의 철회</span><span>미구현: 실장비·자동 배포</span></div>
+        </div>
+        <div class="research-metrics" aria-label="2026년 12월 1일 실제 연구 결과 요약">
+          <article><strong>7,200회</strong><span>동일 실험을 두 번 재현한 총 실행 수</span></article>
+          <article><strong>700 → 400</strong><span>5노드 건강 이상 조건의 오류 준비 건수</span></article>
+          <article><strong>2.5배</strong><span>직접 공유가 사용한 통신 시도 증가량</span></article>
+        </div>
+        <div class="swarm-demo" id="swarmDemo">
+          <div class="demo-heading"><div><span class="eyebrow">VISIBLE DEMO</span><h4>장애 발생과 작업 재배정</h4></div><button id="swarmDemoButton" class="button primary" type="button">장애 발생 재현</button></div>
+          <p id="swarmDemoStatus" class="demo-status">정상 상태: NEX-A가 탐색 작업을 맡고 NEX-B는 대기합니다.</p>
+          <div class="node-grid">
+            <article class="demo-node" data-node="a"><span>NEX-A · 감지</span><strong>탐색 담당</strong><small>에너지 90%</small></article>
+            <article class="demo-node" data-node="b"><span>NEX-B · 감지</span><strong>대기</strong><small>에너지 70%</small></article>
+            <article class="demo-node" data-node="c"><span>NEX-C · 이동</span><strong>이동 담당</strong><small>에너지 80%</small></article>
+          </div>
+          <small class="muted">브라우저 설명용 모형입니다. 실제 SDK의 <code>Swarm.dispatch()</code>와 <code>fail_unit()</code> 동작을 단순화해 보여주며 외부 장비에는 연결되지 않습니다.</small>
+        </div>
+      </section>
       <div class="research-archive">
         <div class="archive-heading">
           <div><span class="eyebrow">PUBLIC RESEARCH LOG</span><h3>공개 연구 기록</h3></div>
@@ -120,6 +143,19 @@
           </div>
           <small class="muted">v0.2.0 commit 559f9c883e1c · SHA-256 800751624FA6DC439033357A19764C65943D0101D8C994E3670C54F27BB84DC4<br>v0.1.0 commit 752995f42e46 · SHA-256 DD7DD4698966B7C3DBF9C6778FAC591BE7B8D1AE1EB35546BA3B1D84CA059BB1</small>
         </div>
+        <section class="sdk-quickstart" aria-labelledby="sdkQuickstartHeading">
+          <div><span class="eyebrow">3-MINUTE START</span><h4 id="sdkQuickstartHeading">SDK는 이렇게 실행합니다</h4><p>v0.2.0 ZIP을 풀면 저장소 안의 <code>nexion</code> 폴더가 Python 패키지입니다. Python 3.10 이상만 필요하며 추가 실행 패키지는 없습니다.</p></div>
+          <ol>
+            <li><strong>ZIP 압축 해제</strong><span>다운로드한 파일을 원하는 폴더에 풉니다.</span></li>
+            <li><strong>명령창에서 nexion 폴더로 이동</strong><span>아래 세 줄을 순서대로 실행합니다.</span></li>
+            <li><strong>결과 확인</strong><span>작업 배정·장애 후 재배정과 안전 차단 결과가 JSON으로 출력됩니다.</span></li>
+          </ol>
+          <pre><code>cd nexion
+py -3.10 -m nexion.core
+py -3.10 -m unittest discover -s tests -q</code></pre>
+          <div class="expected-output"><strong>정상 실행에서 확인할 값</strong><code>unverified_factory_blocked: true</code><code>real_equipment_commands_sent: 0</code></div>
+          <p class="sdk-limit"><strong>중요:</strong> 이 SDK는 연구용 오프라인 시뮬레이터입니다. 실제 네트워크, 로봇, 공장, 자동 구매, 모델 자동 배포 기능은 구현되어 있지 않습니다.</p>
+        </section>
         <div id="ownerResearchArchive" class="owner-research-archive"></div>
       </section>
       <div class="two-col">
@@ -187,5 +223,6 @@
   <footer><span>NEXION · 3DPDKR</span><span>관리 문의: 3dpdkr@gmail.com</span></footer>
   <script type="module" src="assets/app.js?v=20261128-4"></script>
   <script type="module" src="assets/owner-archive.js?v=20261201-2"></script>
+  <script type="module" src="assets/research-demo.js?v=20261201-1"></script>
 </body>
 </html>
