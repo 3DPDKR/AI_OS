@@ -63,6 +63,37 @@
           <small class="muted">브라우저 설명용 모형입니다. 실제 SDK의 <code>Swarm.dispatch()</code>와 <code>fail_unit()</code> 동작을 단순화해 보여주며 외부 장비에는 연결되지 않습니다.</small>
         </div>
       </section>
+      <section class="full-report" aria-labelledby="fullReportHeading">
+        <div class="archive-heading"><div><span class="eyebrow">FULL TEST & DEVELOPMENT REPORT</span><h3 id="fullReportHeading">시험 내용·결과·개발 변경</h3></div><p class="muted">링크를 열지 않아도 핵심 조건, 수치, 실패와 코드 변경 내용을 이 화면에서 확인할 수 있습니다.</p></div>
+        <details class="report-entry" open>
+          <summary><span><strong>2026-12-01 연구</strong> · 가상 노드 상태 공유 비교</span><span class="result-badge mixed">조건부 결과</span></summary>
+          <div class="report-body">
+            <h4>무엇을 시험했나</h4><p>3·5·9개 가상 노드가 상태를 공유하는 방식을 ① 중앙 허브 ② 노드 간 직접 공유 ③ 직접 공유 후 정상 벡터 두 개 추가 확인으로 나눠 비교했습니다. 각 방식에 정상, 손실·지연, 허브 격리, 한 소스 건강 이상 조건을 적용했습니다.</p>
+            <dl class="test-facts"><div><dt>시험 규모</dt><dd>3개 노드 수 × 100시드 × 4조건 × 3방식 = 실행당 3,600회</dd></div><div><dt>재현</dt><dd>두 번 실행해 총 7,200회. CSV와 판단 추적 파일 바이트 일치</dd></div><div><dt>주요 표본</dt><dd>5노드 건강 이상 조건의 불량 노드-틱 5,575개</dd></div></dl>
+            <div class="table-wrap"><table><thead><tr><th>5노드 조건</th><th>중앙 허브</th><th>직접 공유</th><th>직접+두 벡터 확인</th></tr></thead><tbody><tr><td>정상: 오류 준비 / 정상 보류</td><td>0 / 900</td><td>0 / 500</td><td>0 / 1,000</td></tr><tr><td>손실·지연</td><td>0 / 22,791</td><td>0 / 21,933</td><td>0 / 23,923</td></tr><tr><td>허브 격리</td><td>0 / 6,730</td><td>0 / 5,930</td><td>0 / 6,930</td></tr><tr><td>건강 이상</td><td>700 / 1,800</td><td>400 / 900</td><td>400 / 1,900</td></tr><tr><td>통신 시도</td><td>38,400</td><td>96,000</td><td>96,000</td></tr></tbody></table></div>
+            <h4>판단</h4><p>직접 공유는 이 조건에서 오류 준비 건수를 700에서 400으로 낮췄지만 통신량이 2.5배가 됐습니다. 두 벡터 추가 확인은 오류를 400 아래로 줄이지 못하고 정상 보류를 늘렸으므로 추가 가설은 지지되지 않았습니다.</p>
+            <h4>한계와 실패</h4><ul><li>중앙 방식과 직접 공유 방식의 원본 정보 나이 예산이 완전히 같지 않아 일반적인 우월성으로 주장할 수 없습니다.</li><li>초기 <code>tracemalloc</code> 실행은 시간 초과됐고, 완결된 재실행만 결과에 포함했습니다.</li><li>실제 네트워크·합의·학습·에너지·장치 행동 시험이 아닙니다.</li><li>전체 CI, 실제 제품 통합, MFA 종단 검증은 완료되지 않았습니다.</li></ul>
+          </div>
+        </details>
+        <details class="report-entry">
+          <summary><span><strong>2026-11-30 연구</strong> · 오래된 상태와 복구 조건</span><span class="result-badge mixed">절충 확인</span></summary>
+          <div class="report-body"><h4>시험 설계</h4><p>합성 상태 기록을 캐시, TTL 1·2·4틱, TTL+복구 확인으로 판정해 정상·분할·지연·복구 장애에서 오류 수용과 정상 거부를 비교했습니다. 실행당 2,800회이며 두 실행의 행과 추적 로그가 시간 값을 제외하고 일치했습니다.</p><h4>결과</h4><ul><li>정상 조건의 오류 수용은 모든 방식에서 0이었습니다.</li><li>분할 조건에서 캐시는 오류 정보를 1,139회 수용했습니다. TTL 1·2·4에서는 각각 100·200·400회가 남았습니다.</li><li>복구 장애에서는 TTL과 TTL+복구 확인 모두 100시드 중 41시드에서 오류 수용이 발생해 추가 확인이 개선을 만들지 못했습니다.</li><li>짧은 TTL은 오래된 정보 수용을 줄이는 대신 정상 정보 거부를 늘렸습니다.</li></ul><p class="report-conclusion">결론: TTL은 일부 오류를 줄였지만 안전성의 완전한 증거가 아니며, 복구 확인도 해당 반례를 해결하지 못했습니다.</p></div>
+        </details>
+        <details class="report-entry">
+          <summary><span><strong>2026-11-29 연구</strong> · 장애 발생 후 격자 재계획</span><span class="result-badge pass">재현 일치</span></summary>
+          <div class="report-body"><h4>시험 설계</h4><p>합성 격자에서 경로 결정 뒤 새 장애물이 생겼을 때 고정 경로와 재계획 정책을 비교했습니다. 조건당 300쌍, 총 3,000개 결과를 만들고 같은 시드로 다시 실행했습니다.</p><div class="table-wrap"><table><thead><tr><th>조건</th><th>고정 경로 성공</th><th>재계획 성공</th><th>차이</th></tr></thead><tbody><tr><td>정상</td><td>232/300</td><td>232/300</td><td>0%p</td></tr><tr><td>새 장애물</td><td>0/300</td><td>210/300</td><td>+70.0%p</td></tr><tr><td>목표 봉쇄</td><td>0/300</td><td>0/300</td><td>0%p</td></tr><tr><td>오프라인 정지</td><td>0/300</td><td>0/300</td><td>0%p</td></tr><tr><td>오프라인 계속</td><td>232/300</td><td>232/300</td><td>0%p</td></tr></tbody></table></div><p>새 장애물 개선의 부트스트랩 95% 구간은 64.67–75.0%p였습니다. 재실행 3,000개 결과와 이벤트 로그는 실행 시간 값을 제외하고 일치했습니다. 단, 같은 시드의 결정론적 재실행이며 독립 표본이나 실제 장치 시험은 아닙니다.</p></div>
+        </details>
+        <details class="report-entry" open>
+          <summary><span><strong>CORE SDK 개발·검증</strong> · 실제 변경과 현재 시험 상태</span><span class="result-badge fail">Windows 오류 발견</span></summary>
+          <div class="report-body">
+            <h4>개발된 기능</h4><ul><li><strong>작업 배정과 장애 재배정:</strong> <code>Swarm</code>, <code>Unit</code>, <code>Task</code>가 능력·에너지·온라인 상태에 따라 작업을 배정하고 실패한 개체의 작업을 다시 대기열에 넣습니다.</li><li><strong>권한 차단:</strong> 시설별 승인 증거가 없거나 실제 장비 연결 모드이면 등록을 거부합니다.</li><li><strong>철회·복구 기록:</strong> SQLite 이벤트 저널, 해시 연결, 선택형 HMAC 앵커, 체크포인트와 복구 검토 모형을 포함합니다.</li><li><strong>v0.2 적응 제어:</strong> 시간순 paired-loss 선별, 메모리 내 회로 차단기, 상태 이상 시 fallback·검토 요청을 추가했습니다. 자동 배포나 자동 롤백은 하지 않습니다.</li><li><strong>체크포인트 내구성:</strong> POSIX에서 파일 교체 뒤 상위 디렉터리 동기화를 추가하고 불확실한 저장 상태를 보고하도록 변경했습니다.</li></ul>
+            <h4>2026-12-01 Windows 추가 재검증</h4><dl class="test-facts"><div><dt>환경</dt><dd>Windows · Python 3.13.15 · 다운로드한 v0.2.0 ZIP</dd></div><div><dt>데모</dt><dd>정상: NEX-A 실패 후 survey가 NEX-B로 재배정·완료, 미승인 시설 차단, 실장비 명령 0건</dd></div><div><dt>전체 시험</dt><dd>268개 실행, 14개 오류, 3개 건너뜀, 12.528초</dd></div></dl>
+            <p class="test-failure"><strong>오류 원인:</strong> <code>test_journal_anchor</code>와 <code>test_revocation_journal</code> 일부 시험에서 SQLite 연결이 닫히지 않은 채 임시 데이터베이스를 삭제해 Windows가 <code>WinError 32</code>를 반환했습니다. 계산 결과를 비교하기 전후의 정리 단계 오류이지만, 전체 시험 통과로 표시할 수 없습니다.</p>
+            <h4>이전 기록된 개발 검증</h4><ul><li>2026-11-28: 적응 상태와 회로 차단기 체크포인트 저장, 체크포인트 실패 회귀 시험 추가.</li><li>2026-11-29: 체크포인트 HMAC 인증, 중복 JSON 키 거부, 다운그레이드 거부와 레거시 호환 시험 추가.</li><li>2026-11-30: POSIX 디렉터리 동기화 추가. 당시 보고서에는 체크포인트 관련 16/16 통과가 기록됐지만 전체 통합 시험 통과를 뜻하지 않습니다.</li></ul>
+            <p class="report-conclusion">현재 판정: 데모 핵심 흐름은 동작하지만 Windows 전체 회귀 시험은 실패 상태입니다. 다음 개발 우선순위는 SQLite 연결 수명 정리와 Python 3.10/3.13·Windows/Linux 교차 시험입니다.</p>
+          </div>
+        </details>
+      </section>
       <div class="research-archive">
         <div class="archive-heading">
           <div><span class="eyebrow">PUBLIC RESEARCH LOG</span><h3>공개 연구 기록</h3></div>
