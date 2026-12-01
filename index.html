@@ -63,6 +63,44 @@
           <small class="muted">브라우저 설명용 모형입니다. 실제 SDK의 <code>Swarm.dispatch()</code>와 <code>fail_unit()</code> 동작을 단순화해 보여주며 외부 장비에는 연결되지 않습니다.</small>
         </div>
       </section>
+      <section class="visual-results" aria-labelledby="visualResultsHeading">
+        <div class="archive-heading"><div><span class="eyebrow">VERIFIED RESULT GRAPHS</span><h3 id="visualResultsHeading">검증 결과 그래프</h3></div><p class="muted">막대 길이는 같은 그래프 안에서만 비교합니다. 모든 막대에 실제 값과 단위를 직접 표시했습니다.</p></div>
+        <div class="chart-grid">
+          <figure class="result-chart" aria-labelledby="chartErrorTitle">
+            <figcaption><strong id="chartErrorTitle">5노드 건강 이상: 오류 준비 건수</strong><span>낮을수록 좋음 · 불량 노드-틱 5,575개</span></figcaption>
+            <div class="bar-row"><span>중앙 허브</span><div class="bar-track"><i class="bar-fill series-central" style="width:100%"></i></div><strong>700건</strong></div>
+            <div class="bar-row"><span>직접 공유</span><div class="bar-track"><i class="bar-fill series-direct" style="width:57.14%"></i></div><strong>400건</strong></div>
+            <div class="bar-row"><span>직접+확인</span><div class="bar-track"><i class="bar-fill series-confirm" style="width:57.14%"></i></div><strong>400건</strong></div>
+            <p>직접 공유는 중앙 대비 300건 감소했습니다. 추가 두 벡터 확인은 더 줄이지 못했습니다.</p>
+            <small>근거: 2026-12-01, 실행당 3,600회 × 2회. CSV·판단 추적 바이트 일치.</small>
+          </figure>
+          <figure class="result-chart" aria-labelledby="chartCommTitle">
+            <figcaption><strong id="chartCommTitle">같은 조건의 통신 시도</strong><span>낮을수록 통신 비용이 적음</span></figcaption>
+            <div class="bar-row"><span>중앙 허브</span><div class="bar-track"><i class="bar-fill series-central" style="width:40%"></i></div><strong>38,400회</strong></div>
+            <div class="bar-row"><span>직접 공유</span><div class="bar-track"><i class="bar-fill series-direct" style="width:100%"></i></div><strong>96,000회</strong></div>
+            <div class="bar-row"><span>직접+확인</span><div class="bar-track"><i class="bar-fill series-confirm" style="width:100%"></i></div><strong>96,000회</strong></div>
+            <p>오류 준비 감소의 대가로 직접 공유의 통신 시도가 중앙 방식의 2.5배가 됐습니다.</p>
+            <small>방식별 메시지 전송 시도 합계이며 실제 네트워크 트래픽 측정값은 아닙니다.</small>
+          </figure>
+          <figure class="result-chart" aria-labelledby="chartTtlTitle">
+            <figcaption><strong id="chartTtlTitle">분할 조건: 오래된 정보 오류 수용</strong><span>낮을수록 좋음</span></figcaption>
+            <div class="bar-row"><span>캐시</span><div class="bar-track"><i class="bar-fill series-central" style="width:100%"></i></div><strong>1,139건</strong></div>
+            <div class="bar-row"><span>TTL 1틱</span><div class="bar-track"><i class="bar-fill series-direct" style="width:8.78%"></i></div><strong>100건</strong></div>
+            <div class="bar-row"><span>TTL 2틱</span><div class="bar-track"><i class="bar-fill series-direct" style="width:17.56%"></i></div><strong>200건</strong></div>
+            <div class="bar-row"><span>TTL 4틱</span><div class="bar-track"><i class="bar-fill series-direct" style="width:35.12%"></i></div><strong>400건</strong></div>
+            <p>TTL은 오류 수용을 줄였지만, 짧을수록 정상 정보 거부가 늘어나는 절충이 확인됐습니다.</p>
+            <small>근거: 2026-11-30, 실행당 2,800회. 두 실행의 행·추적 로그가 시간 값을 제외하고 일치.</small>
+          </figure>
+          <figure class="result-chart" aria-labelledby="chartRouteTitle">
+            <figcaption><strong id="chartRouteTitle">새 장애물 조건: 경로 성공</strong><span>조건당 300쌍 · 높을수록 좋음</span></figcaption>
+            <div class="bar-row"><span>고정 경로</span><div class="bar-track"><i class="bar-fill series-central" style="width:0%"></i></div><strong>0/300</strong></div>
+            <div class="bar-row"><span>재계획</span><div class="bar-track"><i class="bar-fill series-direct" style="width:70%"></i></div><strong>210/300</strong></div>
+            <p>재계획의 쌍별 성공률 차이는 +70.0%p, 부트스트랩 95% 구간은 64.67–75.0%p였습니다.</p>
+            <small>근거: 2026-11-29, 총 3,000개 결과. 같은 시드 재실행이므로 독립 표본 재현은 아님.</small>
+          </figure>
+        </div>
+        <div class="chart-legend" aria-label="그래프 범례"><span><i class="legend-central"></i>중앙·기준 방식</span><span><i class="legend-direct"></i>직접 공유·재계획·TTL</span><span><i class="legend-confirm"></i>추가 확인 방식</span></div>
+      </section>
       <section class="full-report" aria-labelledby="fullReportHeading">
         <div class="archive-heading"><div><span class="eyebrow">FULL TEST & DEVELOPMENT REPORT</span><h3 id="fullReportHeading">시험 내용·결과·개발 변경</h3></div><p class="muted">링크를 열지 않아도 핵심 조건, 수치, 실패와 코드 변경 내용을 이 화면에서 확인할 수 있습니다.</p></div>
         <details class="report-entry" open>
