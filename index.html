@@ -109,6 +109,11 @@
     <section id="workspace" class="panel-view section-shell">
       <div class="section-head"><div><span class="eyebrow">WORKSPACE</span><h2>나의 연구 공간</h2></div><p>승인 상태, 다운로드 요청, 성과 제출을 한 곳에서 관리합니다.</p></div>
       <div id="memberStatus" class="card"></div>
+      <section id="ownerResearchCard" class="card owner-research-card hidden" aria-labelledby="ownerResearchHeading">
+        <div class="owner-research-heading"><div><span class="eyebrow">OWNER ARCHIVE</span><h3 id="ownerResearchHeading">내 전체 연구 기록</h3></div><strong id="ownerResearchCount"></strong></div>
+        <p class="muted">소유자 GitHub 계정·등록 UUID·활성 세션이 확인된 경우에만 전체 본문을 표시합니다.</p>
+        <div id="ownerResearchArchive" class="owner-research-archive"></div>
+      </section>
       <div class="two-col">
         <form id="downloadRequestForm" class="card form-card">
           <h3>자료 다운로드 승인 요청</h3>
@@ -173,5 +178,6 @@
   <div id="toast" role="status" aria-live="polite"></div>
   <footer><span>NEXION · 3DPDKR</span><span>관리 문의: 3dpdkr@gmail.com</span></footer>
   <script type="module" src="assets/app.js?v=20261128-4"></script>
+  <script type="module" src="assets/owner-archive.js?v=20261201-1"></script>
 </body>
 </html>
