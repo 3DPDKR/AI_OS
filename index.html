@@ -7,6 +7,7 @@
   <title>NEXION 공동연구 운영 포털</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="github.css">
+  <link rel="stylesheet" href="assets/research.css">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -39,6 +40,20 @@
 
     <section id="research" class="panel-view section-shell">
       <div class="section-head"><div><span class="eyebrow">RESEARCH</span><h2>ENGINE · CORE SDK</h2></div><p>검증된 결과만 SDK로 이동하며, 버전·해시·테스트 근거를 함께 관리합니다.</p></div>
+      <div class="research-archive">
+        <div class="archive-heading">
+          <div><span class="eyebrow">PUBLIC RESEARCH LOG</span><h3>공개 연구 기록</h3></div>
+          <p class="muted">실제로 보존된 보고서와 재현 기록에서 공개 가능한 결과만 날짜별로 요약했습니다. 원시 로그·코드·원고·SDK 파일은 공개하지 않으며, 다운로드는 아래 제한 자료 카탈로그에서 별도 승인을 받아야 합니다.</p>
+        </div>
+        <div class="card-grid public-research-grid">
+          <article class="card"><div class="tag">2026-12-01 · RESEARCH</div><h3>가상 노드 상태 공유 비교</h3><p>3·5·9개 가상 노드에서 중앙 허브, 직접 공유, 이중 확인 방식을 비교했습니다. 5노드 건강 이상 조건에서 직접 공유의 평균 오류 준비율은 중앙 방식보다 낮았지만 통신 시도는 2.5배였고, 이중 확인은 오류를 더 줄이지 못했습니다.</p><a class="text-link" href="research/2026-12-01.html">상세 결과와 한계 보기</a></article>
+          <article class="card"><div class="tag">2026-11-30 · RESEARCH</div><h3>오래된 상태 판정과 복구 조건</h3><p>2,800회 합성 시험을 두 번 재현했습니다. TTL은 오래된 상태 수용을 줄였지만 분할 상황의 오류 판정을 완전히 제거하지 못했고, 추가 복구 조건도 반례에서 개선을 만들지 못했습니다.</p><a class="text-link" href="research/2026-11-30.html">상세 결과와 한계 보기</a></article>
+          <article class="card"><div class="tag">2026-11-29 · RESEARCH</div><h3>장애 발생 후 격자 재계획</h3><p>3,000개 합성 결과를 재현했습니다. 새 장애물 조건에서 재계획 방식은 고정 경로보다 높은 성공률을 보였지만, 단일 에이전트 가상 시험이며 분산 제어·학습·물리 안전성의 증거는 아닙니다.</p><a class="text-link" href="research/2026-11-29.html">상세 결과와 한계 보기</a></article>
+          <article class="card"><div class="tag">2026-11-28 · ENGINE / SDK</div><h3>연구 기반과 포털 구축 상태</h3><p>ENGINE과 CORE SDK 실험 브랜치, 연구 정책, 논문 계획 및 제한 자료 승인 체계를 정리했습니다. 자동 배포, 실제 제품 적용, 전체 CI와 관리자 MFA 종단 검증은 완료로 보지 않습니다.</p><a class="text-link" href="research/2026-11-28.html">구축 상태와 검증 범위 보기</a></article>
+        </div>
+        <p><a class="button ghost archive-button" href="research/">날짜별 공개 연구 전체 보기</a></p>
+      </div>
+      <div class="restricted-heading"><div><span class="eyebrow">CONTROLLED MATERIALS</span><h3>제한 자료 카탈로그</h3></div><p class="muted">표시되는 항목이 없더라도 원본이 공개된 것은 아닙니다. 승인 회원의 요청 후 최종 관리자 개별 승인과 만료·횟수 제한을 거쳐 제공합니다.</p></div>
       <div id="catalog" class="card-grid"></div>
     </section>
 

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="NEXION 2026-12-01 가상 노드 공유 연구"><title>2026-12-01 · 가상 노드 상태 공유</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/research.css"></head>
+<body><header class="topbar"><a class="brand" href="../#research"><span class="brand-mark">N</span><span>NEXION</span></a><div class="header-actions"><a class="button ghost" href="./">전체 기록</a></div></header>
+<main class="detail-page"><span class="eyebrow">2026-12-01 · RESEARCH</span><h1>가상 노드 상태 공유 비교</h1><p class="lead">3·5·9개 가상 노드에서 중앙 허브, 완전 연결 직접 공유, 직접 공유+두 정상 벡터 확인 방식의 오류 준비·정상 보류·통신 시도를 비교했습니다.</p>
+<div class="evidence-meta"><span>3,600회/실행</span><span>두 실행 CSV·추적 바이트 일치</span><span>3·5·9 노드</span><span>100 시드</span></div>
+<h2>5노드 핵심 결과</h2><table><thead><tr><th>조건</th><th>중앙 오류 준비 / 정상 보류</th><th>직접 공유</th><th>직접 공유+확인</th></tr></thead><tbody><tr><td>정상</td><td>0 / 900</td><td>0 / 500</td><td>0 / 1,000</td></tr><tr><td>손실·지연</td><td>0 / 22,791</td><td>0 / 21,933</td><td>0 / 23,923</td></tr><tr><td>허브 격리</td><td>0 / 6,730</td><td>0 / 5,930</td><td>0 / 6,930</td></tr><tr><td>한 소스 건강 이상</td><td>700 / 1,800</td><td>400 / 900</td><td>400 / 1,900</td></tr></tbody></table>
+<p>건강 이상 조건에서 시드별 평균 오류 준비율은 중앙 13.11%±0.54%p, 직접 공유 7.49%±0.31%p였습니다. 그러나 5노드에서 직접 공유의 송신 시도는 조건당 96,000회로 중앙의 38,400회보다 2.5배 많았습니다. 두 정상 벡터 확인은 오류를 더 줄이지 못하고 정상 보류를 늘려 추가 가설의 반례가 됐습니다.</p>
+<h2>재현과 한계</h2><p>완료된 두 실행의 각 3,600회 결과 CSV와 추적 파일이 바이트 단위로 일치했습니다. 중앙 방식의 원본 상태 나이 전파와 지연 예산이 직접 공유 방식과 완전히 같지 않아 일반적인 우월성으로 해석할 수 없습니다. 실제 합의 알고리즘, 분산 임무 배정, SDK 기능, 실제 네트워크·에너지·행동 시험이 아닙니다.</p>
+<h2>논문·SDK 상태</h2><p>이 날짜에 핵심 논문 목차와 문헌표 초안이 보존됐고, ENGINE 및 CORE SDK 공개 실험 커밋의 제한적 코드 감사가 기록됐습니다. 전체 CI, 실제 제품 통합, 저자 확정과 외부 투고는 완료되지 않았습니다.</p>
+<div class="notice">원시 추적은 수 MB 규모이고 비공개 아카이브에 포함됩니다. 공개 페이지에는 검증 가능한 요약과 한계만 제공하며, 원본 접근은 최종 관리자 개별 승인 절차를 유지합니다.</div>
+<div class="detail-nav"><a class="button ghost" href="2026-11-30.html">이전 기록</a><a class="button ghost" href="./">전체 기록</a></div></main><footer><span>NEXION · 3DPDKR</span><span>2026-12-01</span></footer></body></html>

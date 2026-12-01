@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="NEXION 2026-11-30 상태 최신성 연구"><title>2026-11-30 · 상태 최신성</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/research.css"></head>
+<body><header class="topbar"><a class="brand" href="../#research"><span class="brand-mark">N</span><span>NEXION</span></a><div class="header-actions"><a class="button ghost" href="./">전체 기록</a></div></header>
+<main class="detail-page"><span class="eyebrow">2026-11-30 · RESEARCH</span><h1>오래된 상태 판정과 복구 조건</h1><p class="lead">합성 상태 기록을 캐시, TTL, TTL+복구 확인 방식으로 판정해 분할·지연·복구 장애에서 잘못된 수용과 정상 거부를 비교했습니다.</p>
+<div class="evidence-meta"><span>실행당 2,800회</span><span>두 실행 결정론적 일치</span><span>독립 채점 음성 대조 2건 통과</span></div>
+<h2>핵심 관측</h2><ul><li>정상 조건에서는 모든 방식의 오류 수용이 0이었지만, 복구 확인 방식은 정상 기록을 더 많이 보류했습니다.</li><li>분할 조건에서 캐시는 1,139개의 오류 수용을 기록했습니다. TTL은 이를 줄였지만 TTL 1·2·4에서 각각 100·200·400개의 오류 수용이 남았습니다.</li><li>복구 장애 조건에서 TTL과 TTL+복구 확인은 모두 100시드 중 41시드에서 오류 수용을 기록했습니다. 추가 복구 확인이 이 반례의 오류를 줄이지 못했습니다.</li><li>지연 조건에서는 짧은 TTL이 오래된 기록 수용을 줄이는 대신 정상 기록 거부를 크게 늘렸습니다.</li></ul>
+<h2>재현과 해석</h2><p>각 실행 2,800회의 결정론적 행과 추적 로그가 시간 값을 제외하고 일치했습니다. 이는 실제 NEXION 패키지, 실제 네트워크 또는 장치 시험이 아닙니다. TTL과 복구 조건의 효과는 안전성의 완전한 증명이 아니라 오류 수용과 정상 보류 사이의 절충을 보여주는 제한된 합성 관측입니다.</p>
+<div class="notice">분산 합의와 물리적 자가복구는 검증되지 않았습니다. 원시 추적, 코드와 원고는 계속 제한 자료로 관리합니다.</div>
+<div class="detail-nav"><a class="button ghost" href="2026-11-29.html">이전 기록</a><a class="button ghost" href="./">전체 기록</a><a class="button ghost" href="2026-12-01.html">다음 기록</a></div></main><footer><span>NEXION · 3DPDKR</span><span>2026-11-30</span></footer></body></html>
