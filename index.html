@@ -119,16 +119,16 @@
           <article><strong>실패를 숨기지 않는 개발 근거</strong><p>성공률뿐 아니라 통신 비용, 정상 보류, 회귀 오류와 미구현 항목을 함께 남깁니다.</p></article>
         </div>
         <div class="roadmap"><strong>현실적인 적용 순서</strong><span class="current">현재: 오프라인 시뮬레이션</span><span>다음: 디지털 트윈·읽기 전용 원격측정</span><span>그다음: Hardware-in-the-loop</span><span>마지막: 감독형 현장 시험</span></div>
-        <p class="physical-warning"><strong>현재 경계:</strong> NEXION v0.2.0은 로봇, 공장, 차량 또는 구매 시스템에 명령을 보내지 않습니다. 실제 Physical AI 적용에는 별도의 장치 어댑터, 인증, 인간 승인, 독립 안전성 평가와 비상 정지 체계가 필요합니다.</p>
+        <p class="physical-warning"><strong>현재 경계:</strong> 실험 브랜치 v0.3.0은 센서 입력부터 자율 판단·안전 검사·제한 행동 실행까지의 런타임을 구현했습니다. 현재 제공 어댑터는 메모리/HIL 시험용이며, 실제 로봇 연결에는 장치별 인증 어댑터·물리 E-stop·충돌 방지·독립 안전성 평가가 추가로 필요합니다.</p>
         <section class="training-direction" aria-labelledby="trainingDirectionHeading">
-          <div><span class="eyebrow">TRAINING ENGINE DIRECTION</span><h4 id="trainingDirectionHeading">Physical AI를 현장 투입 전에 교육하는 엔진</h4><p>NEXION의 다음 목표는 거대 모델을 처음부터 만드는 것이 아니라, 로봇 정책이 다양한 장애·지연·센서 오류를 반복 학습하고 독립 시험을 통과하도록 시나리오·증거·승인 과정을 관리하는 엔진입니다.</p></div>
+          <div><span class="eyebrow">TRAINING & AUTONOMY ENGINE</span><h4 id="trainingDirectionHeading">학습부터 실제 자율 행동까지 이어지는 Physical AI 엔진</h4><p>NEXION은 로봇 정책을 장애·지연·센서 오류 조건에서 훈련·평가하고, 현장에서는 최신 센서와 유효한 권한을 확인한 뒤 허용된 속도·대상·행동 안에서 스스로 판단하고 행동하는 엔진을 목표로 합니다.</p></div>
           <div class="training-pipeline" aria-label="Physical AI 학습 엔진 단계">
             <div><strong>상황 생성</strong><span>정상·장애·지연·센서 오류·권한 철회</span></div><b>→</b><div><strong>정책 훈련</strong><span>모방학습·강화학습·규칙 정책 후보</span></div><b>→</b><div><strong>독립 평가</strong><span>훈련에 쓰지 않은 시드와 반례</span></div><b>→</b><div><strong>안전 관문</strong><span>실패 시 배포 차단·검토 요청</span></div><b>→</b><div><strong>현장 이전</strong><span>디지털 트윈·HIL·감독형 시험</span></div>
           </div>
-          <div class="engine-modules"><article><strong>Curriculum Engine</strong><span>난이도와 실패 유형을 단계적으로 구성</span></article><article><strong>Scenario & Replay</strong><span>동일 조건 재실행과 반례 보존</span></article><article><strong>Evidence Gate</strong><span>최신성·권한·데이터 독립성 검사</span></article><article><strong>Policy Screening</strong><span>후보 정책을 기준 정책과 동일 표본으로 비교</span></article><article><strong>Safety Supervisor</strong><span>불확실하면 실행 대신 정지·보류</span></article><article><strong>Audit & Checkpoint</strong><span>학습 이력·모델·승인·롤백 근거 기록</span></article></div>
+          <div class="engine-modules"><article><strong>Curriculum Engine</strong><span>난이도와 실패 유형을 단계적으로 구성</span></article><article><strong>Scenario & Replay</strong><span>동일 조건 재실행과 반례 보존</span></article><article><strong>Evidence Gate</strong><span>센서 최신성·순서·권한 검사</span></article><article><strong>Policy Screening</strong><span>후보 정책을 독립 확인 표본으로 비교</span></article><article><strong>Bounded Autonomy Runtime</strong><span>감지→판단→안전 검사→제한 행동 실행</span></article><article><strong>Safety Supervisor</strong><span>E-stop·속도·대상·행동 허용목록 강제</span></article></div>
           <div class="training-metrics"><strong>핵심 평가 지표</strong><span>임무 성공률</span><span>위험 행동 수</span><span>오래된 정보 수용</span><span>장애 복구 시간</span><span>통신·에너지 비용</span><span>새 환경 일반화</span><span>재현 일치율</span><span>감사 기록 완전성</span></div>
           <ol class="training-phases"><li><strong>1. 기반 안정화</strong><span>Windows SQLite 정리 오류 수정, Python 교차 시험, 전체 CI</span></li><li><strong>2. 학습 루프</strong><span>시나리오·커리큘럼·훈련/검증 데이터 분리와 정책 비교</span></li><li><strong>3. 디지털 트윈</strong><span>로봇 미들웨어의 읽기 전용 상태와 시뮬레이터 연결</span></li><li><strong>4. Hardware-in-the-loop</strong><span>제한된 장치에서 지연·센서·비상 정지 검증</span></li><li><strong>5. 감독형 현장 시험</strong><span>사람 승인·독립 안전성 평가 후 제한 임무부터 적용</span></li></ol>
-          <p class="physical-warning"><strong>배포 원칙:</strong> 훈련 데이터와 최종 확인 데이터를 분리하고, 안전 기준을 넘지 못한 후보는 자동 배포하지 않습니다. 실제 장비 명령은 인증된 어댑터·현장 E-stop·사람 승인 없이는 항상 차단합니다.</p>
+          <p class="physical-warning"><strong>실행 원칙:</strong> v0.3.0 런타임은 E-stop이 기본 활성화됩니다. 운영자가 제한 세션을 승인하고 유효기간 있는 권한을 발급한 경우에만 자율 행동하며, 센서가 오래됐거나 순서가 되돌아가거나 속도·대상·행동 범위를 벗어나면 즉시 정지합니다.</p>
         </section>
       </section>
       <section class="full-report" aria-labelledby="fullReportHeading">
@@ -157,6 +157,8 @@
             <h4>개발된 기능</h4><ul><li><strong>작업 배정과 장애 재배정:</strong> <code>Swarm</code>, <code>Unit</code>, <code>Task</code>가 능력·에너지·온라인 상태에 따라 작업을 배정하고 실패한 개체의 작업을 다시 대기열에 넣습니다.</li><li><strong>권한 차단:</strong> 시설별 승인 증거가 없거나 실제 장비 연결 모드이면 등록을 거부합니다.</li><li><strong>철회·복구 기록:</strong> SQLite 이벤트 저널, 해시 연결, 선택형 HMAC 앵커, 체크포인트와 복구 검토 모형을 포함합니다.</li><li><strong>v0.2 적응 제어:</strong> 시간순 paired-loss 선별, 메모리 내 회로 차단기, 상태 이상 시 fallback·검토 요청을 추가했습니다. 자동 배포나 자동 롤백은 하지 않습니다.</li><li><strong>체크포인트 내구성:</strong> POSIX에서 파일 교체 뒤 상위 디렉터리 동기화를 추가하고 불확실한 저장 상태를 보고하도록 변경했습니다.</li></ul>
             <h4>2026-12-01 Windows 추가 재검증</h4><dl class="test-facts"><div><dt>환경</dt><dd>Windows · Python 3.13.15 · 다운로드한 v0.2.0 ZIP</dd></div><div><dt>데모</dt><dd>정상: NEX-A 실패 후 survey가 NEX-B로 재배정·완료, 미승인 시설 차단, 실장비 명령 0건</dd></div><div><dt>전체 시험</dt><dd>268개 실행, 14개 오류, 3개 건너뜀, 12.528초</dd></div></dl>
             <p class="test-failure"><strong>오류 원인:</strong> <code>test_journal_anchor</code>와 <code>test_revocation_journal</code> 일부 시험에서 SQLite 연결이 닫히지 않은 채 임시 데이터베이스를 삭제해 Windows가 <code>WinError 32</code>를 반환했습니다. 계산 결과를 비교하기 전후의 정리 단계 오류이지만, 전체 시험 통과로 표시할 수 없습니다.</p>
+            <h4>v0.3.0 Physical AI 런타임 신규 검증</h4><dl class="test-facts"><div><dt>구현</dt><dd>JSONL 센서 재생, 독립 정책 평가, E-stop 기반 감지→판단→제한 행동 실행</dd></div><div><dt>안전 관문</dt><dd>권한 유효기간, 행동·대상 허용목록, 속도, 명령 나이, 센서 최신성·순서</dd></div><div><dt>신규 시험</dt><dd>학습 엔진 8개 + 자율 런타임 8개 = 16/16 통과</dd></div></dl>
+            <p class="report-conclusion">신규 런타임은 HIL 메모리 어댑터에서 제한 자율 행동을 실제 실행하고, 오래된 센서·재생 센서·만료 권한·미승인 행동·속도 초과에서 E-stop으로 차단했습니다. 실제 로봇 드라이버는 아직 포함하지 않았습니다.</p>
             <h4>이전 기록된 개발 검증</h4><ul><li>2026-11-28: 적응 상태와 회로 차단기 체크포인트 저장, 체크포인트 실패 회귀 시험 추가.</li><li>2026-11-29: 체크포인트 HMAC 인증, 중복 JSON 키 거부, 다운그레이드 거부와 레거시 호환 시험 추가.</li><li>2026-11-30: POSIX 디렉터리 동기화 추가. 당시 보고서에는 체크포인트 관련 16/16 통과가 기록됐지만 전체 통합 시험 통과를 뜻하지 않습니다.</li></ul>
             <p class="report-conclusion">현재 판정: 데모 핵심 흐름은 동작하지만 Windows 전체 회귀 시험은 실패 상태입니다. 다음 개발 우선순위는 SQLite 연결 수명 정리와 Python 3.10/3.13·Windows/Linux 교차 시험입니다.</p>
           </div>
@@ -178,12 +180,13 @@
       <section class="public-downloads" aria-labelledby="publicDownloadsHeading">
         <div><span class="eyebrow">OPEN DOWNLOADS</span><h3 id="publicDownloadsHeading">공개 연구·SDK 바로 받기</h3><p>검증되어 공개 가능한 자료는 로그인, 참여 신청, 개별 승인 없이 이용할 수 있습니다. 개인정보·비밀키·인증정보가 포함된 원본만 공개 대상에서 제외합니다.</p></div>
         <div class="public-download-actions">
-          <a class="button primary" href="downloads/nexion-core-sdk-v0.2.0.zip" download>CORE SDK v0.2.0</a>
+          <a class="button primary" href="downloads/nexion-physical-ai-engine-v0.3.0.zip" download>Physical AI Engine v0.3.0</a>
+          <a class="button ghost" href="downloads/nexion-core-sdk-v0.2.0.zip" download>CORE SDK v0.2.0</a>
           <a class="button ghost" href="downloads/nexion-core-sdk-v0.1.0.zip" download>CORE SDK v0.1.0</a>
           <a class="button ghost" href="research/">전체 연구 기록</a>
           <a class="button ghost" href="research/public-index.json" download>공개 연구 색인 JSON</a>
         </div>
-        <small class="muted">SDK v0.2.0 SHA-256 800751624FA6DC439033357A19764C65943D0101D8C994E3670C54F27BB84DC4</small>
+        <small class="muted">v0.3.0 commit 4dbf447 · SHA-256 5F209F9438D1DBB066DEACDB7A8EBB5216E1CF70E1F80172D91C8354A2772D1B</small>
       </section>
       <div id="catalog" class="hidden" aria-hidden="true"></div>
     </section>
@@ -246,13 +249,14 @@
         <div class="owner-sdk-downloads">
           <div><h4>CORE SDK 다운로드</h4><p class="muted">검증한 실험 브랜치를 이 사이트에 고정 ZIP으로 보관했습니다. 현재 검증 범위와 미구현 항목은 각 기록 본문과 SDK 문서를 함께 확인하십시오.</p></div>
           <div class="sdk-download-actions">
-            <a class="button primary" href="downloads/nexion-core-sdk-v0.2.0.zip" download>CORE SDK v0.2.0 다운로드</a>
+            <a class="button primary" href="downloads/nexion-physical-ai-engine-v0.3.0.zip" download>Physical AI Engine v0.3.0 다운로드</a>
+            <a class="button ghost" href="downloads/nexion-core-sdk-v0.2.0.zip" download>CORE SDK v0.2.0 다운로드</a>
             <a class="button ghost" href="downloads/nexion-core-sdk-v0.1.0.zip" download>CORE SDK v0.1.0 다운로드</a>
           </div>
-          <small class="muted">v0.2.0 commit 559f9c883e1c · SHA-256 800751624FA6DC439033357A19764C65943D0101D8C994E3670C54F27BB84DC4<br>v0.1.0 commit 752995f42e46 · SHA-256 DD7DD4698966B7C3DBF9C6778FAC591BE7B8D1AE1EB35546BA3B1D84CA059BB1</small>
+          <small class="muted">v0.3.0 commit 4dbf447 · SHA-256 5F209F9438D1DBB066DEACDB7A8EBB5216E1CF70E1F80172D91C8354A2772D1B<br>v0.2.0 commit 559f9c883e1c · SHA-256 800751624FA6DC439033357A19764C65943D0101D8C994E3670C54F27BB84DC4</small>
         </div>
         <section class="sdk-quickstart" aria-labelledby="sdkQuickstartHeading">
-          <div><span class="eyebrow">3-MINUTE START</span><h4 id="sdkQuickstartHeading">SDK는 이렇게 실행합니다</h4><p>v0.2.0 ZIP을 풀면 저장소 안의 <code>nexion</code> 폴더가 Python 패키지입니다. Python 3.10 이상만 필요하며 추가 실행 패키지는 없습니다.</p></div>
+          <div><span class="eyebrow">3-MINUTE START</span><h4 id="sdkQuickstartHeading">엔진은 이렇게 검증합니다</h4><p>v0.3.0 ZIP을 풀면 저장소 안의 <code>nexion</code> 폴더가 Python 패키지입니다. Python 3.10 이상만 필요하며 추가 실행 패키지는 없습니다.</p></div>
           <ol>
             <li><strong>ZIP 압축 해제</strong><span>다운로드한 파일을 원하는 폴더에 풉니다.</span></li>
             <li><strong>명령창에서 nexion 폴더로 이동</strong><span>아래 세 줄을 순서대로 실행합니다.</span></li>
@@ -260,7 +264,7 @@
           </ol>
           <pre><code>cd nexion
 py -3.10 -m nexion.core
-py -3.10 -m unittest discover -s tests -q</code></pre>
+py -3.10 -m unittest tests.test_physical_training tests.test_physical_runtime -v</code></pre>
           <div class="expected-output"><strong>정상 실행에서 확인할 값</strong><code>unverified_factory_blocked: true</code><code>real_equipment_commands_sent: 0</code></div>
           <p class="sdk-limit"><strong>중요:</strong> 이 SDK는 연구용 오프라인 시뮬레이터입니다. 실제 네트워크, 로봇, 공장, 자동 구매, 모델 자동 배포 기능은 구현되어 있지 않습니다.</p>
         </section>
