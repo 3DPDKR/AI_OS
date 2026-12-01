@@ -120,6 +120,16 @@
         </div>
         <div class="roadmap"><strong>현실적인 적용 순서</strong><span class="current">현재: 오프라인 시뮬레이션</span><span>다음: 디지털 트윈·읽기 전용 원격측정</span><span>그다음: Hardware-in-the-loop</span><span>마지막: 감독형 현장 시험</span></div>
         <p class="physical-warning"><strong>현재 경계:</strong> NEXION v0.2.0은 로봇, 공장, 차량 또는 구매 시스템에 명령을 보내지 않습니다. 실제 Physical AI 적용에는 별도의 장치 어댑터, 인증, 인간 승인, 독립 안전성 평가와 비상 정지 체계가 필요합니다.</p>
+        <section class="training-direction" aria-labelledby="trainingDirectionHeading">
+          <div><span class="eyebrow">TRAINING ENGINE DIRECTION</span><h4 id="trainingDirectionHeading">Physical AI를 현장 투입 전에 교육하는 엔진</h4><p>NEXION의 다음 목표는 거대 모델을 처음부터 만드는 것이 아니라, 로봇 정책이 다양한 장애·지연·센서 오류를 반복 학습하고 독립 시험을 통과하도록 시나리오·증거·승인 과정을 관리하는 엔진입니다.</p></div>
+          <div class="training-pipeline" aria-label="Physical AI 학습 엔진 단계">
+            <div><strong>상황 생성</strong><span>정상·장애·지연·센서 오류·권한 철회</span></div><b>→</b><div><strong>정책 훈련</strong><span>모방학습·강화학습·규칙 정책 후보</span></div><b>→</b><div><strong>독립 평가</strong><span>훈련에 쓰지 않은 시드와 반례</span></div><b>→</b><div><strong>안전 관문</strong><span>실패 시 배포 차단·검토 요청</span></div><b>→</b><div><strong>현장 이전</strong><span>디지털 트윈·HIL·감독형 시험</span></div>
+          </div>
+          <div class="engine-modules"><article><strong>Curriculum Engine</strong><span>난이도와 실패 유형을 단계적으로 구성</span></article><article><strong>Scenario & Replay</strong><span>동일 조건 재실행과 반례 보존</span></article><article><strong>Evidence Gate</strong><span>최신성·권한·데이터 독립성 검사</span></article><article><strong>Policy Screening</strong><span>후보 정책을 기준 정책과 동일 표본으로 비교</span></article><article><strong>Safety Supervisor</strong><span>불확실하면 실행 대신 정지·보류</span></article><article><strong>Audit & Checkpoint</strong><span>학습 이력·모델·승인·롤백 근거 기록</span></article></div>
+          <div class="training-metrics"><strong>핵심 평가 지표</strong><span>임무 성공률</span><span>위험 행동 수</span><span>오래된 정보 수용</span><span>장애 복구 시간</span><span>통신·에너지 비용</span><span>새 환경 일반화</span><span>재현 일치율</span><span>감사 기록 완전성</span></div>
+          <ol class="training-phases"><li><strong>1. 기반 안정화</strong><span>Windows SQLite 정리 오류 수정, Python 교차 시험, 전체 CI</span></li><li><strong>2. 학습 루프</strong><span>시나리오·커리큘럼·훈련/검증 데이터 분리와 정책 비교</span></li><li><strong>3. 디지털 트윈</strong><span>로봇 미들웨어의 읽기 전용 상태와 시뮬레이터 연결</span></li><li><strong>4. Hardware-in-the-loop</strong><span>제한된 장치에서 지연·센서·비상 정지 검증</span></li><li><strong>5. 감독형 현장 시험</strong><span>사람 승인·독립 안전성 평가 후 제한 임무부터 적용</span></li></ol>
+          <p class="physical-warning"><strong>배포 원칙:</strong> 훈련 데이터와 최종 확인 데이터를 분리하고, 안전 기준을 넘지 못한 후보는 자동 배포하지 않습니다. 실제 장비 명령은 인증된 어댑터·현장 E-stop·사람 승인 없이는 항상 차단합니다.</p>
+        </section>
       </section>
       <section class="full-report" aria-labelledby="fullReportHeading">
         <div class="archive-heading"><div><span class="eyebrow">FULL TEST & DEVELOPMENT REPORT</span><h3 id="fullReportHeading">시험 내용·결과·개발 변경</h3></div><p class="muted">링크를 열지 않아도 핵심 조건, 수치, 실패와 코드 변경 내용을 이 화면에서 확인할 수 있습니다.</p></div>
