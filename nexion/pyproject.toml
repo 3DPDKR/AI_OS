@@ -3,8 +3,8 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "nexion-core-sdk"
-version = "0.2.0"
-description = "Experimental offline NEXION decision and recovery toolkit"
+version = "0.3.0"
+description = "Experimental offline NEXION Physical AI training and recovery toolkit"
 requires-python = ">=3.10"
 dependencies = []
 [tool.setuptools.packages.find]

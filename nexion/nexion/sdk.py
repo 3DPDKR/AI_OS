@@ -3,7 +3,7 @@ from .core import Swarm, Unit, Task
 from .agent import ResearchAgent, Goal, GoalPolicy
 from math import isfinite, fsum
 
-SDK_VERSION = "0.2.0"
+SDK_VERSION = "0.3.0"
 
 def _loss(value):
     """Normalize a finite nonnegative numeric loss; never accept booleans."""
@@ -64,3 +64,11 @@ def select_model(baseline, candidates, *, min_samples=100, min_gain=0.01):
             "requires_independent_confirmation": best != "baseline"}
 
 from .adaptive import AdaptiveEngine, Policy, HealthMonitor
+from .physical_training import (
+    TelemetryFrame, TrainingScenario, JsonlScenarioAdapter,
+    PhysicalTrainingEngine, SafetyThresholds, GateDecision,
+)
+from .physical_runtime import (
+    ActionCommand, AuthorityLease, BoundedAutonomyEngine, RuntimeDecision,
+    SafetyEnvelope, InMemoryActuator,
+)
