@@ -135,7 +135,7 @@
       <div class="research-archive">
         <div class="archive-heading">
           <div><span class="eyebrow">PUBLIC RESEARCH LOG</span><h3>공개 연구 기록</h3></div>
-          <p class="muted">실제로 보존된 보고서와 재현 기록에서 공개 가능한 결과만 날짜별로 요약했습니다. 원시 로그·코드·원고·SDK 파일은 공개하지 않으며, 다운로드는 아래 제한 자료 카탈로그에서 별도 승인을 받아야 합니다.</p>
+          <p class="muted">실제로 보존된 보고서와 재현 기록의 시험 조건·수치·그래프·실패와 개발 내용을 날짜별로 공개합니다. 공개 가능한 SDK는 로그인이나 개별 승인 없이 바로 내려받을 수 있습니다.</p>
         </div>
         <div class="card-grid public-research-grid">
           <article class="card"><div class="tag">2026-12-01 · RESEARCH</div><h3>가상 노드 상태 공유 비교</h3><p>3·5·9개 가상 노드에서 중앙 허브, 직접 공유, 이중 확인 방식을 비교했습니다. 5노드 건강 이상 조건에서 직접 공유의 평균 오류 준비율은 중앙 방식보다 낮았지만 통신 시도는 2.5배였고, 이중 확인은 오류를 더 줄이지 못했습니다.</p><a class="text-link" href="research/2026-12-01.html">상세 결과와 한계 보기</a></article>
@@ -145,8 +145,17 @@
         </div>
         <p><a class="button ghost archive-button" href="research/">날짜별 공개 연구 전체 보기</a></p>
       </div>
-      <div class="restricted-heading"><div><span class="eyebrow">CONTROLLED MATERIALS</span><h3>제한 자료 카탈로그</h3></div><p class="muted">표시되는 항목이 없더라도 원본이 공개된 것은 아닙니다. 승인 회원의 요청 후 최종 관리자 개별 승인과 만료·횟수 제한을 거쳐 제공합니다.</p></div>
-      <div id="catalog" class="card-grid"></div>
+      <section class="public-downloads" aria-labelledby="publicDownloadsHeading">
+        <div><span class="eyebrow">OPEN DOWNLOADS</span><h3 id="publicDownloadsHeading">공개 연구·SDK 바로 받기</h3><p>검증되어 공개 가능한 자료는 로그인, 참여 신청, 개별 승인 없이 이용할 수 있습니다. 개인정보·비밀키·인증정보가 포함된 원본만 공개 대상에서 제외합니다.</p></div>
+        <div class="public-download-actions">
+          <a class="button primary" href="downloads/nexion-core-sdk-v0.2.0.zip" download>CORE SDK v0.2.0</a>
+          <a class="button ghost" href="downloads/nexion-core-sdk-v0.1.0.zip" download>CORE SDK v0.1.0</a>
+          <a class="button ghost" href="research/">전체 연구 기록</a>
+          <a class="button ghost" href="research/public-index.json" download>공개 연구 색인 JSON</a>
+        </div>
+        <small class="muted">SDK v0.2.0 SHA-256 800751624FA6DC439033357A19764C65943D0101D8C994E3670C54F27BB84DC4</small>
+      </section>
+      <div id="catalog" class="hidden" aria-hidden="true"></div>
     </section>
 
     <section id="directory" class="panel-view section-shell">
