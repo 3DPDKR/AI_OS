@@ -3,10 +3,15 @@
 Single unit and single caller. No actuator, network, or device connection.
 Review is a caller assertion, not authenticated authority. Times share one
 monotonic clock domain; host must poll. Restart starts stopped; watermarks
-are session-local. Only MOVE with a nonnegative linear_speed is supported.
+are session-local unless a trusted last_sequence is supplied at construction.
+The host must persist and authenticate this watermark before forwarding a
+proposal; no storage or anti-rollback guarantee is provided here. Request IDs
+are opaque UUID4 hex strings, not integers; adapters must echo them verbatim.
+Only MOVE with a nonnegative linear_speed is supported.
 """
 from collections import deque
 from math import isfinite
+from uuid import uuid4
 
 
 def _number(value):
@@ -17,25 +22,30 @@ def _number(value):
 
 
 class SimulationGate:
-    def __init__(self, unit_id, *, max_speed, max_age, log_limit=128):
+    def __init__(self, unit_id, *, max_speed, max_age, log_limit=128, last_sequence=-1):
         if (type(unit_id) is not str or not 1 <= len(unit_id) <= 128 or
                 not _number(max_speed) or max_speed <= 0 or
                 not _number(max_age) or max_age <= 0 or
-                type(log_limit) is not int or not 1 <= log_limit <= 10000):
+                type(log_limit) is not int or not 1 <= log_limit <= 10000 or
+                type(last_sequence) is not int or not -1 <= last_sequence <= 2**63-1):
             raise ValueError('invalid simulation configuration')
         self._unit = unit_id
         self._speed = max_speed
         self._age = max_age
         self._stopped = True
-        self._sequence = -1
+        self._sequence = last_sequence
         self._clock = None
-        self._counter = 0
         self._pending = None
         self._log = deque(maxlen=log_limit)
 
     @property
     def stopped(self):
         return self._stopped
+
+    @property
+    def last_sequence(self):
+        """Highest consumed telemetry sequence, including rejected commands."""
+        return self._sequence
 
     def audit(self):
         return [dict(event) for event in self._log]
@@ -98,9 +108,9 @@ class SimulationGate:
         speed = params['linear_speed']
         if not _number(speed) or not 0 <= speed <= self._speed:
             return self.stop('speed_limit')
-        self._counter += 1
-        self._pending = (self._counter, min(frame['observed_at'], command['created_at']))
-        result = self._event('PROPOSED', 'simulation_only', self._counter)
+        request_id = uuid4().hex
+        self._pending = (request_id, min(frame['observed_at'], command['created_at']))
+        result = self._event('PROPOSED', 'simulation_only', request_id)
         result['command'] = dict(action='MOVE', target=self._unit,
                                  parameters={'linear_speed': speed},
                                  created_at=command['created_at'])
@@ -119,7 +129,7 @@ class SimulationGate:
         state = self.poll(now)
         if state['status'] == 'BLOCKED':
             return state
-        if (self._pending is None or type(request_id) is not int or
+        if (self._pending is None or type(request_id) is not str or
                 request_id != self._pending[0] or accepted is not True):
             return self.stop('invalid_or_rejected_feedback')
         self._pending = None
