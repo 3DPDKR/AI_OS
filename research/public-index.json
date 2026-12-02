@@ -9,6 +9,14 @@
       "url": "2026-12-02.html"
     },
     {
+      "date": "2026-12-02",
+      "category": "SDK",
+      "title": "피지컬 AI 모의 입출력 안전 게이트",
+      "url": "2026-12-02.html#sdk-simulation-gate",
+      "commit": "cdb950ff7246d54dbb2ba647e9ba75dcab066a07",
+      "release": false
+    },
+    {
       "date": "2026-12-01",
       "category": "RESEARCH",
       "title": "가상 노드 상태 공유 비교",
