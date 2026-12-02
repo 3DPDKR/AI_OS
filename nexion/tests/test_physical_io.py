@@ -53,7 +53,7 @@ class PhysicalIOTests(unittest.TestCase):
             g = SimulationGate('r', max_speed=.5, max_age=1)
             g.arm(reviewed=True)
             r = g.request(frame(), command(), 10)
-            self.assertEqual(g.feedback(r['request_id']+offset, True, now)['status'], 'BLOCKED')
+            self.assertEqual(g.feedback(('wrong' if offset else r['request_id']), True, now)['status'], 'BLOCKED')
             self.assertTrue(g.stopped)
 
     def test_rejected_feedback_and_pending_request(self):
