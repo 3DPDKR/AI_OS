@@ -1,10 +1,36 @@
 {
-  "generated_at": "2026-12-01T08:00:00+09:00",
+  "generated_at": "2026-12-02T08:00:00+09:00",
   "source_policy": "public summaries only; restricted raw materials remain approval-gated",
   "entries": [
-    {"date":"2026-12-01","category":"RESEARCH","title":"가상 노드 상태 공유 비교","url":"2026-12-01.html"},
-    {"date":"2026-11-30","category":"RESEARCH","title":"오래된 상태 판정과 복구 조건","url":"2026-11-30.html"},
-    {"date":"2026-11-29","category":"RESEARCH","title":"장애 발생 후 격자 재계획","url":"2026-11-29.html"},
-    {"date":"2026-11-28","category":"ENGINE / SDK / OPERATIONS","title":"연구 기반과 포털 구축 상태","url":"2026-11-28.html"}
+    {
+      "date": "2026-12-02",
+      "category": "RESEARCH",
+      "title": "원본 정보 유효기간 일치 비교",
+      "url": "2026-12-02.html"
+    },
+    {
+      "date": "2026-12-01",
+      "category": "RESEARCH",
+      "title": "가상 노드 상태 공유 비교",
+      "url": "2026-12-01.html"
+    },
+    {
+      "date": "2026-11-30",
+      "category": "RESEARCH",
+      "title": "오래된 상태 판정과 복구 조건",
+      "url": "2026-11-30.html"
+    },
+    {
+      "date": "2026-11-29",
+      "category": "RESEARCH",
+      "title": "장애 발생 후 격자 재계획",
+      "url": "2026-11-29.html"
+    },
+    {
+      "date": "2026-11-28",
+      "category": "ENGINE / SDK / OPERATIONS",
+      "title": "연구 기반과 포털 구축 상태",
+      "url": "2026-11-28.html"
+    }
   ]
 }
