@@ -1,7 +1,35 @@
 {
-  "generated_at": "2026-12-02T08:00:00+09:00",
+  "generated_at": "2026-12-04T08:00:00+09:00",
   "source_policy": "public summaries only; restricted raw materials remain approval-gated",
   "entries": [
+    {
+      "date": "2026-12-04",
+      "category": "RESEARCH",
+      "title": "중지 후 모의 상태 복구 증거 비교",
+      "url": "2026-12-04.html"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "SDK",
+      "title": "피지컬 AI 인증 순서 저장 및 프로세스 간 복구",
+      "url": "2026-12-04.html#sdk-persistent-gate",
+      "commit": "ecf60a2544c4c42481c2c86f1a39946703441ca8",
+      "release": false
+    },
+    {
+      "date": "2026-12-03",
+      "category": "RESEARCH",
+      "title": "모의 SDK 승인 응답과 독립 상태 확인 비교",
+      "url": "2026-12-03.html"
+    },
+    {
+      "date": "2026-12-03",
+      "category": "SDK",
+      "title": "모의 피지컬 AI 재시작 피드백 격리 및 순서 복구",
+      "url": "2026-12-03.html#sdk-restart-isolation",
+      "commit": "7722218f802f8bb7de923e737a4362e18bddcf34",
+      "release": false
+    },
     {
       "date": "2026-12-02",
       "category": "RESEARCH",
