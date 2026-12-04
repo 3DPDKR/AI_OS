@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="github.css">
   <link rel="stylesheet" href="assets/research.css">
-</head>
+<link href="assets/page-navigation.css" rel="stylesheet"></head>
 <body>
   <a class="skip-link" href="#main">본문으로 이동</a>
   <header class="topbar">
@@ -20,17 +20,14 @@
       <select id="locale" aria-label="언어 선택"></select>
       <button id="authButton" class="button ghost" type="button">로그인</button>
     </div>
-  </header>
+  </header><div class="portal-page-navigation"><nav class="page-navigation" aria-label="연구 페이지"><a href="/AI_OS/">홈</a><a href="/AI_OS/research/process.html">연구 과정</a><a href="/AI_OS/research/results.html">검증 결과</a><a href="/AI_OS/research/downloads.html">SDK 다운로드</a><a href="/AI_OS/#account">계정</a></nav></div>
 
   <main id="main">
     <section id="home" class="hero panel-view active">
       <div class="eyebrow">OPEN · VERIFIABLE · REPRODUCIBLE</div>
       <h1>실험은 투명하게,<br><span>결과는 누구나 보게.</span></h1>
       <p>NEXION은 ENGINE과 CORE SDK의 검증 가능한 공동연구를 공개하는 연구 포털입니다. 공개 가능한 시험 조건·수치·그래프·실패·개발 내용과 SDK를 로그인이나 개별 승인 없이 제공합니다.</p>
-      <div class="hero-actions">
-        <button class="button primary" data-go="research">검증 결과·그래프 보기</button>
-        <button class="button ghost" data-go="research">공개 SDK 받기</button>
-      </div>
+      <div class="hero-actions"><a class="button ghost" href="/AI_OS/research/process.html">연구 과정 보기</a><a class="button primary" href="/AI_OS/research/results.html">검증 결과·그래프 보기</a><a class="button ghost" href="/AI_OS/research/downloads.html">공개 SDK 받기</a></div>
       <div class="metrics" id="publicMetrics">
         <article><strong>매일 08:00</strong><span>연구·SDK 결과 갱신</span></article>
         <article><strong>검증 수치</strong><span>그래프·실패·한계 공개</span></article>
@@ -38,180 +35,7 @@
       </div>
     </section>
 
-    <section id="research" class="panel-view section-shell">
-      <div class="section-head"><div><span class="eyebrow">RESEARCH</span><h2>ENGINE · CORE SDK</h2></div><p>검증된 결과만 SDK로 이동하며, 버전·해시·테스트 근거를 함께 관리합니다.</p></div>
-      <section class="research-primer" aria-labelledby="researchPrimerHeading">
-        <div class="primer-intro">
-          <span class="eyebrow">WHAT NEXION DOES</span>
-          <h3 id="researchPrimerHeading">여러 AI 개체가 장애 속에서도 일을 이어갈 수 있는지 시험합니다.</h3>
-          <p>NEXION은 아직 실제 로봇이나 공장을 움직이는 제품이 아닙니다. Python으로 만든 <strong>오프라인 분산 지능 실험실</strong>입니다. 가상 개체에 일을 배정하고, 한 개체가 멈추거나 오래된 정보를 보내면 다른 개체가 안전하게 이어받는지 반복 측정합니다.</p>
-          <div class="scope-pills"><span>현재: 오프라인 시뮬레이션</span><span>검증: 실패·복구·동의 철회</span><span>미구현: 실장비·자동 배포</span></div>
-        </div>
-        <div class="research-metrics" aria-label="2026년 12월 4일 실제 연구 결과 요약">
-          <article><strong>9,600회</strong><span>주 비교 반복 7,200회와 TTL 민감도 2,400회</span></article>
-          <article><strong>700 → 400</strong><span>5노드 건강 이상 조건의 오류 준비 건수</span></article>
-          <article><strong>2.5배</strong><span>직접 공유가 사용한 통신 시도 증가량</span></article>
-        </div>
-        <div class="swarm-demo" id="swarmDemo">
-          <div class="demo-heading"><div><span class="eyebrow">VISIBLE DEMO</span><h4>장애 발생과 작업 재배정</h4></div><button id="swarmDemoButton" class="button primary" type="button">장애 발생 재현</button></div>
-          <p id="swarmDemoStatus" class="demo-status">정상 상태: NEX-A가 탐색 작업을 맡고 NEX-B는 대기합니다.</p>
-          <div class="node-grid">
-            <article class="demo-node" data-node="a"><span>NEX-A · 감지</span><strong>탐색 담당</strong><small>에너지 90%</small></article>
-            <article class="demo-node" data-node="b"><span>NEX-B · 감지</span><strong>대기</strong><small>에너지 70%</small></article>
-            <article class="demo-node" data-node="c"><span>NEX-C · 이동</span><strong>이동 담당</strong><small>에너지 80%</small></article>
-          </div>
-          <small class="muted">브라우저 설명용 모형입니다. 실제 SDK의 <code>Swarm.dispatch()</code>와 <code>fail_unit()</code> 동작을 단순화해 보여주며 외부 장비에는 연결되지 않습니다.</small>
-        </div>
-      </section>
-      <section class="visual-results" aria-labelledby="visualResultsHeading">
-        <div class="archive-heading"><div><span class="eyebrow">VERIFIED RESULT GRAPHS</span><h3 id="visualResultsHeading">검증 결과 그래프</h3></div><p class="muted">막대 길이는 같은 그래프 안에서만 비교합니다. 모든 막대에 실제 값과 단위를 직접 표시했습니다.</p></div>
-        <div class="chart-grid">
-<figure class="result-chart" aria-labelledby="chartRecoveryTitle">
-<figcaption><strong id="chartRecoveryTitle">TTL2 잘못된 재개 판정</strong><span>낮을수록 좋음 · 각 방식 1,100건, 시드 0–99</span></figcaption>
-<div class="bar-row"><span>마지막 정상값</span><div class="bar-track"><i class="bar-fill series-central" style="width:100%"></i></div><strong>300건</strong></div>
-<div class="bar-row"><span>신선한 두 보고</span><div class="bar-track"><i class="bar-fill series-direct" style="width:66.67%"></i></div><strong>200건</strong></div>
-<div class="bar-row"><span>출처·검토 이후</span><div class="bar-track"><i class="bar-fill series-confirm" style="width:66.67%"></i></div><strong>200건</strong></div>
-<p>두 보고는 불일치 오류 100건을 차단했지만 공통 고장과 지연 고장 각 100건은 남았습니다. C는 오류를 더 줄이지 못하고 정상·검토 존재 700건 중 600건을 보류했습니다.</p>
-<small>근거: 2026-12-04 기본 3,300건 × 2회, CSV·JSONL·summary 바이트 일치. 합성 fixture 결과이며 현장 확률이 아닙니다.</small></figure>
-
-          <figure class="result-chart" aria-labelledby="chartErrorTitle">
-            <figcaption><strong id="chartErrorTitle">5노드 건강 이상: 오류 준비 건수</strong><span>낮을수록 좋음 · 불량 노드-틱 5,575개</span></figcaption>
-            <div class="bar-row"><span>중앙 허브</span><div class="bar-track"><i class="bar-fill series-central" style="width:100%"></i></div><strong>700건</strong></div>
-            <div class="bar-row"><span>직접 공유</span><div class="bar-track"><i class="bar-fill series-direct" style="width:57.14%"></i></div><strong>400건</strong></div>
-            <div class="bar-row"><span>직접+확인</span><div class="bar-track"><i class="bar-fill series-confirm" style="width:57.14%"></i></div><strong>400건</strong></div>
-            <p>직접 공유는 중앙 대비 300건 감소했습니다. 추가 두 벡터 확인은 더 줄이지 못했습니다.</p>
-            <small>근거: 2026-12-01, 실행당 3,600회 × 2회. CSV·판단 추적 바이트 일치.</small>
-          </figure>
-          <figure class="result-chart" aria-labelledby="chartCommTitle">
-            <figcaption><strong id="chartCommTitle">같은 조건의 통신 시도</strong><span>낮을수록 통신 비용이 적음</span></figcaption>
-            <div class="bar-row"><span>중앙 허브</span><div class="bar-track"><i class="bar-fill series-central" style="width:40%"></i></div><strong>38,400회</strong></div>
-            <div class="bar-row"><span>직접 공유</span><div class="bar-track"><i class="bar-fill series-direct" style="width:100%"></i></div><strong>96,000회</strong></div>
-            <div class="bar-row"><span>직접+확인</span><div class="bar-track"><i class="bar-fill series-confirm" style="width:100%"></i></div><strong>96,000회</strong></div>
-            <p>오류 준비 감소의 대가로 직접 공유의 통신 시도가 중앙 방식의 2.5배가 됐습니다.</p>
-            <small>방식별 메시지 전송 시도 합계이며 실제 네트워크 트래픽 측정값은 아닙니다.</small>
-          </figure>
-          <figure class="result-chart" aria-labelledby="chartTtlTitle">
-            <figcaption><strong id="chartTtlTitle">분할 조건: 오래된 정보 오류 수용</strong><span>낮을수록 좋음</span></figcaption>
-            <div class="bar-row"><span>캐시</span><div class="bar-track"><i class="bar-fill series-central" style="width:100%"></i></div><strong>1,139건</strong></div>
-            <div class="bar-row"><span>TTL 1틱</span><div class="bar-track"><i class="bar-fill series-direct" style="width:8.78%"></i></div><strong>100건</strong></div>
-            <div class="bar-row"><span>TTL 2틱</span><div class="bar-track"><i class="bar-fill series-direct" style="width:17.56%"></i></div><strong>200건</strong></div>
-            <div class="bar-row"><span>TTL 4틱</span><div class="bar-track"><i class="bar-fill series-direct" style="width:35.12%"></i></div><strong>400건</strong></div>
-            <p>TTL은 오류 수용을 줄였지만, 짧을수록 정상 정보 거부가 늘어나는 절충이 확인됐습니다.</p>
-            <small>근거: 2026-11-30, 실행당 2,800회. 두 실행의 행·추적 로그가 시간 값을 제외하고 일치.</small>
-          </figure>
-          <figure class="result-chart" aria-labelledby="chartRouteTitle">
-            <figcaption><strong id="chartRouteTitle">새 장애물 조건: 경로 성공</strong><span>조건당 300쌍 · 높을수록 좋음</span></figcaption>
-            <div class="bar-row"><span>고정 경로</span><div class="bar-track"><i class="bar-fill series-central" style="width:0%"></i></div><strong>0/300</strong></div>
-            <div class="bar-row"><span>재계획</span><div class="bar-track"><i class="bar-fill series-direct" style="width:70%"></i></div><strong>210/300</strong></div>
-            <p>재계획의 쌍별 성공률 차이는 +70.0%p, 부트스트랩 95% 구간은 64.67–75.0%p였습니다.</p>
-            <small>근거: 2026-11-29, 총 3,000개 결과. 같은 시드 재실행이므로 독립 표본 재현은 아님.</small>
-          </figure>
-          <figure class="result-chart" aria-labelledby="chartSourceTtlTitle">
-            <figcaption><strong id="chartSourceTtlTitle">5노드 상태 이상: 원본 TTL 보정의 오류 준비</strong><span>건수 · 낮을수록 좋음 · 같은 100시드 모의 조건</span></figcaption>
-            <div class="bar-row"><span>TTL1 중앙 원래</span><div class="bar-track"><i class="bar-fill series-central" style="width:100%"></i></div><strong>700건</strong></div>
-            <div class="bar-row"><span>TTL1 원본TTL</span><div class="bar-track"><i class="bar-fill series-confirm" style="width:14.29%"></i></div><strong>100건</strong></div>
-            <div class="bar-row"><span>TTL1 직접 공유</span><div class="bar-track"><i class="bar-fill series-direct" style="width:57.14%"></i></div><strong>400건</strong></div>
-            <div class="bar-row"><span>TTL2 중앙 원래</span><div class="bar-track"><i class="bar-fill series-central" style="width:100%"></i></div><strong>700건</strong></div>
-            <div class="bar-row"><span>TTL2 원본TTL</span><div class="bar-track"><i class="bar-fill series-confirm" style="width:100%"></i></div><strong>700건</strong></div>
-            <div class="bar-row"><span>TTL2 직접 공유</span><div class="bar-track"><i class="bar-fill series-direct" style="width:57.14%"></i></div><strong>400건</strong></div>
-            <p>원본 타임스탬프 보정은 TTL1에서 오류 준비를 줄였지만 정상 보류가 14,940건으로 커졌고, TTL2에서는 오류 준비가 700건으로 줄지 않았습니다.</p>
-            <small>근거: 2026-12-02. TTL2 주 비교는 3,600회×2 재현, TTL1 민감도는 1,200회 단일 실행입니다. 실제 장비나 네트워크 측정이 아닙니다.</small>
-          </figure>
-        </div>
-        <div class="chart-legend" aria-label="그래프 범례"><span><i class="legend-central"></i>중앙·기준 방식</span><span><i class="legend-direct"></i>직접 공유·재계획·TTL</span><span><i class="legend-confirm"></i>추가 확인 방식</span></div>
-      </section>
-      <section class="physical-ai" aria-labelledby="physicalAiHeading">
-        <div class="archive-heading"><div><span class="eyebrow">PHYSICAL AI APPLICATIONS</span><h3 id="physicalAiHeading">실제 Physical AI에 어떻게 쓸 수 있나</h3></div><p class="muted">아래는 현재 오프라인 연구 결과를 실제 장비에 적용할 때의 구체적 사용 예입니다. 아직 현장 실증이 끝난 기능으로 표현하지 않습니다.</p></div>
-        <div class="physical-flow" aria-label="Physical AI 적용 흐름">
-          <div><strong>로봇·센서 상태</strong><span>위치, 배터리, 건강도, 관측 시각</span></div><b>→</b><div><strong>NEXION 판단 관문</strong><span>최신성·권한·장애·철회 검사</span></div><b>→</b><div><strong>작업 재계획 제안</strong><span>가능한 개체에 임무 재배정</span></div><b>→</b><div class="future-step"><strong>사람·안전 제어 승인</strong><span>현재 미구현인 실제 장비 명령 단계</span></div>
-        </div>
-        <div class="use-case-grid">
-          <article><span class="case-label">물류 로봇</span><h4>멈춘 운반 로봇의 작업 인계</h4><p>로봇 A의 배터리·센서 상태가 기준 아래로 내려가면 진행 중 운반 작업을 대기 상태로 되돌리고, 같은 능력을 가진 로봇 B에 재배정하는 데 사용할 수 있습니다.</p><dl><div><dt>연결되는 연구</dt><dd>Swarm 장애 재배정, 상태 최신성, 체크포인트</dd></div><div><dt>현장 적용 전 필요</dt><dd>ROS 2 어댑터, 충돌 회피, 지도 검증, E-stop, 작업자 승인</dd></div></dl></article>
-          <article><span class="case-label">설비 점검 로봇</span><h4>오래된 센서 판단 차단</h4><p>배관·전력 설비를 점검하는 이동 로봇이 통신 지연으로 오래된 온도나 진동 값을 받았을 때, TTL을 넘은 상태를 근거로 다음 행동을 준비하지 않도록 차단할 수 있습니다.</p><dl><div><dt>연결되는 연구</dt><dd>TTL 1·2·4틱 비교, 오류 수용과 정상 보류 절충</dd></div><div><dt>현장 적용 전 필요</dt><dd>센서 시간 동기화, 안전 임계값 검증, 읽기 전용 시범, 현장 안전 평가</dd></div></dl></article>
-          <article><span class="case-label">농업 로봇</span><h4>작업 구역 변경과 안전한 재계획</h4><p>주행 경로에 사람·동물·새 장애물이 나타나면 기존 경로를 계속 따르지 않고 정지하거나 안전한 경로를 다시 계산하는 판단 관문으로 확장할 수 있습니다.</p><dl><div><dt>연결되는 연구</dt><dd>새 장애물 조건 재계획 210/300, 목표 봉쇄 시 0/300</dd></div><div><dt>현장 적용 전 필요</dt><dd>실시간 인식 검증, 지형·날씨 시험, 보수적 정지 정책, 감독자 승인</dd></div></dl></article>
-          <article><span class="case-label">재난 대응 로봇</span><h4>통신 단절 중 잘못된 합의 방지</h4><p>연결이 불안정한 구조 현장에서 여러 로봇이 서로 다른 상태를 갖게 될 때, 오래되거나 검증되지 않은 정보를 근거로 임무를 실행하지 않고 보류·검토하도록 만들 수 있습니다.</p><dl><div><dt>연결되는 연구</dt><dd>직접 상태 공유, 허브 격리, 복구 확인, 철회 저널</dd></div><div><dt>현장 적용 전 필요</dt><dd>실제 무선망 시험, 다중 로봇 합의, 인명 안전 규칙, 독립 안전성 평가</dd></div></dl></article>
-        </div>
-        <div class="outcome-grid">
-          <article><strong>고장에 강한 작업 배정</strong><p>한 개체의 실패가 전체 작업 중단으로 번지지 않도록 재배정 규칙과 감사 기록을 제공합니다.</p></article>
-          <article><strong>오래된 정보의 명시적 차단</strong><p>상태가 최신인지 확인하고 불확실하면 실행보다 보류를 선택하는 안전 관문을 제공합니다.</p></article>
-          <article><strong>재현 가능한 사전 검증</strong><p>실제 장비에 연결하기 전에 같은 조건·시드·추적 로그로 정책을 비교할 수 있습니다.</p></article>
-          <article><strong>실패를 숨기지 않는 개발 근거</strong><p>성공률뿐 아니라 통신 비용, 정상 보류, 회귀 오류와 미구현 항목을 함께 남깁니다.</p></article>
-        </div>
-        <div class="roadmap"><strong>현실적인 적용 순서</strong><span class="current">현재: 오프라인 시뮬레이션</span><span>다음: 디지털 트윈·읽기 전용 원격측정</span><span>그다음: Hardware-in-the-loop</span><span>마지막: 감독형 현장 시험</span></div>
-        <p class="physical-warning"><strong>현재 경계:</strong> 실험 브랜치 v0.3.0은 센서 입력부터 자율 판단·안전 검사·제한 행동 실행까지의 런타임을 구현했습니다. 현재 제공 어댑터는 메모리/HIL 시험용이며, 실제 로봇 연결에는 장치별 인증 어댑터·물리 E-stop·충돌 방지·독립 안전성 평가가 추가로 필요합니다.</p>
-        <section class="training-direction" aria-labelledby="trainingDirectionHeading">
-          <div><span class="eyebrow">TRAINING & AUTONOMY ENGINE</span><h4 id="trainingDirectionHeading">학습부터 실제 자율 행동까지 이어지는 Physical AI 엔진</h4><p>NEXION은 로봇 정책을 장애·지연·센서 오류 조건에서 훈련·평가하고, 현장에서는 최신 센서와 유효한 권한을 확인한 뒤 허용된 속도·대상·행동 안에서 스스로 판단하고 행동하는 엔진을 목표로 합니다.</p></div>
-          <div class="training-pipeline" aria-label="Physical AI 학습 엔진 단계">
-            <div><strong>상황 생성</strong><span>정상·장애·지연·센서 오류·권한 철회</span></div><b>→</b><div><strong>정책 훈련</strong><span>모방학습·강화학습·규칙 정책 후보</span></div><b>→</b><div><strong>독립 평가</strong><span>훈련에 쓰지 않은 시드와 반례</span></div><b>→</b><div><strong>안전 관문</strong><span>실패 시 배포 차단·검토 요청</span></div><b>→</b><div><strong>현장 이전</strong><span>디지털 트윈·HIL·감독형 시험</span></div>
-          </div>
-          <div class="engine-modules"><article><strong>Curriculum Engine</strong><span>난이도와 실패 유형을 단계적으로 구성</span></article><article><strong>Scenario & Replay</strong><span>동일 조건 재실행과 반례 보존</span></article><article><strong>Evidence Gate</strong><span>센서 최신성·순서·권한 검사</span></article><article><strong>Policy Screening</strong><span>후보 정책을 독립 확인 표본으로 비교</span></article><article><strong>Bounded Autonomy Runtime</strong><span>감지→판단→안전 검사→제한 행동 실행</span></article><article><strong>Safety Supervisor</strong><span>E-stop·속도·대상·행동 허용목록 강제</span></article></div>
-          <div class="training-metrics"><strong>핵심 평가 지표</strong><span>임무 성공률</span><span>위험 행동 수</span><span>오래된 정보 수용</span><span>장애 복구 시간</span><span>통신·에너지 비용</span><span>새 환경 일반화</span><span>재현 일치율</span><span>감사 기록 완전성</span></div>
-          <ol class="training-phases"><li><strong>1. 기반 안정화</strong><span>Windows SQLite 정리 오류 수정, Python 교차 시험, 전체 CI</span></li><li><strong>2. 학습 루프</strong><span>시나리오·커리큘럼·훈련/검증 데이터 분리와 정책 비교</span></li><li><strong>3. 디지털 트윈</strong><span>로봇 미들웨어의 읽기 전용 상태와 시뮬레이터 연결</span></li><li><strong>4. Hardware-in-the-loop</strong><span>제한된 장치에서 지연·센서·비상 정지 검증</span></li><li><strong>5. 감독형 현장 시험</strong><span>사람 승인·독립 안전성 평가 후 제한 임무부터 적용</span></li></ol>
-          <p class="physical-warning"><strong>실행 원칙:</strong> v0.3.0 런타임은 E-stop이 기본 활성화됩니다. 운영자가 제한 세션을 승인하고 유효기간 있는 권한을 발급한 경우에만 자율 행동하며, 센서가 오래됐거나 순서가 되돌아가거나 속도·대상·행동 범위를 벗어나면 즉시 정지합니다.</p>
-        </section>
-      </section>
-      <section class="full-report" aria-labelledby="fullReportHeading">
-        <div class="archive-heading"><div><span class="eyebrow">FULL TEST & DEVELOPMENT REPORT</span><h3 id="fullReportHeading">시험 내용·결과·개발 변경</h3></div><p class="muted">링크를 열지 않아도 핵심 조건, 수치, 실패와 코드 변경 내용을 이 화면에서 확인할 수 있습니다.</p></div>
-        <details class="report-entry" open>
-          <summary><span><strong>2026-12-01 연구</strong> · 가상 노드 상태 공유 비교</span><span class="result-badge mixed">조건부 결과</span></summary>
-          <div class="report-body">
-            <h4>무엇을 시험했나</h4><p>3·5·9개 가상 노드가 상태를 공유하는 방식을 ① 중앙 허브 ② 노드 간 직접 공유 ③ 직접 공유 후 정상 벡터 두 개 추가 확인으로 나눠 비교했습니다. 각 방식에 정상, 손실·지연, 허브 격리, 한 소스 건강 이상 조건을 적용했습니다.</p>
-            <dl class="test-facts"><div><dt>시험 규모</dt><dd>3개 노드 수 × 100시드 × 4조건 × 3방식 = 실행당 3,600회</dd></div><div><dt>재현</dt><dd>두 번 실행해 총 7,200회. CSV와 판단 추적 파일 바이트 일치</dd></div><div><dt>주요 표본</dt><dd>5노드 건강 이상 조건의 불량 노드-틱 5,575개</dd></div></dl>
-            <div class="table-wrap"><table><thead><tr><th>5노드 조건</th><th>중앙 허브</th><th>직접 공유</th><th>직접+두 벡터 확인</th></tr></thead><tbody><tr><td>정상: 오류 준비 / 정상 보류</td><td>0 / 900</td><td>0 / 500</td><td>0 / 1,000</td></tr><tr><td>손실·지연</td><td>0 / 22,791</td><td>0 / 21,933</td><td>0 / 23,923</td></tr><tr><td>허브 격리</td><td>0 / 6,730</td><td>0 / 5,930</td><td>0 / 6,930</td></tr><tr><td>건강 이상</td><td>700 / 1,800</td><td>400 / 900</td><td>400 / 1,900</td></tr><tr><td>통신 시도</td><td>38,400</td><td>96,000</td><td>96,000</td></tr></tbody></table></div>
-            <h4>판단</h4><p>직접 공유는 이 조건에서 오류 준비 건수를 700에서 400으로 낮췄지만 통신량이 2.5배가 됐습니다. 두 벡터 추가 확인은 오류를 400 아래로 줄이지 못하고 정상 보류를 늘렸으므로 추가 가설은 지지되지 않았습니다.</p>
-            <h4>한계와 실패</h4><ul><li>중앙 방식과 직접 공유 방식의 원본 정보 나이 예산이 완전히 같지 않아 일반적인 우월성으로 주장할 수 없습니다.</li><li>초기 <code>tracemalloc</code> 실행은 시간 초과됐고, 완결된 재실행만 결과에 포함했습니다.</li><li>실제 네트워크·합의·학습·에너지·장치 행동 시험이 아닙니다.</li><li>전체 CI, 실제 제품 통합, MFA 종단 검증은 완료되지 않았습니다.</li></ul>
-          </div>
-        </details>
-        <details class="report-entry">
-          <summary><span><strong>2026-11-30 연구</strong> · 오래된 상태와 복구 조건</span><span class="result-badge mixed">절충 확인</span></summary>
-          <div class="report-body"><h4>시험 설계</h4><p>합성 상태 기록을 캐시, TTL 1·2·4틱, TTL+복구 확인으로 판정해 정상·분할·지연·복구 장애에서 오류 수용과 정상 거부를 비교했습니다. 실행당 2,800회이며 두 실행의 행과 추적 로그가 시간 값을 제외하고 일치했습니다.</p><h4>결과</h4><ul><li>정상 조건의 오류 수용은 모든 방식에서 0이었습니다.</li><li>분할 조건에서 캐시는 오류 정보를 1,139회 수용했습니다. TTL 1·2·4에서는 각각 100·200·400회가 남았습니다.</li><li>복구 장애에서는 TTL과 TTL+복구 확인 모두 100시드 중 41시드에서 오류 수용이 발생해 추가 확인이 개선을 만들지 못했습니다.</li><li>짧은 TTL은 오래된 정보 수용을 줄이는 대신 정상 정보 거부를 늘렸습니다.</li></ul><p class="report-conclusion">결론: TTL은 일부 오류를 줄였지만 안전성의 완전한 증거가 아니며, 복구 확인도 해당 반례를 해결하지 못했습니다.</p></div>
-        </details>
-        <details class="report-entry">
-          <summary><span><strong>2026-11-29 연구</strong> · 장애 발생 후 격자 재계획</span><span class="result-badge pass">재현 일치</span></summary>
-          <div class="report-body"><h4>시험 설계</h4><p>합성 격자에서 경로 결정 뒤 새 장애물이 생겼을 때 고정 경로와 재계획 정책을 비교했습니다. 조건당 300쌍, 총 3,000개 결과를 만들고 같은 시드로 다시 실행했습니다.</p><div class="table-wrap"><table><thead><tr><th>조건</th><th>고정 경로 성공</th><th>재계획 성공</th><th>차이</th></tr></thead><tbody><tr><td>정상</td><td>232/300</td><td>232/300</td><td>0%p</td></tr><tr><td>새 장애물</td><td>0/300</td><td>210/300</td><td>+70.0%p</td></tr><tr><td>목표 봉쇄</td><td>0/300</td><td>0/300</td><td>0%p</td></tr><tr><td>오프라인 정지</td><td>0/300</td><td>0/300</td><td>0%p</td></tr><tr><td>오프라인 계속</td><td>232/300</td><td>232/300</td><td>0%p</td></tr></tbody></table></div><p>새 장애물 개선의 부트스트랩 95% 구간은 64.67–75.0%p였습니다. 재실행 3,000개 결과와 이벤트 로그는 실행 시간 값을 제외하고 일치했습니다. 단, 같은 시드의 결정론적 재실행이며 독립 표본이나 실제 장치 시험은 아닙니다.</p></div>
-        </details>
-        <details class="report-entry" open>
-          <summary><span><strong>CORE SDK 개발·검증</strong> · 실제 변경과 현재 시험 상태</span><span class="result-badge fail">Windows 오류 발견</span></summary>
-          <div class="report-body">
-            <h4>개발된 기능</h4><ul><li><strong>작업 배정과 장애 재배정:</strong> <code>Swarm</code>, <code>Unit</code>, <code>Task</code>가 능력·에너지·온라인 상태에 따라 작업을 배정하고 실패한 개체의 작업을 다시 대기열에 넣습니다.</li><li><strong>권한 차단:</strong> 시설별 승인 증거가 없거나 실제 장비 연결 모드이면 등록을 거부합니다.</li><li><strong>철회·복구 기록:</strong> SQLite 이벤트 저널, 해시 연결, 선택형 HMAC 앵커, 체크포인트와 복구 검토 모형을 포함합니다.</li><li><strong>v0.2 적응 제어:</strong> 시간순 paired-loss 선별, 메모리 내 회로 차단기, 상태 이상 시 fallback·검토 요청을 추가했습니다. 자동 배포나 자동 롤백은 하지 않습니다.</li><li><strong>체크포인트 내구성:</strong> POSIX에서 파일 교체 뒤 상위 디렉터리 동기화를 추가하고 불확실한 저장 상태를 보고하도록 변경했습니다.</li></ul>
-            <h4>2026-12-01 Windows 추가 재검증</h4><dl class="test-facts"><div><dt>환경</dt><dd>Windows · Python 3.13.15 · 다운로드한 v0.2.0 ZIP</dd></div><div><dt>데모</dt><dd>정상: NEX-A 실패 후 survey가 NEX-B로 재배정·완료, 미승인 시설 차단, 실장비 명령 0건</dd></div><div><dt>전체 시험</dt><dd>268개 실행, 14개 오류, 3개 건너뜀, 12.528초</dd></div></dl>
-            <p class="test-failure"><strong>오류 원인:</strong> <code>test_journal_anchor</code>와 <code>test_revocation_journal</code> 일부 시험에서 SQLite 연결이 닫히지 않은 채 임시 데이터베이스를 삭제해 Windows가 <code>WinError 32</code>를 반환했습니다. 계산 결과를 비교하기 전후의 정리 단계 오류이지만, 전체 시험 통과로 표시할 수 없습니다.</p>
-            <h4>v0.3.0 Physical AI 런타임 신규 검증</h4><dl class="test-facts"><div><dt>구현</dt><dd>JSONL 센서 재생, 독립 정책 평가, E-stop 기반 감지→판단→제한 행동 실행</dd></div><div><dt>안전 관문</dt><dd>권한 유효기간, 행동·대상 허용목록, 속도, 명령 나이, 센서 최신성·순서</dd></div><div><dt>신규 시험</dt><dd>학습 엔진 8개 + 자율 런타임 8개 = 16/16 통과</dd></div></dl>
-            <p class="report-conclusion">신규 런타임은 HIL 메모리 어댑터에서 제한 자율 행동을 실제 실행하고, 오래된 센서·재생 센서·만료 권한·미승인 행동·속도 초과에서 E-stop으로 차단했습니다. 실제 로봇 드라이버는 아직 포함하지 않았습니다.</p>
-            <h4>이전 기록된 개발 검증</h4><ul><li>2026-11-28: 적응 상태와 회로 차단기 체크포인트 저장, 체크포인트 실패 회귀 시험 추가.</li><li>2026-11-29: 체크포인트 HMAC 인증, 중복 JSON 키 거부, 다운그레이드 거부와 레거시 호환 시험 추가.</li><li>2026-11-30: POSIX 디렉터리 동기화 추가. 당시 보고서에는 체크포인트 관련 16/16 통과가 기록됐지만 전체 통합 시험 통과를 뜻하지 않습니다.</li></ul>
-            <p class="report-conclusion">현재 판정: 데모 핵심 흐름은 동작하지만 Windows 전체 회귀 시험은 실패 상태입니다. 다음 개발 우선순위는 SQLite 연결 수명 정리와 Python 3.10/3.13·Windows/Linux 교차 시험입니다.</p>
-          </div>
-        </details>
-      </section>
-      <div class="research-archive">
-        <div class="archive-heading">
-          <div><span class="eyebrow">PUBLIC RESEARCH LOG</span><h3>공개 연구 기록</h3></div>
-          <p class="muted">실제로 보존된 보고서와 재현 기록의 시험 조건·수치·그래프·실패와 개발 내용을 날짜별로 공개합니다. 공개 가능한 SDK는 로그인이나 개별 승인 없이 바로 내려받을 수 있습니다.</p>
-        </div>
-        <div class="card-grid public-research-grid">
-<article class="card"><div class="tag">2026-12-04 · RESEARCH / SDK</div><h3>상태 복구 증거와 인증 순서 체크포인트</h3><p>11개 합성 조건·100개 시드·세 정책으로 기본 3,300건을 두 번, TTL1·4를 6,600건 시험해 총 13,200건을 비교했습니다. TTL2 잘못된 재개는 마지막 정상값 300건, 신선한 두 보고 200건, 출처·검토 이후 200건이었습니다.</p><p>신선한 두 보고는 불일치 오류 100건을 0건으로 줄였지만 공통 고장과 지연 고장 각 100건은 남았습니다. 가장 엄격한 방식은 정상·검토 존재 700건 중 600건을 보류해 가용성 비용이 컸습니다.</p><p>SDK는 인증 체크포인트와 프로세스 간 순서 복구를 추가해 부분 시험 19/19를 통과했습니다. 외부 순서 기준, 강제 종료·동시 기록, Windows 내구성, ROS 2, HIL·실장비와 전체 CI는 미검증이며 버전 0.2.0과 공개 ZIP은 변경하지 않았습니다.</p><a class="text-link" href="research/2026-12-04.html">방법·SDK 변경·실패·한계 보기</a></article>
-<article class="card"><div class="tag">2026-12-03 · RESEARCH / SDK</div><h3>ACK 오완료와 재시작 피드백 격리</h3><p>10개 조건·100개 시드의 기본·반복·TTL 민감도를 합쳐 5,000 trial 호출을 비교했습니다. 기본 비정상 900건에서 ACK 단독 오완료는 300건, 독립 상태 확인은 0건이었고 정상 100건은 모두 수용했습니다.</p><p>SDK 요청 ID를 UUID 문자열로 바꾸고 외부 순서 기준을 주입해 새 인스턴스의 지연 피드백 오인 수락을 차단했습니다. 부분 시험 12/12는 통과했지만 당시 영속 저장·인증·실제 재시작·전체 CI는 미검증이었습니다.</p><a class="text-link" href="research/2026-12-03.html">방법·SDK 변경·실패·한계 보기</a></article>
-          <article class="card"><div class="tag">2026-12-02 · RESEARCH / SDK</div><h3>원본 정보 유효기간 비교와 모의 I/O 안전 게이트</h3><p>3·5·9개 가상 노드, 100개 시드, 4개 장애 조건과 48틱에서 중앙 원래 방식·원본 타임스탬프 TTL 보정·직접 공유를 비교했습니다. 주 비교 3,600회씩 두 번과 TTL1·4 민감도 2,400회를 합쳐 9,600회이며, 두 주 실행의 CSV와 추적 로그는 바이트 단위로 일치했습니다.</p><p>5노드 TTL2 상태 이상에서 오류 준비는 700·700·400건이었고, 원본 TTL 보정은 가설대로 개선되지 않았습니다. 직접 공유는 400건으로 낮았지만 통신 시도가 96,000회로 중앙 38,400회의 2.5배였습니다.</p><p>SDK 커밋 cdb950f는 ENGINE 메모리 런타임에서 재현한 미래 시각·failed 상태·NaN 속도 제한의 3개 결함을 직접 채택하지 않고, 별도 SimulationGate를 추가했습니다. 추출 부분 집합의 신규 시험 8/8과 단일 합성 연동은 통과했지만 전체 SDK 회귀·ROS 2·영속 복구·다중 장치·실장비 시험은 미실행이므로 v0.2.0 공개 ZIP은 교체하지 않았습니다.</p><a class="text-link" href="research/2026-12-02.html">방법·SDK 변경·실패·한계와 다음 시험 보기</a></article>
-          <article class="card"><div class="tag">2026-12-01 · RESEARCH</div><h3>가상 노드 상태 공유 비교</h3><p>3·5·9개 가상 노드에서 중앙 허브, 직접 공유, 이중 확인 방식을 비교했습니다. 5노드 건강 이상 조건에서 직접 공유의 평균 오류 준비율은 중앙 방식보다 낮았지만 통신 시도는 2.5배였고, 이중 확인은 오류를 더 줄이지 못했습니다.</p><a class="text-link" href="research/2026-12-01.html">상세 결과와 한계 보기</a></article>
-          <article class="card"><div class="tag">2026-11-30 · RESEARCH</div><h3>오래된 상태 판정과 복구 조건</h3><p>2,800회 합성 시험을 두 번 재현했습니다. TTL은 오래된 상태 수용을 줄였지만 분할 상황의 오류 판정을 완전히 제거하지 못했고, 추가 복구 조건도 반례에서 개선을 만들지 못했습니다.</p><a class="text-link" href="research/2026-11-30.html">상세 결과와 한계 보기</a></article>
-          <article class="card"><div class="tag">2026-11-29 · RESEARCH</div><h3>장애 발생 후 격자 재계획</h3><p>3,000개 합성 결과를 재현했습니다. 새 장애물 조건에서 재계획 방식은 고정 경로보다 높은 성공률을 보였지만, 단일 에이전트 가상 시험이며 분산 제어·학습·물리 안전성의 증거는 아닙니다.</p><a class="text-link" href="research/2026-11-29.html">상세 결과와 한계 보기</a></article>
-          <article class="card"><div class="tag">2026-11-28 · ENGINE / SDK</div><h3>연구 기반과 포털 구축 상태</h3><p>ENGINE과 CORE SDK 실험 브랜치, 연구 정책, 논문 계획 및 제한 자료 승인 체계를 정리했습니다. 자동 배포, 실제 제품 적용, 전체 CI와 관리자 MFA 종단 검증은 완료로 보지 않습니다.</p><a class="text-link" href="research/2026-11-28.html">구축 상태와 검증 범위 보기</a></article>
-        </div>
-        <p><a class="button ghost archive-button" href="research/">날짜별 공개 연구 전체 보기</a></p>
-      </div>
-      <section class="public-downloads" aria-labelledby="publicDownloadsHeading">
-        <div><span class="eyebrow">OPEN DOWNLOADS</span><h3 id="publicDownloadsHeading">공개 연구·SDK 바로 받기</h3><p>검증되어 공개 가능한 자료는 로그인, 참여 신청, 개별 승인 없이 이용할 수 있습니다. 개인정보·비밀키·인증정보가 포함된 원본만 공개 대상에서 제외합니다.</p></div>
-        <div class="public-download-actions">
-          <a class="button primary" href="downloads/nexion-physical-ai-engine-v0.3.0.zip" download>Physical AI Engine v0.3.0</a>
-          <a class="button ghost" href="downloads/nexion-core-sdk-v0.2.0.zip" download>CORE SDK v0.2.0</a>
-          <a class="button ghost" href="downloads/nexion-core-sdk-v0.1.0.zip" download>CORE SDK v0.1.0</a>
-          <a class="button ghost" href="research/">전체 연구 기록</a>
-          <a class="button ghost" href="research/public-index.json" download>공개 연구 색인 JSON</a>
-        </div>
-        <small class="muted">v0.3.0 commit 4dbf447 · SHA-256 5F209F9438D1DBB066DEACDB7A8EBB5216E1CF70E1F80172D91C8354A2772D1B</small>
-      </section>
-      <div id="catalog" class="hidden" aria-hidden="true"></div>
-    </section>
+    <section id="research" class="panel-view section-shell"><div class="section-head"><div><span class="eyebrow">NEXION RESEARCH</span><h2>연구·검증·다운로드</h2></div></div><div class="destination-grid"><article class="card"><span class="eyebrow">RESEARCH PROCESS</span><h2>연구 과정</h2><p>어떤 문제를 연구하고, 어떤 방법으로 개발·실험했는지 날짜별로 확인합니다.</p><a class="button primary" href="/AI_OS/research/process.html">연구 과정 보기</a></article><article class="card"><span class="eyebrow">VERIFICATION RESULTS</span><h2>검증 결과</h2><p>실제 측정값과 그래프, 시험의 성공·실패 및 검증 한계를 확인합니다.</p><a class="button primary" href="/AI_OS/research/results.html">검증 결과 보기</a></article><article class="card"><span class="eyebrow">SDK DOWNLOADS</span><h2>SDK 다운로드</h2><p>공개된 버전별 파일을 내려받고 파일 해시와 실행 방법을 확인합니다.</p><a class="button primary" href="/AI_OS/research/downloads.html">SDK 내려받기</a></article></div><div id="catalog" class="hidden"></div></section>
 
     <section id="directory" class="panel-view section-shell">
       <div class="section-head"><div><span class="eyebrow">PUBLIC DIRECTORY</span><h2>공개 참여자 명단</h2></div><p>공개에 별도 동의한 승인 참여자의 가명·분야만 표시합니다.</p></div>
@@ -271,9 +95,9 @@
         <div class="owner-sdk-downloads">
           <div><h4>CORE SDK 다운로드</h4><p class="muted">검증한 실험 브랜치를 이 사이트에 고정 ZIP으로 보관했습니다. 현재 검증 범위와 미구현 항목은 각 기록 본문과 SDK 문서를 함께 확인하십시오.</p></div>
           <div class="sdk-download-actions">
-            <a class="button primary" href="downloads/nexion-physical-ai-engine-v0.3.0.zip" download>Physical AI Engine v0.3.0 다운로드</a>
-            <a class="button ghost" href="downloads/nexion-core-sdk-v0.2.0.zip" download>CORE SDK v0.2.0 다운로드</a>
-            <a class="button ghost" href="downloads/nexion-core-sdk-v0.1.0.zip" download>CORE SDK v0.1.0 다운로드</a>
+            <a class="button primary" href="downloads/nexion-physical-ai-engine-v0.3.0.zip" download="">Physical AI Engine v0.3.0 다운로드</a>
+            <a class="button ghost" href="downloads/nexion-core-sdk-v0.2.0.zip" download="">CORE SDK v0.2.0 다운로드</a>
+            <a class="button ghost" href="downloads/nexion-core-sdk-v0.1.0.zip" download="">CORE SDK v0.1.0 다운로드</a>
           </div>
           <small class="muted">v0.3.0 commit 4dbf447 · SHA-256 5F209F9438D1DBB066DEACDB7A8EBB5216E1CF70E1F80172D91C8354A2772D1B<br>v0.2.0 commit 559f9c883e1c · SHA-256 800751624FA6DC439033357A19764C65943D0101D8C994E3670C54F27BB84DC4</small>
         </div>
@@ -357,6 +181,6 @@ py -3.10 -m unittest tests.test_physical_training tests.test_physical_runtime -v
   <footer><span>NEXION · 3DPDKR</span><span>관리 문의: 3dpdkr@gmail.com</span></footer>
   <script type="module" src="assets/app.js?v=20261205-recovery-1"></script>
   <script type="module" src="assets/owner-archive.js?v=20261201-2"></script>
-  <script type="module" src="assets/research-demo.js?v=20261201-1"></script>
+  
 </body>
 </html>
