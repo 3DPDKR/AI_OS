@@ -1,7 +1,21 @@
 {
-  "generated_at": "2026-12-04T08:00:00+09:00",
+  "generated_at": "2026-12-05T08:00:00+09:00",
   "source_policy": "public summaries only; restricted raw materials remain approval-gated",
   "entries": [
+    {
+      "date": "2026-12-05",
+      "category": "RESEARCH",
+      "title": "시간 변화형 합성 상태 관측 비교",
+      "url": "2026-12-05.html"
+    },
+    {
+      "date": "2026-12-05",
+      "category": "SDK",
+      "title": "외부 신뢰 순서 기준 갱신 및 불일치 차단",
+      "url": "2026-12-05.html#sdk-trusted-floor",
+      "commit": "b23945b691c6d2632ab2fd83c0ce7d1231432288",
+      "release": false
+    },
     {
       "date": "2026-12-04",
       "category": "RESEARCH",
