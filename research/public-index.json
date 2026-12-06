@@ -1,7 +1,21 @@
 {
-  "generated_at": "2026-12-05T08:00:00+09:00",
+  "generated_at": "2026-12-06T08:00:00+09:00",
   "source_policy": "public summaries only; restricted raw materials remain approval-gated",
   "entries": [
+    {
+      "date": "2026-12-06",
+      "category": "RESEARCH",
+      "title": "선택 행동의 최종 완료 보상 학습",
+      "url": "2026-12-06.html"
+    },
+    {
+      "date": "2026-12-06",
+      "category": "SDK",
+      "title": "전체 Python 패키지 복원 및 ENGINE 후보 판정",
+      "url": "2026-12-06.html#sdk-full-package",
+      "commit": "b23945b691c6d2632ab2fd83c0ce7d1231432288",
+      "release": false
+    },
     {
       "date": "2026-12-05",
       "category": "RESEARCH",
