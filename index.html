@@ -20,7 +20,7 @@
       <select id="locale" aria-label="언어 선택"></select>
       <button id="authButton" class="button ghost" type="button">로그인</button>
     </div>
-  </header><div class="portal-page-navigation"><nav class="page-navigation" aria-label="연구 페이지"><a href="/AI_OS/">홈</a><a href="/AI_OS/research/process.html">연구 과정</a><a href="/AI_OS/research/results.html">검증 결과</a><a href="/AI_OS/research/downloads.html">SDK 다운로드</a><a href="/AI_OS/#account">계정</a></nav></div>
+  </header><div class="portal-page-navigation"><nav class="page-navigation" aria-label="연구 페이지"><a href="/AI_OS/">홈</a><a href="/AI_OS/research/process.html">연구 과정</a><a href="/AI_OS/research/results.html">검증 결과</a><a href="/AI_OS/research/downloads.html">SDK 다운로드</a><a href="/AI_OS/admin.html">공개 운영 센터</a><a href="/AI_OS/research/archive.html">연구 원문</a><a href="/AI_OS/#account">계정</a></nav></div>
 
   <main id="main">
     <section id="home" class="hero panel-view active">
@@ -35,7 +35,7 @@
       </div>
     </section>
 
-    <section id="research" class="panel-view section-shell"><div class="section-head"><div><span class="eyebrow">NEXION RESEARCH</span><h2>연구·검증·다운로드</h2></div></div><div class="destination-grid"><article class="card"><span class="eyebrow">RESEARCH PROCESS</span><h2>연구 과정</h2><p>어떤 문제를 연구하고, 어떤 방법으로 개발·실험했는지 날짜별로 확인합니다.</p><a class="button primary" href="/AI_OS/research/process.html">연구 과정 보기</a></article><article class="card"><span class="eyebrow">VERIFICATION RESULTS</span><h2>검증 결과</h2><p>실제 측정값과 그래프, 시험의 성공·실패 및 검증 한계를 확인합니다.</p><a class="button primary" href="/AI_OS/research/results.html">검증 결과 보기</a></article><article class="card"><span class="eyebrow">SDK DOWNLOADS</span><h2>SDK 다운로드</h2><p>공개된 버전별 파일을 내려받고 파일 해시와 실행 방법을 확인합니다.</p><a class="button primary" href="/AI_OS/research/downloads.html">SDK 내려받기</a></article></div><article class="card" aria-labelledby="latestResearchTitle"><div class="tag">2026-12-07 · RESEARCH</div><h3 id="latestResearchTitle">확인된 실패 기반 복구 선택과 별도 공간 구조 평가</h3><p><strong>목적·환경:</strong> 실패가 관측으로 확인된 뒤에만 복구 후보를 허용하는 게이트를 고정 규칙 및 경험 정책과 비교했습니다. Linux·Python 3.13.5 합성 평행 경로 그래프에서 훈련 12,000건과 평가 12,000건을 두 번 실행해 총 48,000에피소드를 확인했습니다.</p><div class="result-chart" role="group" aria-labelledby="homeRecoveryChart"><div id="homeRecoveryChart"><strong>합성 평가 성공률</strong><span class="muted"> · 높을수록 좋음, 같은 3,000개 평가 사례 안에서만 비교</span></div><div class="bar-row"><span>고정 규칙</span><div class="bar-track"><i class="bar-fill series-central" style="width:100%"></i></div><strong>77.83%</strong></div><div class="bar-row"><span>제한 없는 학습</span><div class="bar-track"><i class="bar-fill series-direct" style="width:97.26%"></i></div><strong>75.70%</strong></div><div class="bar-row"><span>실패 확인+고정</span><div class="bar-track"><i class="bar-fill series-confirm" style="width:99.41%"></i></div><strong>77.37%</strong></div><div class="bar-row"><span>실패 확인+학습</span><div class="bar-track"><i class="bar-fill series-confirm" style="width:98.72%"></i></div><strong>76.83%</strong></div><p>실패 확인+학습은 제한 없는 학습보다 +1.13%p였지만 고정 규칙보다 −1.00%p였습니다. 후보 채택은 보류했습니다.</p></div><p><strong>재현·실패·한계:</strong> 두 실행의 핵심 CSV·추적·요약은 바이트 일치했고 매니페스트 318/318이 일치했습니다. 미확인 복구는 0이 됐지만 고정 기준 대비 우월성은 입증되지 않았습니다. 실제 접촉·통신·에너지·ROS 2·HIL·현장은 미검증입니다.</p><p><strong>SDK:</strong> 독립적인 CORE SDK 새 버전이나 공개 릴리스는 없습니다. 연구 후보는 CORE에 통합하지 않았고 자동 선택은 OFF입니다. 공개 SDK ZIP·버전·SHA-256은 변경하지 않았습니다.</p><p><strong>Physical AI 가치:</strong> 물류·점검·농업·재난 대응에서 확인 전 불필요한 복구를 억제하는 정책 선별 근거가 될 수 있지만 현장 적용 완료가 아닙니다. 장치 어댑터, 인간 승인, 물리 E-stop, 충돌 방지, 독립 안전성 평가와 감독형 현장 시험이 필요합니다.</p><a class="button primary" href="/AI_OS/research/2026-12-07.html">전체 수치·재현·한계 보기</a></article><div id="catalog" class="hidden"></div></section>
+    <section id="research" class="panel-view section-shell"><div class="section-head"><div><span class="eyebrow">NEXION RESEARCH</span><h2>연구·검증·다운로드</h2></div></div><div class="destination-grid"><article class="card"><span class="eyebrow">RESEARCH PROCESS</span><h2>연구 과정</h2><p>어떤 문제를 연구하고, 어떤 방법으로 개발·실험했는지 날짜별로 확인합니다.</p><a class="button primary" href="/AI_OS/research/process.html">연구 과정 보기</a></article><article class="card"><span class="eyebrow">VERIFICATION RESULTS</span><h2>검증 결과</h2><p>실제 측정값과 그래프, 시험의 성공·실패 및 검증 한계를 확인합니다.</p><a class="button primary" href="/AI_OS/research/results.html">검증 결과 보기</a></article><article class="card"><span class="eyebrow">SDK DOWNLOADS</span><h2>SDK 다운로드</h2><p>공개된 버전별 파일을 내려받고 파일 해시와 실행 방법을 확인합니다.</p><a class="button primary" href="/AI_OS/research/downloads.html">SDK 내려받기</a></article></div><article class="card" aria-labelledby="latestResearchTitle"><div class="tag">2026-12-29 · RESEARCH / SDK</div><h3 id="latestResearchTitle">검출 기준 확보와 SDK 내부 검증 통과</h3><p><strong>확보한 기준:</strong> 12/27 TinyDetector 합성 시험 mAP@0.5 74.82%(고정 OpenCV 1.45%), 12/29 SDK 소스 456/456건·설치본 452/452건 및 replay 3/3 통과를 보고했습니다.</p><p><strong>부분 개선:</strong> 어려운 배경 학습은 같은 12/29 강한 흐림 시험에서 전일 모델 대비 오검출을 476→306건 줄였습니다. 다만 12/27 기준 대비 회귀 성능 하락으로 신규 모델은 기각했습니다. SDK 확정 기억 후보 역시 정확 선택 감소로 기각했습니다.</p><p><strong>현재 상태:</strong> 합성·Linux 내부 연구 기준입니다. 실기·ROS 2·Windows 전체 회귀는 미검증이며 공개 ENGINE v0.3.0·CORE SDK v0.2.0을 유지합니다.</p><a class="button primary" href="/AI_OS/research/results.html#researchProgressResults">통과 성과·부분 개선·남은 과제 보기</a></article><div id="catalog" class="hidden"></div></section>
 
     <section id="directory" class="panel-view section-shell">
       <div class="section-head"><div><span class="eyebrow">PUBLIC DIRECTORY</span><h2>공개 참여자 명단</h2></div><p>공개에 별도 동의한 승인 참여자의 가명·분야만 표시합니다.</p></div>
@@ -88,7 +88,7 @@
 
     <section id="workspace" class="panel-view section-shell">
       <div class="section-head"><div><span class="eyebrow">WORKSPACE</span><h2>나의 연구 공간</h2></div><p>승인 상태, 다운로드 요청, 성과 제출을 한 곳에서 관리합니다.</p></div>
-      <div id="memberStatus" class="card"></div>
+      <p><a class="button primary" href="research/archive.html">전체 연구 원문 공개 열람</a></p><div id="memberStatus" class="card"></div>
       <section id="ownerResearchCard" class="card owner-research-card hidden" aria-labelledby="ownerResearchHeading">
         <div class="owner-research-heading"><div><span class="eyebrow">OWNER ARCHIVE</span><h3 id="ownerResearchHeading">내 전체 연구 기록</h3></div><strong id="ownerResearchCount"></strong></div>
         <p class="muted">소유자 GitHub 계정·등록 UUID·활성 세션이 확인된 경우에만 전체 본문을 표시합니다.</p>
@@ -145,10 +145,20 @@ py -3.10 -m unittest tests.test_physical_training tests.test_physical_runtime -v
     </section>
 
     <section id="admin" class="panel-view section-shell">
-      <div class="section-head"><div><span class="eyebrow">ADMIN CONTROL</span><h2>관리자 운영 센터</h2></div><p>3DPDKR GitHub identity, 등록 관리자 UUID와 활성 세션이 모두 확인되어야 합니다.</p></div>
-      <div id="adminGate" class="card"></div>
+      <div class="section-head"><div><span class="eyebrow">ADMIN CONTROL</span><h2>공개 운영 센터 · 관리자 기능</h2></div><p>연구 현황과 원문은 로그인 없이 공개합니다. 승인·수정 기능에만 관리자 인증이 필요합니다.</p></div>
+      <!-- admin-research-progress:start -->
+<article class="card" aria-labelledby="adminResearchProgress"><div class="tag">연구 현황 · 2026-12-29 기준</div><h3 id="adminResearchProgress">확보 성과와 승격 검토</h3>
+<p><strong>통과 기준:</strong> SDK 소스 456/456건·설치본 452/452건, replay 3/3 및 소스·설치본 2,160회 판단 일치. TinyDetector 합성 시험 mAP@0.5 74.82%.</p>
+<p><strong>부분 개선:</strong> 12/29 강한 흐림 FP 476→306건(전일 모델 대비 −35.71%). 회귀 mAP50 하락과 SDK 정확 선택 감소로 당일 ENGINE·SDK 후보는 기각했습니다. 기능 시험 PASS와 행동 성능 채택 FAIL을 구분합니다.</p>
+<p><strong>배포 상태:</strong> 공개 ENGINE v0.3.0 / CORE SDK v0.2.0 유지. 신규 승인 ZIP·라이선스 확인, 독립 실영상, Windows 전체 회귀, 실제 로봇·ROS 2·AprilTag 실측은 미완료입니다.</p>
+<p class="muted">공개 연구 요약을 기준일에 맞춰 표시합니다. 비공개 연구 DB 등록 완료나 실시간 집계 표시가 아닙니다.</p>
+<a class="button primary" href="research/results.html#researchProgressResults">성과·판정 근거</a> <a class="button ghost" href="research/process.html#research-2026-12-29">날짜별 연구 기록</a> <a class="button ghost" href="research/downloads.html">현재 공개 ZIP</a>
+</article>
+<!-- admin-research-progress:end --><p><a class="button primary" href="research/archive.html">연구 원문 89건 공개 열람</a> <a class="button ghost" href="admin.html">로그인 없는 운영 센터</a></p><h3>승인·수정 관리</h3><p>회원 개인정보와 승인·수정은 관리자 인증 후 이용합니다.</p>
+<div id="adminGate" class="card"></div>
       <div id="adminConsole" class="hidden">
         <div id="adminMetrics" class="metrics"></div>
+
         <div class="admin-grid">
           <div class="card"><h3>회원 승인 대기</h3><div id="adminMembers" class="table-wrap"></div></div>
           <div class="card"><h3>다운로드 승인 대기</h3><div id="adminDownloads" class="table-wrap"></div></div>
@@ -179,7 +189,7 @@ py -3.10 -m unittest tests.test_physical_training tests.test_physical_runtime -v
 
   <div id="toast" role="status" aria-live="polite"></div>
   <footer><span>NEXION · 3DPDKR</span><span>관리 문의: 3dpdkr@gmail.com</span></footer>
-  <script type="module" src="assets/app.js?v=20261205-recovery-1"></script>
+  <script type="module" src="assets/app.js?v=20261229-public-research"></script>
   <script type="module" src="assets/owner-archive.js?v=20261201-2"></script>
 
 </body>
