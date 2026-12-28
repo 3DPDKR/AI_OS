@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연구 원문 공개 자료실 | NEXION</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/research.css"><link rel="stylesheet" href="../assets/page-navigation.css"><style>.research-source{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65}details{margin:1rem 0}summary{cursor:pointer;font-weight:700}nav{display:flex;gap:1rem;flex-wrap:wrap}</style></head><body><a class="skip-link" href="#main">본문으로 이동</a><header class="page-header"><a class="brand" href="../index.html">NEXION</a><nav aria-label="연구 페이지"><a href="../admin.html">공개 운영 센터</a><a href="../research/process.html">연구 과정</a><a href="../research/results.html">검증 결과</a><a href="../research/downloads.html">SDK 다운로드</a></nav></header><main id="main" class="detail-page"><h1>연구 원문 공개 자료실</h1><p class="lead">로그인 없이 열람하는 연구 보고서와 기존 연구 DB 기록입니다.</p><p class="notice">2026-12-29 공개 전환본 · Drive 보고서 45건, 기존 DB 기록 44건. 같은 날짜의 보고서·검증 보충·DB 기록은 출처별로 보존했습니다. 원문의 ‘비공개’는 작성 당시 상태입니다. 회원 개인정보·인증정보와 내부 대화·Drive 링크는 공개하지 않습니다. 자료의 주장과 당시 미검증 판정은 원문 그대로이며, 이번 게시가 독립 재시험·제품 승격을 뜻하지 않습니다. 원시 ZIP·모델 가중치의 신규 배포는 포함하지 않습니다.</p><details id="record-1"><summary>NEXION_ENGINE_REPORT_20261229.md · 보고서 원문</summary><pre class="research-source"># 2026-12-29 · 연구 · 이동식 비전의 어려운 배경 학습
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연구 원문 공개 자료실 | NEXION</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/research.css"><link rel="stylesheet" href="../assets/page-navigation.css"><style>.research-source{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65}details{margin:1rem 0}summary{cursor:pointer;font-weight:700}nav{display:flex;gap:1rem;flex-wrap:wrap}</style></head><body><a class="skip-link" href="#main">본문으로 이동</a><header class="page-header"><a class="brand" href="../index.html">NEXION</a><nav aria-label="연구 페이지"><a href="../admin.html">공개 운영 센터</a><a href="../research/process.html">연구 과정</a><a href="../research/results.html">검증 결과</a><a href="../research/downloads.html">SDK 다운로드</a></nav></header><main id="main" class="detail-page"><h1>연구 원문 공개 자료실</h1><p class="lead">로그인 없이 열람하는 연구 보고서와 기존 연구 DB 기록입니다.</p><p class="notice">2026-12-29 공개 전환본 · Drive 보고서 45건, 기존 DB 기록 44건. 같은 날짜의 보고서·검증 보충·DB 기록은 출처별로 보존했습니다. 원문의 ‘비공개’는 작성 당시 상태입니다. 회원 개인정보·인증정보와 내부 대화·Drive 링크는 공개하지 않습니다. 자료의 주장과 당시 미검증 판정은 원문 그대로이며, 이번 게시가 독립 재시험·제품 승격을 뜻하지 않습니다. 원시 ZIP·모델 가중치의 신규 배포는 포함하지 않습니다.</p><details open id="record-1"><summary>NEXION_ENGINE_REPORT_20261229.md · 보고서 원문</summary><pre class="research-source"># 2026-12-29 · 연구 · 이동식 비전의 어려운 배경 학습
 비공개 내부 연구. 12/27 기준 모델 유지, 12/28 및 신규 모델 채택 기각. 12/28 ZIP SHA-256 9282e7c10b23561561387b4991dd32c039423cb6e75ac0da4e2ada2377198ca1 일치, 417/417 파일 사전·사후 확인. AGENTS.md 및 04_RESEARCH_POLICY.md 원본 조회 완료. 원본과 신규 학습 NPZ 바이트 일치. 12/28 소스에서 기존 분류/회귀 손실에 배경 셀 상위 15% CE 평균 ×0.15를 추가(hard_negative_loss). 576장, 18 epoch, seed 2712, 0.35 점수 고정, 12/27, 12/28, 신규 3모델 동일 입력. 52000~52023 회귀, 54000~54023 신규 시퀀스 및 동일 프레임 9/11px 방향성 흐림 각 240장; 720프레임 ×3=2160. 54000 시드는 별도 SDK에서 이미 사용되어 프로젝트 전체 미사용 시드라고 주장하지 않음. 이 학습/선택에는 사용하지 않았음. 12/28 대비 학습 목적함수만 변경. 원본 시뮬레이션과 데이터 동결.
 
 | 분할 | 모델 | TP | FP | FN | mAP50 | 정밀도 | 재현율 | ID 변경 |
@@ -19,7 +19,7 @@ SDK 12/29 원본 [내부 원본 링크 생략] : 위치/외관/확정 기억 720
 
 선행연구: Shrivastava et al., CVPR 2016, DOI 10.1109/CVPR.2016.89, https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Shrivastava_Training_Region-Based_Object_CVPR_2016_paper.html ; Xu et al., Sensors 2026-08-17, DOI 10.3390/s26165193, https://www.mdpi.com/1424-8220/26/16/5193 (원격탐사, 로봇 직접 비교 불가). 기존 기술의 제한적 응용이며 독창성 미입증. JAAMAS 공식 투고/비용 페이지 재접속 실패. AI Hub 71755/71574/71628 및 COCO 공식 정보/이용정책 조회, 실제 원본/이용권한 미확보. 공개 모집 이슈 댓글 0, 해당 이슈에서 신청·철회 0; 타 채널 미집계. 공개 실험 브랜치 HEAD d7eed50535a621c5c44fccb26d9f45f483f314c9 조회, push workflow 0건, 전체 CI 미확인. 지정 experience.py 원격 경로 404; 보관본 유지. Supabase verified MFA=0, RLS=true; 관리자 인증 미완료, DB 상세 쓰기 보류. 외부 공개/실물/제품/구매/Work/Codex 전환 없음. 판단 1/5, 행동 0/5 기존 관문 유지, 전체 개발률 아님. 다음: 위치 손실과 클래스 오류의 분리 개선, 가림과 미라벨/인접 셀의 배경 선택 오류 확인, 독립 실영상 권한 확보 및 폐루프 검증. 기존 일정 및 정책 유지.
 </pre></details>
-<details id="record-2"><summary>SDK_REPORT_20261229.md · 보고서 원문</summary><pre class="research-source"># 2026-12-29 · SDK · 확인된 대상 기억과 잠정 재획득 분리
+<details open id="record-2"><summary>SDK_REPORT_20261229.md · 보고서 원문</summary><pre class="research-source"># 2026-12-29 · SDK · 확인된 대상 기억과 잠정 재획득 분리
 비공개 내부 연구 v0.2.0. 구현 및 소스/설치 검증 PASS, 행동 성능 채택 FAIL, 제품/실기/공용 SDK 등록 NOT_RUN. 기존 고정 정책 보존. 실질 행동 성능 개선 없음.
 
 ## 원본 확인
@@ -51,7 +51,7 @@ LOST는 보류의 부분집합. 외관 대비 오선택 1건 감소(52023/t4), �
 ## 보안 및 미완료
 - Supabase 읽기 조회 RLS=true, verified MFA=0, 오늘 SDK 0건, postgres 인증 uid 없음/aal null. 관리자 화면 및 인증 경계 미검증: 상세 등록 보류, 기존 DB/권한 수정 없음. DOC owner only 확인. GitHub 공개 변경 없음. Gemini SIM006 파일 Drive 이름 검색 및 Library /NEXION 목록 결과 미확보, 실제 원본 SHA 미검증. Git 추적 license 파일 검색 없음, 배포 권리 미확정. 공용 SDK 미등록, Dart/Kotlin/C/C++, ARM64/Pi/ROS2 및 실물 보류. 장비/3D/유료 작업 없음. 다음: 5건의 초기 오검출/가림 재인식 오류를 IoU와 실제 ID 혼동으로 분리, 관측 불확실성 및 가림 방향 모형, 비가시 객체의 과신 방지. 권리 확인된 실제 기록 영상 확보 후 동일 조건 가상 행동 폐루프 평가. 일정 변경 없음.
 </pre></details>
-<details id="record-3"><summary>NEXION_REPORT_20261228.md · 보고서 원문</summary><pre class="research-source"># 2026-12-28 · 연구 · 이동 카메라 방향성 흐림 증강
+<details open id="record-3"><summary>NEXION_REPORT_20261228.md · 보고서 원문</summary><pre class="research-source"># 2026-12-28 · 연구 · 이동 카메라 방향성 흐림 증강
 비공개 내부 연구 후보. 신규 모델 채택 기각. 기존 고정 정책 및 무예산 유지.
 
 AGENTS.md 및 04_RESEARCH_POLICY.md 실제 조회, 12/27 Drive 원본 ZIP SHA256 bc333a4dfed4f3501df5f0a41d413d6b6c8955c9a29f32b37c5110415e0d4cbf 및 393/393 manifest 확인. 12/27 기존 시험에서 CNN TP721/FP232/FN225 재현. 가설: 방향성 흔들림 증강이 이동 영상 검출 누락을 줄이되 오검출/기존 성능을 악화시키지 않는다. 반례: 증강으로 배경과 물체의 구분이 어려워지거나 정상 영상 오검출이 증가한다. 코드 motion_blur.py: blur(), main(); 선분 PSF 길이 3/5/7픽셀 및 무작위 방향, 동일 576 학습 영상 중 288개만 변경(시퀀스 내 교대), 기존 96 검증 영상/시드2712/18 epoch/AdamW/32 batch/30,584 파라미터/threshold .35/IoU .5 유지. 새로운 53000~53023 시드 각각 10프레임, 원 영상 및 길이9/11 픽셀 방향성 흐림 쌍 480개와 기존 회귀 240개. 새로운 시드는 같은 2D 생성기에서 생성했으며 실제 카메라/독립 생성기/실공간 근거 아님. 새 원본도 저조도·가림 등 기존 조건 포함. 정답은 학습 및 독립 채점에만 사용. 전체 시험 720프레임×2 모델=1440 추론. 추적기는 이전 것 그대로. OpenCV 기준선은 전일 결과만 확인, 이번 신규 영상에서 재실행하지 않음.
@@ -70,7 +70,7 @@ AGENTS.md 및 04_RESEARCH_POLICY.md 실제 조회, 12/27 Drive 원본 ZIP SHA256
 Zhao et al., SSMB: Self-Supervised Local Feature Detection under Motion Blur, arXiv:2608.27181v1, 2026-08-27, https://arxiv.org/html/2608.27181 원문 확인; 정식 출판 미확인. 특징점/상대 자세 분야로 본 객체 AP와 직접 비교 불가. 실제 sharp/blur 영상 쌍 및 특징점 반복성 검증이 후속 가설. Zhang et al. ByteTrack ECCV 2022, 2022-10-23, DOI 10.1007/978-3-031-20047-2_1, https://arxiv.org/html/2110.06864, DOI Crossref 확인; 저점수 검출과 트랙 연관을 후속 비교, 이번 미구현. OpenCV Optical Flow, CVAT Track mode, ROS vision_msgs 공식 재확인. AI Hub 71755 v1.2 2025-10-23 RGB-D/Depth/LiDAR/IMU·객체/큐보이드/동작 라벨, 71574 위치·분할, 71628 상황 폴리곤/논리 라벨 재확인. 내국인 신청 및 이용정책, COCO 라벨 CC BY4.0/원본 별도 권리; 실제 영상 권리 확보 전 다운로드/학습 미실행. JAAMAS 투고 및 출판 두 URL 조회 오류; APC/AI/데이터 정책 최신 미확인, 기존 수치 단정 금지. 저자·투고·결제 없음.
 GitHub 지정 실험 브랜치 및 FOUNDER_AUTHORITY.md 확인, experience.py 지정 경로 404, 전체 CI 미확인. 공개 이슈 #1 open/댓글0, 댓글 기반 동의/철회0, 기타 경로 미확인. Supabase RLS true, postgres uid 없음/aal none/verified MFA0; 상세 이력 등록 보류. 공개 push, 사용자 PC 및 실물 제어 없음. 다음 과제: FP가 증가한 구체 클래스/장면의 hard-negative 학습과 기준 비교, 실제 권리 확인된 독립 영상, SDK 동일 입력 평가; 기존 정책 유지. 장기 신체/자가복구 트랙 보류.
 </pre></details>
-<details id="record-4"><summary>SDK_REPORT_20261228.md · 보고서 원문</summary><pre class="research-source"># 2026-12-28 · SDK · 이동 영상 다중 클래스 인식 및 외관 기억 기반 재획득 검증
+<details open id="record-4"><summary>SDK_REPORT_20261228.md · 보고서 원문</summary><pre class="research-source"># 2026-12-28 · SDK · 이동 영상 다중 클래스 인식 및 외관 기억 기반 재획득 검증
 비공개 내부 v0.2.0 연구 후보. 실기 및 제품 적용 보류, 기존 고정 정책 유지. 신규 성능 채택 기각.
 
 ## 원본/규칙 확인
@@ -110,7 +110,7 @@ GitHub 지정 실험 브랜치 및 FOUNDER_AUTHORITY.md 확인, experience.py �
 ## 결함 추적 / 다음 우선
 - Supabase 읽기 전용 집계 RLS=true, verified MFA=0, 12/28 SDK 행0, postgres, 인증 uid 없음, aal null. 관리자 인증 화면 미검증으로 등록 보류. DB/권한 변경 없음. Drive DOC 권한 owner only 확인. 공개 저장소 변경 없음. 기존 Gemini SIM-006 원본/CSV 해시 미확보(DOC 및 Library /NEXION 조회에서 일치 파일 없음, Library 전역 미검증), 라이선스 파일 Git 미확인(추적 파일 검색 결과 없음), 제품 배포 권리 미확인, 공용 SDK 미등록. Dart/Kotlin/C/C++, ARM64/Pi/ROS2 및 실물 보류. 무예산/일정 유지. 다음: 5건 신규 오선택과 IoU/ID 오류 분리, 첫 후보 오검출 및 appearance 가림/저조도 실패 대응, ENGINE 독립 검증된 모델만 사용하여 목표 재확인과 가상 이동의 폐루프 시험. 실제 영상/거리 근거 확보 전 구동 금지.
 </pre></details>
-<details id="record-5"><summary>NEXION_research_report_20261227.md · 보고서 원문</summary><pre class="research-source"># 2026-12-27 · 연구 · 이동 카메라 다중 클래스 객체 검출 및 추적
+<details open id="record-5"><summary>NEXION_research_report_20261227.md · 보고서 원문</summary><pre class="research-source"># 2026-12-27 · 연구 · 이동 카메라 다중 클래스 객체 검출 및 추적
 비공개 합성 영상 연구 후보. 사용자 지정 비전 우선 지시 적용. 기존 고정 정책·무예산·실기 보류 유지.
 
 ## 원본/규칙 및 이전 실패
@@ -145,7 +145,7 @@ CNN 클래스별 AP50/precision/recall: 공 77.74/77.53/79.49%, 큐브 66.71/72.
 12/27 SDK 원본 보고서 [내부 원본 링크 생략] 확인(별도 재실행 아님). 소스447+154 subtests/설치443+154. 기존 RF 합성 영상에서 64 이벤트, 정확 선택58→40, 오선택3→0, 보류3→24. 가상 카메라 정렬 성공5/6→5/6, 잘못된 가상 이동2→1, 보류2→21. 오늘 ENGINE CNN 이식 미실행; SDK 고정 정책 유지. CORE 전달 후보 계약: frame_seed/frame_index, 클래스0..2, BGR 이미지 크기, 박스 픽셀 xyxy, score(교정 확률 아님), 추적 ID(시퀀스 내 추정), 거리 null. ROS 변환·지연/드롭·폐루프 경로 제어·안전성 NOT_RUN. 신체/자가복구/실기 보류.
 공개 GitHub 실험 브랜치 HEAD d7eed50535a621c5c44fccb26d9f45f483f314c9, 디렉터리와 FOUNDER_AUTHORITY.md 확인, push workflow 0건 반환(전체 CI 미확인), experience.py 지정 경로 404(12/09 보관 파일 원본 유지), 공개 issue #1 open/댓글 0, 댓글 기반 동의·철회 0, 다른 신청 경로 미확인. RLS true, 현재 세션 postgres/uid 없음/aal 없음/verified factors 0: 관리자 인증 미완료, 연구 DB 상세 기록 보류. 권한 변경 및 외부 게시 없음. 기존 동결 3000건 평가/분산 알고리즘 개선 미실행, 관문 판단1/5 행동0/5 유지(전체 개발률 아님). 신규 모델은 연구 후보, 안전·이식 통과 아님. 다음: 기존 CNN 오검출 232건/미검출 225건을 고정한 채 실제 권리 확보된 이동 시퀀스 또는 별도 생성기에서 클래스별 오류 검증; 고정 카메라 모션/실제 이동/가림 뒤 재획득과 ID 안정성 비교. SDK는 신규 영상 추론 결과만 재사용해 독립 통합 검증, 현 정책 변경 금지.
 </pre></details>
-<details id="record-6"><summary>SDK_REPORT_20261227.md · 보고서 원문</summary><pre class="research-source"># 2026-12-27 · SDK · 이동 시점 영상에서 대상 연속 추정 및 가상 카메라 복구
+<details open id="record-6"><summary>SDK_REPORT_20261227.md · 보고서 원문</summary><pre class="research-source"># 2026-12-27 · SDK · 이동 시점 영상에서 대상 연속 추정 및 가상 카메라 복구
 비공개 연구 후보 v0.2.0. 기존 고정 정책 유지; 제품 적용/실기/오프라인 탑재 보류.
 
 ## 원본 및 규칙 확인
@@ -178,7 +178,7 @@ Linux x86_64 Python3.13.5, numpy2.3.5/Pillow12.3.0/scikit-learn1.8.0/OpenCV4.13.
 - Gemini SIM-006 원본/CSV 해시 미검증(오늘 DOC 이름 검색에서 해당 파일 없음; Library 전역 재검색은 미실행), 라이선스 파일 Git에 없음/배포 권리 미확인. 공용 SDK 등록 보류. Dart/Kotlin/C/C++, ARM64/Pi/ROS2, 실기 구동 보류. 기존 SQLite 회귀 및 리플레이 성공, 복합 실제 장비 검증 없음. 기존 앱·키·공용 SDK·공개 Git 변경 없음.
 - 다음 우선: ENGINE 실제 다중 클래스 및 이동 시퀀스 산출물 확인, 관측 기반 재획득·미지 객체·동일 색/유사 물체 ID 혼동 검증, 복합 조건의 영구 LOST 원인 및 노이즈 오선택 해결. 정답 직접 입력 결과와 실제 영상 추론 결과 분리. 정기 일정과 승인 조건 유지.
 </pre></details>
-<details id="record-7"><summary>SDK_REPORT_20261226.md · 보고서 원문</summary><pre class="research-source"># 2026-12-26 · SDK · 경로 오류 기억의 제한적 복구
+<details open id="record-7"><summary>SDK_REPORT_20261226.md · 보고서 원문</summary><pre class="research-source"># 2026-12-26 · SDK · 경로 오류 기억의 제한적 복구
 비공개 연구 후보 v0.2.0. 기존 고정 정책 유지. 제품/실기 적용 보류.
 
 ## 원본 및 규칙
@@ -204,7 +204,7 @@ Linux x86_64 Python3.13.5, pytest9.0.2, setuptools82.0.1. baseline424/424, sourc
 ## 미완료 및 안전
 Supabase read-only 집계 RLS=true, verified MFA=0, 당일 SDK 행=0. 인증된 관리자 웹 미확인으로 상세 등록 보류, DB/권한 변경 없음. Gemini 원본 이름 Drive 및 Library NEXION 검색 미발견, 해시 미검증. Git LICENSE/COPYING/NOTICE 미발견, 배포 권리 미확인. SQLite 경고 회귀 및 기존 replay3/3, 신규 복합 실기 장애·독립 최종 평가 미실행. 신규 알고리즘의 독립 학습/분산 개선 없음. 공용 SDK 등록, 제품 오프라인 적용, ARM64/Pi/ROS2, Dart/Kotlin/C/C++, 실제 로봇 구동 보류/미완료. 기존 앱·키·공용 SDK·공개 저장소 변경 없음. 이전 정책 유지, 새 후보 미사용. 다음: ENGINE의 독립 검증된 조건부 공동 오류와 시간 기억 산출물만 이식 검토; 안전한 복구 기준과 신규 충돌 6건의 원인 분석, 미사용 도면 기반 평가 준비. 일정 변경 없음.
 </pre></details>
-<details id="record-8"><summary>NEXION_research_report_20261226.md · 보고서 원문</summary><pre class="research-source"># 2026-12-26 · 연구 · 시간 이력 기반 공동 관측 상태 추정 및 합성 비전 학습
+<details open id="record-8"><summary>NEXION_research_report_20261226.md · 보고서 원문</summary><pre class="research-source"># 2026-12-26 · 연구 · 시간 이력 기반 공동 관측 상태 추정 및 합성 비전 학습
 비공개 연구 후보. 기존 고정 정책 유지; 실제 로봇, 3DPD PC, ROS/Pi, 배포 없음.
 
 ## 원본 확인
@@ -226,7 +226,7 @@ AGENTS.md 최신 통합본(12/16 개정), 12/25 Drive 보고서 및 ZIP 메타�
 ## 논문 및 후속
 Alaba &amp; Motai, Uncertainty-Aware Adaptive Sensor Fusion for Autonomous Navigation, 2026-06-03, arXiv:2606.05437v1, https://arxiv.org/html/2606.05437v1 (원문 확인; 출판 DOI 미확인). UKF+영상/IMU 시간 특징과 불확실성 융합 연구; 우리의 이산 공동 관측 필터와 동일하지 않으며 결과 비교 불가. JAAMAS 공식 투고/비용 페이지 재접속 실패; 최신 비용 미확인. 저자 사용자 확인 및 AI 활용 공개 필요, 외부 투고 없음. 기존 판단 1/5, 행동 0/5(관문 수) 유지. 다음: 안전 목표 유지한 상태에서 과도한 대기 원인 및 시간적 공통 오류 지속성 검증, 동결 원본과 별도 비교; 분산 노드 실험과 실제 제품 적용은 미실행. 생체공학 후속 트랙 미실행. 기존 연구 일정 및 무예산, 비공개 유지.
 </pre></details>
-<details id="record-9"><summary>SDK_REPORT_20261225.md · 보고서 원문</summary><pre class="research-source"># 2026-12-25 · SDK · 경로별 관측 불일치 기억과 시간변동 오류 시험
+<details open id="record-9"><summary>SDK_REPORT_20261225.md · 보고서 원문</summary><pre class="research-source"># 2026-12-25 · SDK · 경로별 관측 불일치 기억과 시간변동 오류 시험
 비공개 내부 연구 후보 v0.2.0. 성능 관문 FAIL, 기존 고정 정책 유지. 실기/공용 SDK/배포 없음.
 
 ## 원본 및 규칙
@@ -251,7 +251,7 @@ Alaba &amp; Motai, Uncertainty-Aware Adaptive Sensor Fusion for Autonomous Navig
 - 관리자 DB 읽기 결과 RLS=true, verified MFA=0, 당일 SDK 행=0. 인증된 관리자 웹 미검증이므로 신규 상세/링크 INSERT 금지 유지, 정책 및 행 변경 없음. Gemini 감사 ZIP/eval3000 검색 원본 미발견, 해시 미확인. Git LICENSE/COPYING/NOTICE 미발견, 라이선스·배포 권리 미완료. SQLite 종료 경고 회귀 통과, 기존 replay3/3. 새 실기 복합 장애 검증 미실행. 공용 SDK 등록·Dart/Kotlin/C/C++·ARM64·ROS2·실기·오프라인 제품 적용 미완료/보류. 공개 저장소, 앱, 키, 기존 공용 SDK, 일정 변경 없음. 기존 고정 정책 보존; 독자 학습/분산 알고리즘 성능 개선 없음.
 - 다음: ENGINE 독립 검증된 조건부 공동 오차 모델을 기다리고, 단순 영구 격리 대신 보정된 위험과 재관측 정보가치, 안전한 복구의 검증 가능한 계약을 검토. 기존 동결 평가 변경 금지. 새로운 독립 평가와 도면 기반 환경은 별도 필요. 장비 승인 없이 구동 금지.
 </pre></details>
-<details id="record-10"><summary>NEXION_research_report_20261225.md · 보고서 원문</summary><pre class="research-source"># 2026-12-25 · 연구 · 비전 임계값 분리와 공동 관측 오차 학습
+<details open id="record-10"><summary>NEXION_research_report_20261225.md · 보고서 원문</summary><pre class="research-source"># 2026-12-25 · 연구 · 비전 임계값 분리와 공동 관측 오차 학습
 비공개 내부 연구. 기존 고정 정책 유지. 신규 후보 모두 채택 보류/기각. 3DPD PC 및 실제 로봇 미연결.
 
 ## 전일 근거 및 실험 1: 비전
@@ -288,7 +288,7 @@ Alaba &amp; Motai, Uncertainty-Aware Adaptive Sensor Fusion for Autonomous Navig
 Rista Baral, Marginal Calibration Does Not Compose: Hidden Dependence in Modular Robot Navigation, arXiv:2609.23731v1 (2026-09-20), https://arxiv.org/html/2609.23731 . 본문 조회. 주변분포 교정만으로 관측 의존성을 복원할 수 없으며 공동 오차 모델을 평가해야 한다는 이론적 참고. 사전논문, DOI 정식 출판 미확인, 본 toy 후보 독창성 근거 아님. JAAMAS 공식 투고 및 출판옵션 페이지 재조회 실패. OpenAlex의 $3,390 표기는 참고값이며 공식 최신 비용 미확인. 이전 원고 및 투고 지침 유지, AI 저자 금지·사용 공개·사람의 책임, 투고/결제/연락 없음.
 Supabase 조회 RLS=true, verified MFA=0, 오늘 연구 행=0. 관리자 인증 미충족, 상세 DB 등록 보류 및 접근 정책 변경 없음. 공개 GitHub 쓰기 없음. 로컬 연구만 수행, 실제 장비 구동·공개 배포·별도 Work/Codex 전환 없음. 판단1/5 행동0/5 이전 관문 유지; 실제 진척 전체율 아님. 동결 이동정책 재평가, 장비·ROS 적용, 전체 비전 회귀, 실제 분산 노드 검증 미완료.
 </pre></details>
-<details id="record-11"><summary>SDK_REPORT_20261224.md · 보고서 원문</summary><pre class="research-source"># 2026-12-24 · SDK · 관측 불일치 기억 기반 우회 판단
+<details open id="record-11"><summary>SDK_REPORT_20261224.md · 보고서 원문</summary><pre class="research-source"># 2026-12-24 · SDK · 관측 불일치 기억 기반 우회 판단
 내부 연구용 / 오전 통합보고. 기존 고정 정책 유지; 신규 후보 기각. 실물 구동·제품 배포 없음.
 
 ## 기준 및 선행 연구
@@ -316,7 +316,7 @@ Supabase 조회 RLS=true, verified MFA=0, 오늘 연구 행=0. 관리자 인증 
 - Supabase 읽기: RLS=true, verified MFA=0, 당일 SDK 행=0. 실제 관리자 웹 인증 미검증, 이전 지시에 따라 상세 이력 INSERT 보류. 정책/행 수정 없음.
 - Gemini 감사 ZIP 및 eval3000 Drive 검색 미발견, 해시 검증 미실행. 라이선스/배포 권리: Git 추적 LICENSE/COPYING/NOTICE 파일 미발견, 미완료. ARM64/ROS2/실기/제품 오프라인 적용 및 공용 SDK 등록 기존 보류. KANG 앱/키/공용 SDK/공개 repo 변경 없음. 일정 변경 없음. 다음: 독립 ENGINE 공동 오류 추정·검증, 실제 검증된 산출물만 연동. 무예산, 기존 고정 정책 및 비공개 유지.
 </pre></details>
-<details id="record-12"><summary>NEXION_research_report_20261224.md · 보고서 원문</summary><pre class="research-source"># 2026-12-24 · 연구 · 장면 유형별 균형 증강
+<details open id="record-12"><summary>NEXION_research_report_20261224.md · 보고서 원문</summary><pre class="research-source"># 2026-12-24 · 연구 · 장면 유형별 균형 증강
 가설: 12/23의 그림자-흐림 결합 편향을 줄이면 위험 오인식이 줄어든다. 동일 100 장면, 60,000픽셀, RF 32개 깊이 12, 가중치 2배; 증강 총량은 흐림25, 저조도25, 추가 없음50. 장면 종류별 층화 무작위 배정(시드 20261224+그룹값). 물체(흐림6/저조도6/없음13), 그림자(6/7/12), 기타(13/12/25). 교정 35000~35009(70프레임), 신규 평가 36000~36019(140), 이전 평가 34000~34019(140), 고정 회귀 9000~9029(150). 두 모델 각 raw/reject 1720행. 1회 실행; 후보 배열 반복 검증 미실행. 이전 모델 트리 배열 일치, 290/290 이전 데이터 해시 및 raw 혼동행렬 일치, 후보 NPZ 재로드 일치. 이전 ZIP SHA256 9d13b3704ae381be21834ca4206c3a491461ce0b5e2fdb2da819b9a0abfa417c, 내부 244/244 일치.
 신규 시험 장애물 픽셀 105896개, raw 위험 24310→29187(22.9565→27.5619%), 보류 위험 1856→1033(1.7527→0.9755%), 보류 주행 재현율 44.8227→34.1957%, 장애물 IoU 32.4808→28.0918%. 교정 0.3663%; 임계값 0.90→0.95, 따라서 보류 효과와 학습 효과는 분리되지 않음. 신규 조건 위험 정상2.259%, 어두움0%, 노이즈1.415%, 흐림4.530%, 가림0.247%, 복합0.202%, 그림자2.247%. 복합 보류 주행 재현율 2.123%. 장면별 20그룹 군집 bootstrap 5000회 시드2412: 보류 위험 변화 95% CI -1.1841~-0.3657%p(탐색적, 다중비교 보정 없음). 이전 시험 보류 위험 0.9156→0.3079%, 회귀 raw 위험 5.1019→47.2984%, 명백한 퇴행. 후보 기각, 기존 정책 유지. 새로운 합성 시드, 실영상/실물 검증 아님. 이 방식은 엄밀한 완전 요인 실험이 아닌 층화 무작위 배정 단일 시드 시험. 다음 고정 임계값 대조 및 복수 학습 시드 검증, 실제 주행 통합은 별도 승인.
 환경 Linux x86-64 AMD EPYC 9V74, Python3.13.5 sklearn1.8.0, 후보 학습3.703초, 전체26.754초, peak RSS219748KiB. 이전 추론18.599ms(특징 제외), 후보19.688ms(특징 포함) 직접 비교 불가. 신규 코드 vision_factorial.py. 기존 원본 유지. 핵심 분산 학습 개선 및 3000건 이동 시험 미실행.
@@ -324,14 +324,14 @@ SDK 12/23 원문 확인 [내부 원본 링크 생략] : 신규1200건 기존 이
 문헌: Bagchi, Majeedi, Li, Measuring the Model, Not the Drive: How Well Do Open-Loop Metrics Predict Closed-Loop Driving Robustness under Visual Degradations? arXiv:2612.29585v1, 2026-12-17, https://arxiv.org/html/2612.29585. 프레임 민감도와 폐루프 주행 결과는 구별, 반복 폐루프 평가 필요. 사전논문, 독창성 입증 아님. JAAMAS 공식 지침 및 출판옵션 재조회 https://link.springer.com/journal/10458/submission-guidelines https://link.springer.com/journal/10458/how-to-publish-with-us .
 AGENTS.md 최신 통합본 확인. GitHub 창립자 정책 및 experience.py 지정 브랜치 실제 읽음(blob 8557249a3f76481a37cebf2574d0d98779007b92, EMA 학습); 모집 이슈 댓글0, 별도 동의/철회 미확인; 이전 알려진 commit push CI 0, 현재 전체 CI 미확인. DB RLS true, verified MFA0, 오늘 행0, 상세 등록 보류. 외부 공개/구동/제품 배포/추가 결제/Work 전환 없음.
 </pre></details>
-<details id="record-13"><summary>NEXION_research_report_20261223.md · 보고서 원문</summary><pre class="research-source"># 2026-12-23 · 연구 · 저조도·흐림 증강 검증
+<details open id="record-13"><summary>NEXION_research_report_20261223.md · 보고서 원문</summary><pre class="research-source"># 2026-12-23 · 연구 · 저조도·흐림 증강 검증
 가설: 같은 60,000 픽셀, 100 장면, RF 32개(깊이12), 장애물 가중 2배에서 흐림·저조도 증강을 추가하면 안전 판단이 개선된다. 전날 모델은 실제 배열 재학습 일치. 합성 학습 100장면(1100–1199), 교정 70프레임(33000–33009), 고정 회귀 150프레임(9000–9029), 전일 홀드아웃 70프레임(30000–30009), 새로운 홀드아웃 140프레임(34000–34019). 모델 2개 및 각각 보류 출력 평가 1,440행, 두 실행 2,880행. 교정 기준 위험 1% 이하에서 주행 재현율 최대인 경험적 임계값 선택. 기존 0.95, 신규 0.90. 신규 교정 위험 0.5683%. 새로운 시험 110745 장애물 픽셀: raw 21667→25811(19.5648→23.3067%); 보류 2749→1014(2.4823→0.9156%). 주행 재현율 raw 73.8678→74.0985%, 보류 31.4521→31.2358%. 장애물 IoU 28.3554→30.9681%. 위험 변화의 장면 ID 군집 부트스트랩 95% CI(20개 그룹, 5000회, 여러 조건 함께 재표집, 미보정): raw +2.2427~+5.3927%p, 보류 -4.1222~+0.0019%p. 신규 평균은 1% 이하이나 개별 노이즈 3.942%, 흐림 3.180%, 전일 홀드아웃 1.2132%, 복합 보류 주행 재현율 4.608%. 따라서 후보 기각, 기존 정책 유지. 12/22 후보는 제품 기본 모델이 아님.
 한계: 내가 선택한 증강 배정 s%4는 기존 장면 overlay 배정과 결합되어 흐림이 그림자, 저조도가 overlay 없는 일부 장면에만 배정됨. 효과 분리 불가, 다음에는 장면 종류별 균형 무작위 배정과 미사용 평가 시드를 사용할 것. 새로운 시드지만 동일 합성 생성 계열, 실영상·실제 거리·SLAM·독립 센서·실기 안전성 아님. 학습·평가 실제 실행, 고정 파일 변경 없음. 기존 3,000건 이동 평가 및 핵심 분산 학습 개선 미실행. 기존 관문 판단1/5 행동0/5(새 검증 아님).
 실행: Linux x86_64 AMD EPYC 9V74, Python3.13.5 NumPy2.3.5 scikit-learn1.8.0, 후보 학습2.563s, 전체20.625s, RSS218340KiB, 평균 추론17.079ms(후보는 특징 계산 포함), P95 29.039ms. 기존 추론16.058ms(특징 제외), 직접 시간 우열 비교 불가. 220/220 이전 데이터 및 원시 예측 재현, 1440/1440 반복 결과(시간 제외), 161/161 모델 배열, manifest 일치. 새 파일 vision_corruption.py; 원본 코드와 모델은 보존. SDK 12/22 원문 재조회: 800건 가정 관측 비교 완료589→550, 충돌57→19, 초과154→231, 소스393/설치389. 12/23 보고 검색 미발견. 통합 실험 아님.
 관련 문헌: Vegur &amp; Bhasme, Synthetic Corruptions Understate Class-Wise Conformal Failures under Real Shift, arXiv:2612.05740v1, 2026-12-03, https://arxiv.org/html/2612.05740v1. 실제 분포 변화에서 클래스별 보장이 약화될 수 있다는 선행 결과; 본 실험은 경험적 threshold, 통계적 안전 보증 아님. JAAMAS 공식 지침 https://link.springer.com/journal/10458/submission-guidelines 및 https://link.springer.com/journal/10458/how-to-publish-with-us 확인: 구독 APC 없음, OA USD3390, AI 사용 공개 및 데이터 가용성 명시. 투고·공개 없음.
 공통규칙 12/16 최신본 조회 성공. Drive 직전 ZIP 메타데이터 SHA와 로컬 원본 일치 및 223/223 manifest 확인. 공개 GitHub HEAD d7eed50535a621c5c44fccb26d9f45f483f314c9, push CI 0(전체 CI 미확인); 창립자 정책 확인, 공개 모집 이슈 댓글0, 별도 신청/철회 확인 불가. experience.py 원격 지정 경로 404, 원본 보관 ZIP 내부 소스만 확인. Gemini 감사 ZIP 검색 미발견. DB RLS true, verified MFA0, 오늘 행0, 상세등록 보류. 외부 장비·구동·배포·공개 쓰기·추가 결제·Work/Codex 전환 없음.
 </pre></details>
-<details id="record-14"><summary>SDK_REPORT_20261223.md · 보고서 원문</summary><pre class="research-source"># 2026-12-23 · SDK · 불확실 선호 경로의 확인된 대안 선택
+<details open id="record-14"><summary>SDK_REPORT_20261223.md · 보고서 원문</summary><pre class="research-source"># 2026-12-23 · SDK · 불확실 선호 경로의 확인된 대안 선택
 소유자 전용 내부 연구 / 오전 통합보고. 기존 고정 정책 유지. 제품 적용 후보 채택 보류.
 
 ## 기준 및 선행 연구
@@ -351,7 +351,7 @@ Linux x86_64 Python3.13.5 pytest9.0.2 setuptools82.0.1. 소스 baseline393→405
 ## 결함 추적 / 적용 판정
 실질 경로 판단 후보 구현 및 개발환경 검증 완료, 성능 채택 실패; 독자 학습/분산 알고리즘 실질 개선 없음. SQLite 경고 회귀 통과; 기존 집기/목적지 점유 리플레이 3/3(기존 범위), 새 실기 복합 장애 미검증. DB RLS true, verified MFA 0, 오늘 SDK행0 조회, 관리자 실제 웹 인증 미검증으로 신규 상세 등록 보류(정책/행 변경 없음). Gemini 감사 ZIP/CSV Drive 검색 미발견, 해시 비교 미실행. Git LICENSE/COPYING/NOTICE 추적 파일 미발견, 라이선스/의존 배포 권리 미완료. ARM64/ROS2/실기/오프라인 제품 적용/공용 SDK 등록은 기존 보류. KANG 앱·공용 SDK·키·공개 브랜치 변경 없음. 다음: 상관 오류를 별도 상태로 추정하는 관측 신뢰도/재관측 가치의 ENGINE 독립 검증, 검증 모듈 확보 후 SDK 연동. 충돌 증가 없이 임무 완료 개선이 목표. 기존 정책 및 일정 유지.
 </pre></details>
-<details id="record-15"><summary>ENGINE_REPORT_20261222 · 보고서 원문</summary><pre class="research-source">﻿# 2026-12-22 · 연구 · 장애물 비용 가중 비전 학습
+<details open id="record-15"><summary>ENGINE_REPORT_20261222 · 보고서 원문</summary><pre class="research-source">﻿# 2026-12-22 · 연구 · 장애물 비용 가중 비전 학습
 소유자 전용 내부 기록. 12/16 AGENTS.md 확인. 12/21 ZIP SHA256 d720cae952db30a3b7363fc70cc27cfb08ad85b44a21ee8c5287016f51311c0e, 201/201 파일 일치. 기존 정책 유지.
 실제 구현: vision_cost.py, 기존 12/21 국소 대비 특징, RF32/깊이12/seed42, 100장면×600픽셀 동일. 장애물 학습 가중치만 2배. 학습1100~1199, 교정29000~29009, 신규 시험30000~30009. 150 기존 회귀+70 전일 회귀+70 신규 프레임, 4출력×2회=2320행. 이전 모델 배열 일치, 이전 영상 해시/혼동행렬 각220/220, 반복1160/1160, 후보 배열161/161 일치. NPZ 재적재 검증. 교정 후보 임계값0.95, 380/58038=0.6547% 위험, 주행 재현율38.90%.
 신규 평가 70프레임: raw 위험 12086/57450(21.04%)→11000/57450(19.15%), 주행 재현율90.08→87.34%, 장애물 IoU34.39→33.39%. 보류 위험 829/57450(1.443%)→938/57450(1.633%), 주행 재현율44.43→49.90%. 복합 보류 주행 재현율0.36→0.32%. 저조도 raw19.94→16.80%, 장면평균 paired bootstrap CI [-16.10,+3.18]%p, n=10, 미보정. 흐림 raw54.87→47.51%, 보류8.84→9.67%. 전일 회귀 raw16.53→16.90%, 보류2.65→2.71%. 1% 신규 위험 기준 미충족, 후보 기각. 기존 고정 정책 유지. 실물 안전 보증 아님.
@@ -361,7 +361,7 @@ SDK 12/22 원본 [내부 원본 링크 생략] 별도 800건 가정 입력: 완�
 GitHub 실험 HEAD d7eed50535a621c5c44fccb26d9f45f483f314c9, push Actions 0, 전체 CI 미확인. experience.py blob8557249a3f76481a37cebf2574d0d98779007b92 원문 확인. 창립자 정책 조회. 모집 댓글0, 별도 신청/철회 경로 미확인. DB RLS true/verified MFA0/오늘 행0, 상세 등록 보류. Gemini 감사 ZIP Drive 검색 미발견, 해시 대조 미실행.
 신규 로컬 Git c6b059fb35e74f9c03fa1c18fb5838d268e898d4. NEXION_private_research_20261222.zip, SHA256 8794ac0b5d6418e97ff2ff3962380a5263a9dc9889ed8f28d0ab725cc18b0ec7, 223/223 내부 파일 체크섬 통과, ZIP 검사 정상. ChatGPT Library 저장 시 AccessDeny가 발생했으나 기존 Drive projects/NEXION/DOC 경로로 전체 ZIP 업로드 성공. Drive 메타데이터 SHA256 로컬과 일치, 43,387,832 bytes, 소유자 전용 및 부모 폴더 확인. 원본: [내부 원본 링크 생략] . 신규 코드/모델/로그/데이터 manifest/재현 명령/비교 이미지/누적 논문 포함.
 핵심 분산 학습 신규 개선 및 3000건 동결 평가 미실행. 기존 검증 관문 판단1/5, 행동0/5(새 판정 아님). 다음: 상관 오류와 확인 비용의 독립 모의 검증, 조건별 교정 일반화. 실제 Pi/ROS/실물/제품 적용·공개 쓰기·결제·Work/Codex 전환 없음.</pre></details>
-<details id="record-16"><summary>SDK_REPORT_20261222.md · 보고서 원문</summary><pre class="research-source"># 2026-12-22 · SDK · 이중 관측 기반 모의 경로 확인
+<details open id="record-16"><summary>SDK_REPORT_20261222.md · 보고서 원문</summary><pre class="research-source"># 2026-12-22 · SDK · 이중 관측 기반 모의 경로 확인
 소유자 전용 내부 연구 / 통합 보고용. 고정 정책 유지. 제품·실물·공용 배포 미승인.
 
 ## 기준 확인
@@ -383,7 +383,7 @@ Linux x86_64 Python3.13.5 pytest9.0.2 setuptools82.0.1. 기존 소스 371 passed
 ## 제한·추적
 관리 DB RLS true, verified MFA 0, 오늘 SDK행0 읽기 확인; 웹 인증/MFA 미검증으로 상세 등록 보류, 권한 변경 없음. Gemini 감사 ZIP 검색 미발견, SHA 대조 미실행. Git 추적 LICENSE/COPYING/NOTICE 미발견, 배포 권리 미확인. 공용 SDK 등록 없음(미검증 후보). 기존 고정 정책 유지, Pi/ROS/실물 및 오프라인 제품 적용 보류, 앱 데이터·키·공용 SDK·공개 브랜치 변경 없음. 다음: 별도 검증된 관측 산출물 확보, 상관 오류/확인 비용을 모델링하여 보류 비용과 충돌 동시 개선, 동결 대조 기준 유지. 정확한 배포본·라이선스·ARM64/ROS 조건은 승인 후 검증. 저장·재조회 결과는 별도 확인.
 </pre></details>
-<details id="record-17"><summary>SDK_REPORT_20261221.md · 보고서 원문</summary><pre class="research-source"># 2026-12-21 · SDK · 연속 비전 증거의 관측 맥락 및 동일 추론 검증
+<details open id="record-17"><summary>SDK_REPORT_20261221.md · 보고서 원문</summary><pre class="research-source"># 2026-12-21 · SDK · 연속 비전 증거의 관측 맥락 및 동일 추론 검증
 소유자 전용 내부 연구 / 오전 08:00 통합 보고용. 제품 적용·실기·공용 배포 보류.
 
 ## 기준 원본
@@ -405,7 +405,7 @@ Chen/Zheng/Wu 2026-12-07 arXiv preprint &#39;Keep the Geometry, Update the Certi
 ## 미완료 및 보안
 Gemini 감사 ZIP Drive 검색 미확보, 기대 SHA256 대조 미실행. Git 추적 LICENSE/COPYING/NOTICE 파일 미발견, 배포 권리 미확인. 공용 SDK NEXION_CORE_SDK 검색 결과 없음; 미검증 후보 등록 안 함. 관리자 MFA/실제 인증 화면 미검증에 따라 DB 상세 이력 미등록, 기존 정책 변경 안 함. 기존 고정 정책 보존, Pi/ROS·오프라인 제품 적용·실물 구동·공용 배포 보류. 앱 데이터/키/공용 SDK 변경, Work/Codex 전환, 유료 API, 공개 쓰기 없음. 다음: ENGINE 검증 모델 원본 확보, 공통 미검출과 불확실성 해결을 위한 독립 거리 근거 및 확인 비용 연구, 기존 CORE와 후보 통합 검증. 보고서와 패키지 저장 결과는 별도 재조회로 판정.
 </pre></details>
-<details id="record-18"><summary>ENGINE_REPORT_20261221 · 보고서 원문</summary><pre class="research-source">﻿2026-12-21 · 연구 · 국소 대비 비전 학습 절제 실험
+<details open id="record-18"><summary>ENGINE_REPORT_20261221 · 보고서 원문</summary><pre class="research-source">﻿2026-12-21 · 연구 · 국소 대비 비전 학습 절제 실험
 비공개 / 08:00 통합 보고용. AGENTS.md 최신 12/16 통합본 확인. 12/20 ENGINE ZIP·보고서 미확보, 12/19 ZIP SHA256 a7316198866f3790b9310d265c71c5a064562c5f8e589093182be3fd2012c34b 및 180/180 검증본에서 이어감. 12/20 보고 수치를 이번 대조군과 직접 비교하지 않음.
 vision_contrast.py: contrast() 함수 9×9 회색조 국소 평균 대비 및 표준편차 2특징 추가, 동일 100장면·60000픽셀, RF 32트리 깊이12 seed42. 학습1100~1199, 교정27000~27009, 신규 평가28000~28009. 290프레임×4출력×2회=2320행; 반복1160/1160 행(시간 제외), 후보161/161 배열, 데이터 목록 동일, 대조군 이전 트리160/160 및 이전 데이터/혼동행렬220/220 일치, NPZ 재적재 일치. 새 평가 원시 위험(장애물→주행) 정상28.08→17.34%, 어두움16.18→18.97%, 노이즈35.18→28.26%, 흐림46.83→39.53%, 가림6.35→7.33%, 복합24.42→23.06%, 그림자28.28→17.47%. 복합 주행 IoU60→65.70%, 장애물 IoU32.24→43.71%. 교정 임계값0.95 위험521/61198=0.85%로 목표1% 달성, 신규 시험1726/65161=2.65%로 실패; 흐림11.53%, 복합 보류 주행 재현율1.12%. 저조도 장면평균 차이 bootstrap 95% CI −1.99~+9.16%p, 10장면, 다중비교 미보정. 후보 기각, 기존 고정 정책 보존. 실제 카메라/거리/SLAM/폐루프 미검증. 분산 핵심 학습 개선 없음, 기존 3000건 재실행 안 함.
 실행 환경 Linux x86_64, Xeon Platinum8573C, Python3.13.5, NumPy2.3.5, sklearn1.8.0, Pillow12.3.0, OpenCV4.13.0. 후보 학습1.734s, 추론 평균14.23ms/P95 23.44ms(특징 생성과 입력 제외), RSS215348KiB. 사용자 PC/Pi 실측 아님.
@@ -413,7 +413,7 @@ SDK 12/20 원문 [내부 원본 링크 생략] 확인. 362소스/358설치 통�
 국·영문 누적 원고 및 협력 초안/문헌표 갱신. Xu et al. (2026-11-12) https://arxiv.org/html/2611.17438v1, DOI 10.48550/arXiv.2611.17438, 사전논문: 생성 조명 복원·비동기 인지와 환각 위험, 직접 비교 불가. JAAMAS 공식 https://link.springer.com/journal/10458/submission-guidelines 및 https://link.springer.com/journal/10458/how-to-publish-with-us 확인: 구독 APC 없음, OA USD3390, 투고 정보표/데이터 가용성/AI 공개. 제출 없음.
 공개 실험 HEAD d7eed50535a621c5c44fccb26d9f45f483f314c9, push Actions 0, 전체 CI 미확인. experience.py blob 8557249a3f76481a37cebf2574d0d98779007b92 및 창립자 권한 정책 조회. 모집 댓글0, 별도 참여/철회 경로 미확인. DB RLS true, 검증 MFA0, 오늘 행0: 상세 등록 보류. Gemini 감사 ZIP Drive 검색 미확보. 판단1/5 행동0/5 유지(재판정 아님).
 전체 ZIP NEXION_private_research_20261221.zip, SHA256 d720cae952db30a3b7363fc70cc27cfb08ad85b44a21ee8c5287016f51311c0e, manifest201/201 및 ZIP 검사 통과. 로컬 Git c96ab249f9f20e2fbb4e7ecbd43a946a43289600. 재현 nexion/paper/experiment_20261221/REBUILD.md, 소스, NPZ, per_frame.csv, results.json, comparison.png, 반복 폴더. ZIP 채팅 첨부용 생성; Drive 전체 ZIP 업로드 별도 미확인. 다음: 조건별 보정과 독립 관측 비용 검증, 안전/완료율 동시 비교. 일정·무예산·기존 승인 유지, 공개 쓰기·실기·구매·Work/Codex 전환 없음.</pre></details>
-<details id="record-19"><summary>SDK_REPORT_20261220_VERIFICATION.md · 보고서 원문</summary><pre class="research-source"># 2026-12-20 SDK 보고 정정 및 저장 확인
+<details open id="record-19"><summary>SDK_REPORT_20261220_VERIFICATION.md · 보고서 원문</summary><pre class="research-source"># 2026-12-20 SDK 보고 정정 및 저장 확인
 
 원 보고서의 전일 ZIP 내부 검증 19/19 표기는 집계 오기이며 실제 명령 재실행 결과 20/20 통과이다. 신규 ZIP 내부 체크섬 18/18 통과. 새 코드, 테스트 및 성능 결과는 변경 없다. 기존 ZIP 및 보고서는 보존한다.
 
@@ -443,7 +443,7 @@ SDK 12/20 원문 [내부 원본 링크 생략] 확인. 362소스/358설치 통�
 ./source19.log: OK
 ./wheel/nexion_core_sdk-0.2.0-py3-none-any.whl: OK
 </pre></details>
-<details id="record-20"><summary>SDK_REPORT_20261220.md · 보고서 원문</summary><pre class="research-source"># 2026-12-20 · SDK · 연속 비전 증거 기반 좌우 경로 후보 선택
+<details open id="record-20"><summary>SDK_REPORT_20261220.md · 보고서 원문</summary><pre class="research-source"># 2026-12-20 · SDK · 연속 비전 증거 기반 좌우 경로 후보 선택
 내부 전용 / 08:00 통합 보고용. 제품 적용·실기·공용 배포 보류.
 
 ## 원본 확인
@@ -470,7 +470,7 @@ Linux x86_64 Python3.13.5. 최종 소스 362 passed,154 subtests (5.33s), 설치
 ## 미완료/보안
 핵심 자율학습 실질 개선 없음. 후보는 연구용, 독립 평가·실물 안전 기준 미통과. 과잉 보류/공통 미검출/거리 깊이/SLAM/기존 CORE 정책 통합 미완료. Gemini 감사 ZIP 이번 검색 미확보, 원본 해시 대조 보류. LICENSE/COPYING/NOTICE 파일 미발견, 별도 권리 미확인. 관리자 MFA/인증 화면 독립 검증 미완료, DB 신규 상세 등록·정책 변경 없음. Pi/ROS 및 오프라인 제품 적용 보류. 공용 SDK 등록/키/앱 데이터 변경 없음. Work/Codex 전환/유료 API/외부 의존성 다운로드/공개 쓰기/실물 조작 없음. 기존 일정 변경 없음. 다음: ENGINE 최신 모델 확보, 미검출 반례에 대한 독립 거리/관측 근거 및 확인 비용 평가, 기존 CORE 경로 상태와 별도 후보 통합 검증. Drive DOC 기존 소유자 전용 접근 확인, 저장 결과는 별도 재조회로 판단.
 </pre></details>
-<details id="record-21"><summary>SDK_REPORT_20261219.md · 보고서 원문</summary><pre class="research-source"># 2026-12-19 · SDK · 시각 증거의 결정시점 유효기간과 영상 형상 일치 검증
+<details open id="record-21"><summary>SDK_REPORT_20261219.md · 보고서 원문</summary><pre class="research-source"># 2026-12-19 · SDK · 시각 증거의 결정시점 유효기간과 영상 형상 일치 검증
 내부 전용 / 08:00 통합 보고용. 고정 정책, 무예산, 비공개, 실제 장비 및 제품 오프라인 적용 보류 유지.
 
 ## 원본 및 이전 결과
@@ -494,7 +494,7 @@ Hoefs, Xie, An, Zhang, 2026-11-09, SAM-VTP: Video Memory and Measured Geometry f
 ## 미완료 및 다음 작업
 핵심 자율학습 실질 개선 없음. 다음은 ENGINE 후보의 어두움 오류 원인 분석 결과 확보 후 고정 정책 유지 하에 비전 상태/경로 판단의 파일 기반 모의 통합, 정지 화면 과잉 보류 및 상관오류 개선, 미사용 장면 독립 검증. 기존 Gemini 원본 해시, 극단값 계산 성능, 라이선스/배포권, 전체 ML 환경·빌드 캐시, 관리자 MFA 및 실제 화면, Pi/ROS/실기 검증 미완료. 로컬 Git에 LICENSE/COPYING/NOTICE 이름 파일 발견되지 않음, 별도 권리 미확인. 관리자 DB 상세 등록은 보류, 변경 없음. 공용 SDK 등록 및 실제 장비 탑재 보류. 앱 키 및 공용 SDK 변경 없음. Work/Codex 전환, 공개 쓰기, 결제, 실물 조작 없음. 계정 사용량 정확한 수치 확인 불가. Drive 내부 DOC 소유자 권한 확인; 업로드는 별도 결과 재조회로 판정.
 </pre></details>
-<details id="record-22"><summary>ENGINE_REPORT_20261219.md · 보고서 원문</summary><pre class="research-source">﻿2026-12-19 · 연구 · 가림 장애물과 그림자 구분 학습
+<details open id="record-22"><summary>ENGINE_REPORT_20261219.md · 보고서 원문</summary><pre class="research-source">﻿2026-12-19 · 연구 · 가림 장애물과 그림자 구분 학습
 내부 전용 / 08:00 통합 보고용. 기존 고정 정책, 비공개·무예산·승인 조건 유지.
 실제 작업: AGENTS.md 12/16 통합본, 직전 ENGINE/SDK 보고서 및 전날 ZIP 155/155 검증. vision_occlusion.py: overlay(), generate(), main()에서 동일 100장면(1100~1199) 중 장애물 25, 국소 그림자(라벨 불변) 25, 기존 50. 60,000픽셀, RF 32트리/깊이12/seed42, 기존 문맥 특징 동일. 첫 숫자 트리 순회는 120초 시간 제한, 코드 보존; 동결 대조군 재학습 후 160/160 트리 배열 일치, 210/210 이전 혼동행렬 및 이미지/라벨 해시 일치. 교정70프레임(23000~23009), 신규 평가70프레임(24000~24009), 이전 회귀210프레임. 280프레임×4출력×2=2240행(2모델과 보류 파생 출력). 반복 1120/1120 행(시간 제외), 450/450 데이터 목록, 161/161 후보 배열 및 CI 일치. 동결26/26 전후 일치.
 결과: 신규 합성 그림자 장애물 IoU 54.20→59.37%, 장애물→주행 34.73→28.55% (1865→1533/5370), 대응 장면 bootstrap 95% CI −12.59~−0.65%p. 어두움 장애물 IoU73.14→47.25%, 위험5.75→17.15%(309→921/5370). 가림 위험6.90→5.71%, CI −2.79~+0.10%p, 고정 가림 장애물 IoU5.28→5.33%. 복합 장애물 IoU38.23→30.07%, 보류 적용 위험0.26→0.06% 및 주행 재현율1.49→0.31%. 흐림 보류 위험15.10% 잔존. 교정 위험 1% 이하 만족 없음, 후보 0.95는 1.34% 및 주행 재현율49.91%. 후보 기각, 기존 정책 유지. 소표본, 다중비교 미보정, 합성 2D 데이터이며 실제 카메라/물리 안전/거리/SLAM/폐루프 성능 미입증.
@@ -504,7 +504,7 @@ CORE SDK 12/18 원문 [내부 원본 링크 생략] : 342소스/338설치/3리�
 자료 NEXION_private_research_20261219.zip SHA256 a7316198866f3790b9310d265c71c5a064562c5f8e589093182be3fd2012c34b, 180개 내부 manifest 검증 및 ZIP 검사, 로컬 Git f0f41d443aa58fe6adb434c2d4c690ac4e55672a. 재현 nexion/paper/experiment_20261219/REBUILD.md, vision_occlusion.py, per_frame.csv, results.json, dataset_manifest.csv, comparison.png 및 별도 반복 폴더. 전체 ZIP은 채팅 첨부용 생성, Library 업로드 접근 거부, Drive 전체 ZIP 미업로드.
 공개 실험 브랜치 창립자 정책 확인, 기존 커밋 d7eed50535a621c5c44fccb26d9f45f483f314c9 조회, push CI0(현재 HEAD·전체 CI 미확인). 경험학습 브랜치 파일 nexion/nexion/experience.py blob 8557249a3f76481a37cebf2574d0d98779007b92 로컬 일치, 지수이동평균 보상 갱신. 모집 댓글0(댓글 경로 관측 신청/철회0; 다른 경로 미확인), Gemini 감사 ZIP 미확보. DB RLS 활성, 검증 MFA0, 오늘 행0; 상세 등록 보류. 공개 쓰기/외부 연락/구매/실기/3D/생물실험/Work·Codex 전환 없음.
 다음: 어두운 장애물과 배경 광도 중첩 진단, 단일 증강 절제, 별도 장면 교정 및 확인 비용/오판 균형 평가. 기존 핵심 논문 우선순위·일정 유지.</pre></details>
-<details id="record-23"><summary>ENGINE_REPORT_20261218 · 보고서 원문</summary><pre class="research-source">﻿2026-12-18 · 연구 · 공간 문맥 학습 및 불확실 주행 영역 보류
+<details open id="record-23"><summary>ENGINE_REPORT_20261218 · 보고서 원문</summary><pre class="research-source">﻿2026-12-18 · 연구 · 공간 문맥 학습 및 불확실 주행 영역 보류
 비공개 / 오전 08:00 통합 보고용. 기존 고정 정책 유지(안전 인증 아님). 제품 적용, Pi/ROS, 실기, 공개 배포 보류.
 AGENTS.md 12/16 통합본과 12/17 ENGINE 원문 확인. 12/17 ZIP SHA256 e33e693869bdab259cf0b9f7a55e8d86dda8fcae34ca337bb9424d8be9b7751c, 138/138 확인. 동결 26/26 실행 전후 일치.
 신규 vision_context.py context(): RGB+좌표에 3×3 평균 RGB 추가. 신규 합성 100장면(1100~1199), 동일 증강/60,000픽셀/32트리/깊이12/seed42 대조군과 문맥 후보 학습. 별도 교정 10장면×6조건(21000~21009)에서 0.5~0.95 주행 점수 임계값 비교; 장애물→주행 ≤1% 기준 만족값 없음. .95 선택 시 1739/47202=3.68%, 주행 재현율 48.01%. 신뢰도 낮은 주행 예측은 UNKNOWN; 보정된 안전 확률 아님.
@@ -516,14 +516,14 @@ SDK 12/18 원문 [내부 원본 링크 생략] 조회: TemporalVisionEvidence.as
 자료 NEXION_private_research_20261218.zip SHA256 865518c277e37f6769bbf47d1524a978abe9a9657d387cd883a7fbef8a573c1e, 신규 manifest 155개, 로컬 커밋 ade8af020d6c22997e1a05285e49404e8cc421c9. 재현 nexion/paper/experiment_20261218/REBUILD.md 및 vision_context.py, per_frame.csv, results.json, dataset_manifest.csv. 전체 ZIP은 현재 채팅 첨부용 파일; Drive ZIP 업로드 미확인. 기존 비공개 자료 보존.
 GitHub 공개 연구 HEAD d7eed50535a621c5c44fccb26d9f45f483f314c9, experience.py blob 8557249a3f76481a37cebf2574d0d98779007b92 로컬 일치, 창립자 정책 확인. 공개 모집 댓글0(별도 신청·철회 경로 미확인), 해당 브랜치 Actions0 전체 CI 미확인. Gemini 감사 ZIP 검색 결과 없음. DB RLS 활성, 검증 MFA0, 오늘 행0 -&gt; 기존 인증 기준에 따라 DB 상세 등록 보류. 외부 쓰기/연락/구매/실물/3D/생물실험/Work·Codex 신규 전환 없음.
 다음: 가림을 배경과 구별하는 학습, 별도 장면 단위 보정, 불확실성과 과잉 보류 비용을 동시에 평가하고 연속 관측의 상관오류를 검증. 기존 정책과 일정 유지.</pre></details>
-<details id="record-24"><summary>SDK_REPORT_20261218_VERIFICATION.md · 보고서 원문</summary><pre class="research-source"># 2026-12-18 · SDK · 저장 후 검증 및 정정
+<details open id="record-24"><summary>SDK_REPORT_20261218_VERIFICATION.md · 보고서 원문</summary><pre class="research-source"># 2026-12-18 · SDK · 저장 후 검증 및 정정
 - 원본 12/17 ZIP의 SHA256SUMS.txt 재검증: 17개 항목 모두 OK. 본 보고서와 ZIP 내부 문서에 16/16으로 표기한 것은 집계 오류이며 정확한 값은 17/17이다. 원본 및 신규 보관 파일을 변경하지 않고 정정한다.
 - 12/18 내부 ZIP: [내부 원본 링크 생략] ; SHA-256 1d213d6c121e3c130dd4036636dc1e4ec3e4c11808b23b9806c7f20d3c840c4b ; 내부 manifest 20/20 일치.
 - 보고서: [내부 원본 링크 생략] ; SHA-256 d74ecb13508d9ad4937735503ae9f5e4b0d1c16b2dadbc6b418c989af4b0a49d.
 - 위 두 파일 모두 업로드 이후 실제 소유자 전용 권한(shared=false, owner만 표시), 동일 DOC 부모 및 제공 SHA-256 재조회. 재다운로드 원본 비교 cmp 성공, SHA-256 일치. ZIP 무결성 검사 통과. 오전 08:00 통합 보고 시 본 정정 및 저장 결과를 포함할 것.
 - 신규 모델 학습/핵심 자율학습 성능 개선/폐루프 주행 미실행. 정식 공용 SDK 등록, 관리자 DB, 실물 구동 보류 유지.
 </pre></details>
-<details id="record-25"><summary>SDK_REPORT_20261218.md · 보고서 원문</summary><pre class="research-source"># 2026-12-18 · SDK · 연속 비전 관측의 시간적 증거 판단
+<details open id="record-25"><summary>SDK_REPORT_20261218.md · 보고서 원문</summary><pre class="research-source"># 2026-12-18 · SDK · 연속 비전 관측의 시간적 증거 판단
 내부 전용 / 오전 08:00 통합 보고용. 기존 고정 정책, 공개 금지, 무예산, 제품 오프라인 적용/Pi/ROS/실물 구동 보류 유지.
 
 ## 실제 원본 확인
@@ -550,7 +550,7 @@ Daghigh, Ayat, 2026-11-10, From Depth to Safe Depth: Uncertainty-Aware Monocular
 - 라이선스/배포권 미확인, 공용 SDK 등록 보류. 관리자 실제 MFA 접근 확인되지 않아 DB 신규 상세/링크 등록 보류, DB 및 RLS 변경 없음. Gemini 원본 해시 미대조. 기존 고정 정책 유지. 기존 SDK/키/앱 데이터 변경 없음. Work/Codex 전환·구매·공개 쓰기·실물 조작 없음. 정확한 계정 사용량 차감 확인 불가.
 - 빌드·ML 환경 전체 캐시 복제 없음; 완전한 환경 복원 보장 없음. 기존 프로젝트 내부 저장소의 소유자 전용 권한 확인 후 새 이름으로 업로드/재조회 시도. 업로드 성공은 실제 별도 재조회로 판정.
 </pre></details>
-<details id="record-26"><summary>SDK_REPORT_20261217.md · 보고서 원문</summary><pre class="research-source"># 2026-12-17 · SDK · 합성 비전 관측 입력 및 모의 판단 연계
+<details open id="record-26"><summary>SDK_REPORT_20261217.md · 보고서 원문</summary><pre class="research-source"># 2026-12-17 · SDK · 합성 비전 관측 입력 및 모의 판단 연계
 내부 전용 / 오전 08:00 통합 보고용. 기존 고정 정책 유지(안전 인증 아님). 실기·오프라인 제품 적용·Pi/ROS 및 공용 배포 보류.
 
 ## 실제 원본 확인
@@ -584,7 +584,7 @@ Badjie 외, Model-Agnostic Uncertainty-Aware Semantic Segmentation with Conforma
 - Gemini 감사 ZIP Drive 검색 결과 없음, CSV/ZIP 해시 미대조. 라이선스 선언 및 배포권 미확인, 공용 SDK 등록 금지. 관리자 실제 MFA 미검증(오늘 ENGINE 보고 verified MFA0); DB/정책 변경 없음. 공개 GitHub 변경 없음, Work/Codex 전환 없음, 결제/구매/장비 조작 없음. 계정 사용량 직접 확인 불가. 공용 SDK 폴더 존재 확인, 별도 SDK 변경 없음.
 - 이전 wheel/기록 보존; 이번 새 wheel 빌드 및 소스·로그·원본 진단 자료는 내부 버전별 ZIP. 기존 시스템 의존성/빌드 도구 전체 실제 캐시 파일은 복제하지 않아 완전 환경 복원 보장 아님. 설치본 의존성 목록과 명령은 REBUILD.md에 기록. Drive 업로드/권한/해시 결과는 별도 재조회 결과로 판정.
 </pre></details>
-<details id="record-27"><summary>ENGINE_REPORT_20261217 · 보고서 원문</summary><pre class="research-source">﻿2026-12-17 · 연구 · 비전 증강 학습 및 위치 불일치 복구 반례
+<details open id="record-27"><summary>ENGINE_REPORT_20261217 · 보고서 원문</summary><pre class="research-source">﻿2026-12-17 · 연구 · 비전 증강 학습 및 위치 불일치 복구 반례
 비공개 / 기존 고정 정책 유지(안전 인증 아님). 제품 적용, Pi/ROS, 실물, 공개 배포 보류.
 직전 ENGINE_REPORT_20261216 및 AGENTS.md 통합본 확인. 원본 ZIP SHA256 72eb291d4da17236128484b4f304950e6797386e969482ca8c67c35a7136b762 및 89/89 파일 검증. 동결 26/26 전후 일치. 신규 로컬 커밋 c2826b2c9bc6304257975e5b6d2bc795a2ba1291.
 비전: 100장면 60,000픽셀/모델, 동일 32트리, 밝기 0.35~1.35와 노이즈 0~35 증강. 기존 150프레임 및 변형 180프레임, 2모델×2반복=1320 프레임-모델 평가, 반복 혼동행렬/입력 해시/수치 트리 일치, 기존 기준 5/5 혼동행렬 정확 재현. 회귀 주행/장애물 IoU 정상 100/100→99.66/95.98%, 어두움 0/3.27→97.62/97.22, 노이즈 53.91/15.65→86.43/77.05, 흐림 93.19/86.93→92.94/74.14, 가림 100/100→99.97/67.88. 노이즈 장애물 재현율94.82→79.59%, 장애물→주행359→2251픽셀. 변형 복합 IoU 2.96/4.15→60.91/24.41, 장애물 재현율98.67→67.76. 개선 및 안전 관련 악화 공존, 모델 미채택. 별도 생성기 역시 같은 연구자 설계, 실제 영상·거리·SLAM·폐루프 주행 미검증.
@@ -595,7 +595,7 @@ SDK 12/16 원문 [내부 원본 링크 생략] 읽기 확인: _mean_gain 수치 
 자료: NEXION_private_research_20261217.zip, SHA256 e33e693869bdab259cf0b9f7a55e8d86dda8fcae34ca337bb9424d8be9b7751c, 138/138 내부 파일 해시 확인. Library 업로드 접근 거부, 전체 Drive 업로드 미실행. 채팅 첨부 ZIP 및 이 보고서 구분. 재현: nexion/paper/experiment_20261217/REBUILD.md, python vision_aug.py; python core_run.py core_results; python core_run.py core_repeat; python core_summarize.py.
 GitHub 공개 실험 HEAD d7eed50535a621c5c44fccb26d9f45f483f314c9, 창립자 문서 확인, 공개 모집 댓글0(별도 신청/철회 경로 미확인), 해당 SHA push/PR CI 목록0, 전체 CI 미확인. Gemini 감사 ZIP 미검색/해시 미대조. DB RLS 활성, verified MFA0, 오늘 신규 이력0 → DB 상세 등록 보류. 판단1/5 행동0/5(전체 개발률 아님). Work/Codex 신규 전환·구매·외부 연락·공개 쓰기·실물·3D·생물 실험 없음.
 다음: 장애물 미검출과 주행 불확실성 기준을 별도 교정 데이터에서 검증, 증강 절제와 정상 성능 확인. 위치 관측 오류와 실제 상태 오류를 분리해 불필요한 정지 감소 여부를 검증. 기존 정책 및 일정 유지.</pre></details>
-<details id="record-28"><summary>ENGINE_REPORT_20261216 · 보고서 원문</summary><pre class="research-source">﻿2026-12-16 · 연구 · 이동 확인 비용 분리 및 학습형 이동 상태 판단
+<details open id="record-28"><summary>ENGINE_REPORT_20261216 · 보고서 원문</summary><pre class="research-source">﻿2026-12-16 · 연구 · 이동 확인 비용 분리 및 학습형 이동 상태 판단
 비공개 / 오전 08:00 통합 보고용. 기존 고정 정책 유지. 제품 적용, Pi/ROS, 실물 구동 및 공개 배포 보류.
 
 
@@ -608,7 +608,7 @@ GitHub 공개 실험 HEAD d7eed50535a621c5c44fccb26d9f45f483f314c9, 창립자 �
 CORE 12/15 실제 보고 조회 [내부 원본 링크 생략] : float 모델 선별 11.008→6.489ms(-41.05%), 소스304/설치300/리플레이3 통과 보고, ENGINE 중복 시험 없음. 12/16 SDK 미확인. GitHub 실험 브랜치/창립자 문서 조회, 공개 모집 댓글 0, 별도 신청 경로 미확인. GitHub 전체 CI 미확인. Gemini 원본 ZIP 검색 결과 없음, 해시와 스텝 차이 미검증. DB RLS 활성, 검증 MFA0, 오늘 신규 이력0: 상세 등록 보류. 공개 쓰기 및 외부 연락, 구매, 실물, 3D, 생물학 실험 없음. 판단 1/5 행동 0/5(전체 개발률 아님).
 문헌: Zhong/Rossi/Shell, Autonomous Robots 50:5 (2026), 2025-12-24 온라인 출판, DOI 10.1007/s10514-025-10225-4, 공식 원문 https://link.springer.com/article/10.1007/s10514-025-10225-4 확인. 공동 관측 계획과 관측 비용 연구, 중앙 계획 및 고품질 관측 가정 차이. 신규 국영문 원고/협력 비공개 초안 갱신. JAAMAS 공식 지침 및 비용 확인: 구독 APC 없음, OA USD3390(세금 별도 가능), AI 사용 및 데이터 접근 공개, 기여 설명서. 투고/결제 없음.
 자료: NEXION_private_research_20261216.zip (대화 첨부 로컬 패키지, 89개 내부 파일 해시 검증, SHA256 72eb291d4da17236128484b4f304950e6797386e969482ca8c67c35a7136b762). 전체 ZIP Drive 업로드 확인되지 않음. 다음: 초기 위치 오판과 연쇄 상태 추정 실패 원인, 무효 시도 증가 분석 및 미사용 공간에서의 독립 평가. 기존 시간 및 승인 조건 유지.</pre></details>
-<details id="record-29"><summary>SDK_REPORT_20261216.md · 보고서 원문</summary><pre class="research-source"># 2026-12-16 · SDK · 모델 선별 합산 오버플로 및 상쇄 오류 개선
+<details open id="record-29"><summary>SDK_REPORT_20261216.md · 보고서 원문</summary><pre class="research-source"># 2026-12-16 · SDK · 모델 선별 합산 오버플로 및 상쇄 오류 개선
 내부 전용 / 오전 08:00 통합 보고용. 기존 고정 정책 유지. Pi/ROS·오프라인 제품 적용·공용 배포 보류.
 
 ## 원본 확인 및 실제 수정
@@ -631,7 +631,7 @@ Farhadyar 외 EXPOSURE: Explaining Sources of Uncertainty in Reinforcement Learn
 ## 미완료, 승인 및 보안
 핵심 자율지능 알고리즘의 신규 개선 없음: 검증된 ENGINE 신규 후보 미확보. 이번 개선은 모델 평가 알고리즘의 극단값 수치 안정성. 최종 ACK 허위 완료 및 신뢰도 학습 연구 미해결. 라이선스 선언 및 LICENSE/COPYING/NOTICE 미발견, 런타임 의존성 [] 유지. 배포권 미확인. 앱 규칙 원본 [내부 원본 링크 생략] 제31조 실제 조회: 적용성 검토 의무 및 미검증 적용 금지 이미 존재. 기존 백업 파일 확인, 변경 없음. 관리자 실제 MFA 미검증, DB 상세 이력/정책 변경 없음. ARM64/Pi/ROS/실물/오프라인 제품 적용 및 공용 배포 보류. 공개 GitHub 쓰기, 유료 API, 구매, 외부 패키지 다운로드, Work/Codex 신규 전환 없음. 계정 사용량 차감 수치 미확인. 다음: ENGINE 12/16 기록 확인, 극단 수치 경로 비용 및 실제 입력 범위 평가, 라이선스/MFA 검증. 비공개 저장은 업로드 후 재조회 결과로 별도 확인.
 </pre></details>
-<details id="record-30"><summary>SDK_REPORT_20261215.md · 보고서 원문</summary><pre class="research-source"># 2026-12-15 · SDK · 모델 선별 고속화 및 독립 설치 검증
+<details open id="record-30"><summary>SDK_REPORT_20261215.md · 보고서 원문</summary><pre class="research-source"># 2026-12-15 · SDK · 모델 선별 고속화 및 독립 설치 검증
 내부 전용 / 오전 08:00 통합 보고용. 기존 고정 정책 유지. Pi/ROS·오프라인 제품 적용·공용 배포 보류.
 
 ## 원본 및 구현
@@ -652,12 +652,12 @@ Park 외, When and What to Query in Robot Task Planning under Partial Observabil
 ## 미완료/보안/운영
 라이선스 선언 및 LICENSE/COPYING/NOTICE 없음(배포 권리 미확인), 런타임 의존성 [] 유지. 공용 배포/제품 적용 보류. 기존 앱 규칙 제31조는 전일 보고상 등록됨, 오늘 문서 수정 없음. ENGINE 보고상 MFA verified0; 실제 관리자 인증 미검증, 상세 DB 및 정책 변경 없음. Pi/ROS/ARM64/실물 미실행. 공개 GitHub 쓰기 없음, 유료 API/구매/외부 패키지 다운로드 없음, Work/Codex 전환 없음. 다음 우선순위: ENGINE의 확인 비용 분리 및 독립 교정 검증 결과 확인, 모델 선별 혼합형 벤치 및 전체 입력 경계 검증, 라이선스/MFA 해결. 핵심 지능 개선 없음. 이 보고서는 이번 실행의 실제 작업만 기록하며 Drive 저장/재조회 여부는 실행 후 최종 보고에서 확인한다.
 </pre></details>
-<details id="record-31"><summary>ENGINE_REPORT_20261215.md · 보고서 원문</summary><pre class="research-source">﻿2026-12-15 · 연구 · 관측 상관오류 교정 학습
+<details open id="record-31"><summary>ENGINE_REPORT_20261215.md · 보고서 원문</summary><pre class="research-source">﻿2026-12-15 · 연구 · 관측 상관오류 교정 학습
 08시 통합 보고용 / 비공개. 기존 고정 정책 유지, 신규 채택 보류.
 ENGINE: 별도 합성 교정 10000 에피소드(41000~41019), 61968 중첩 관측창, 최대 3개 새 관측쌍의 라플라스 평활 결합우도. 평가 31000~31019, 동결20모델, 3000사례, 두 조건×5정책×3000×2=60000회. 비교군 12/14 동일 조건 재현, 반복 CSV(시간 제외) 및 로그 일치, 동결26/26 및 12/14 manifest87/87 확인. 복합 정상/허위/시간초과: 고정1387/282/1331, 기존 두 출처688/1/2311, 결합 .90 668/1/2331, 독립 가정 .90 666/1/2333, 결합 .95 274/1/2725. 신규 대비 기존 두 출처 -0.667%p CI[-0.953,-0.380], 대비 고정 -23.967%p CI[-26.074,-21.859], 대비 독립 +0.067%p CI[-0.029,0.163]. 독립 최종 오류 조건 결합1694/5/1301, 기존1695/5/1300. 복합 확인 대기28502/46353, 이동오판15, 닫힌문401, 무효시도327, 재생불일치0, 물리충돌 미모델링. 7검사 및 교정 모델 재생성 해시 일치. Linux Python3.13.5 AMD EPYC9V74, 복합 7.130us/step, .174ms/episode, worker peak106480KiB. 로컬 커밋 d520d09550f151bef82341b240d79dd04aa47439, ZIP NEXION_private_research_20261215.zip SHA256 e13615560de8d9bf1ea4388b4853e9c3386dc13db747995c19a0b8a958694492, 68개 파일 검증. 원본 대화 첨부; Drive ZIP 업로드 미확인. 국영문 원고, 협력 초안, 선행연구 갱신. Haq 외 Discover Robotics 2026 DOI10.1007/s44430-026-00017-5 원문 HTML 확인; JAAMAS 구독 APC 없음 OA $3390, 데이터/AI 공개 지침 확인. GitHub 경험 코드 blob 일치, 창립자 문서 및 브랜치 확인, 모집 댓글0, 전체 CI 미확인. Gemini 원본 Drive 검색 없음. Supabase RLS true/MFA verified0/당일 연구0, 상세 DB 등록 보류.
 CORE: 12/14 원문 [내부 원본 링크 생략] 조회. select_model 손실값 음수 변환 검증, 소스303/설치299/리플레이3 통과 보고, 8.800→9.510ms, 성능 향상 아님. SDK 재실행 없음, 12/15 결과 미확인. 통합/실물/Pi/ROS 및 제품 적용 보류.
 판단1/5 행동0/5 기존 관문 유지. 다음: 이동 확인과 최종 확인 비용을 분리, 독립 교정 환경과 미사용 그래프 검증. 신규 학습은 합성 지도학습, 실물/실제 분산/독창성 미입증. 외부 공개·연락·구매·투고·추가 지출 없음. Work/Codex 별도 전환 없음.</pre></details>
-<details id="record-32"><summary>SDK_REPORT_20261214.md · 보고서 원문</summary><pre class="research-source"># 2026-12-14 · SDK · 공개 API 모델 선별 손실값 검증 결함 수정
+<details open id="record-32"><summary>SDK_REPORT_20261214.md · 보고서 원문</summary><pre class="research-source"># 2026-12-14 · SDK · 공개 API 모델 선별 손실값 검증 결함 수정
 내부 전용 / 오전 08:00 통합 보고용. 기존 고정 정책 유지. Pi/ROS·오프라인 제품 적용·공용 배포 보류.
 
 ## 원본과 개발
@@ -680,12 +680,12 @@ Talli, Popovski, Simeone, Risk-Aware Online Conformal State Probing, arXiv:2609.
 ## 차단/미완료
 라이선스: pyproject 선언 및 추적 LICENSE/COPYING/NOTICE 파일 없음, 런타임 의존성 [] 확인; 권리 확인 전 공용 배포 보류. 앱 제작 공통 규칙 31번 실제 조회, 기존 검토 의무 존재하므로 중복 변경 없음. ENGINE 보고상 MFA verified0, 실제 관리자 로그인 SDK 미검증: 상세 DB 기록 보류 및 RLS/기존 행 변경 없음. Pi/ROS/ARM64·실물·오프라인 제품 적용 별도 승인 전 미실행. 공개 GitHub 쓰기 없음, 유료 API/추가 다운로드·결제 없음. 기존 일정 유지. 다음 우선순위: 공개 모델 선별 경계 검사 비용 재측정 및 정상 입력 고속화 검토, ENGINE 공통 오류 추정 검증 근거 확인, 라이선스/권한 경계 해결.
 </pre></details>
-<details id="record-33"><summary>ENGINE_REPORT_20261214.md · 보고서 원문</summary><pre class="research-source">﻿2026-12-14 · 연구 · 누적 관측 판단 반례 검증
+<details open id="record-33"><summary>ENGINE_REPORT_20261214.md · 보고서 원문</summary><pre class="research-source">﻿2026-12-14 · 연구 · 누적 관측 판단 반례 검증
 08:00 통합 보고용 / 비공개. 기존 고정 정책 유지. 신규 모델 채택 보류.
 ENGINE: 6조건×4정책×3000×2=144000회, 동결 모델20개/시드31000~31019, 원본 26/26 전후 일치. 기존 12/13 고정 및 두 출처 결과 6/6 재현. 반복 로그·CSV(시간 제외) 일치. 신규 adaptive_evidence.py AccumulatedEvidence.update: 고유 샘플 출처별 +/-1 누적, 두 점수 부호 일치 시 완료 또는 재시도, 합산 절제 비교. 복합 조건 정상완료/허위완료/시간초과 고정1387/282/1331, 기존 두 출처688/1/2311, 신규640/1/2359, 합산678/1/2321. 신규 vs 기존 -1.60%p CI[-2.0099,-1.1901], vs 고정 -24.90%p CI[-27.0361,-22.7639]. 확인 대기28582/46424, 이동 오판15, 닫힌 문401, 무효 시도318, 독립 재생 불일치0, 물리충돌 미모델링. AMD EPYC 9V74 Linux Python3.13.5, 8.923us/step, 0.2387ms/episode, peak108512KiB. 시간 비교는 경합 영향 가능. 신규 학습/신뢰도 추정 없음, 일반화/독창성 미입증. 로컬 커밋 f672fe93f7e00d1d136e21ee6055fd6d9955304c. 원본 패키지 NEXION_private_research_20261214.zip, SHA256 21ec99ec743e069f9c24346808d881d0d8c70142970a3837fac451d0bbf84ce0, 내부87개 검증. 전체 ZIP Drive 업로드 미실행, 대화 첨부로 보존. 국영문 원고·협력 비공개 초안 갱신. Iqbal et al. Sensors 2026 26(12)3801 DOI 10.3390/s26123801 공식 HTML 확인. JAAMAS 구독형 APC 없음, OA USD3390(세금별도), AI 사용과 데이터 접근성 공개. GitHub 브랜치 및 experience blob 확인, 공개 이슈 댓글0, 전체 CI 미확인. Gemini 원본 검색 미확보. Supabase RLS true/MFA verified0/당일 연구0, DB 등록 보류.
 CORE: 12/13 실제 보고 [내부 원본 링크 생략] 조회. float 변환 후 범위 검증 결함 수정, 소스302 통과/설치298 통과/별도 리플레이3 통과 보고, ENGINE 중복 실행 없음. 일반 float 3.910→4.108ms, 성능 향상 주장 없음. 신규 핵심 지능 개선 없음. 12/14 CORE 결과 미확인. Pi/ROS/제품 적용 및 배포 보류.
 다음: 별도 교정 데이터로 관측 상관관계와 신뢰도를 추정하고 새로운 평가 환경 검증. 기존 평가·정책 유지. 3D/실물/외부 연락/공개/결제 없음.</pre></details>
-<details id="record-34"><summary>SDK_REPORT_20261213.md · 보고서 원문</summary><pre class="research-source"># 2026-12-13 · SDK · 손실값 변환 경계 검증 및 ENGINE 완료 오판 분석
+<details open id="record-34"><summary>SDK_REPORT_20261213.md · 보고서 원문</summary><pre class="research-source"># 2026-12-13 · SDK · 손실값 변환 경계 검증 및 ENGINE 완료 오판 분석
 내부 전용 / 08:00 통합 보고용. 기존 고정 정책 유지. 실제 제품 적용·Pi/ROS·공용 배포 보류.
 
 ## 실제 기준 및 개발
@@ -708,12 +708,12 @@ Kang &amp; Shim, Context-Aware Failure Recovery for Long-Horizon Agentic Robot T
 ## 차단/미완료
 라이선스: 소스 pyproject에 라이선스 선언 없음, git 추적 파일에 LICENSE/COPYING/NOTICE 이름 없음, 런타임 의존성 선언 [] 확인; 권리·출처 전체 확인 미완료로 배포 보류. ENGINE 보고상 MFA verified 0; SDK에서 실제 관리자 화면 인증 검증하지 않음. 상세 DB 등록 보류, RLS/기존 행 변경 안 함. ARM64/Pi/ROS/실물/오프라인 제품 적용 별도 승인 전 미실행. 공용 SDK 및 앱 규칙 변경 없음. 신규 모델·정책 채택 NO-GO. 기존 일정/비공개/무예산 유지.
 </pre></details>
-<details id="record-35"><summary>ENGINE_REPORT_20261213.md · 보고서 원문</summary><pre class="research-source">﻿2026-12-13 · 연구 · 최종 완료 응답 오류 및 중복 관측 검증
+<details open id="record-35"><summary>ENGINE_REPORT_20261213.md · 보고서 원문</summary><pre class="research-source">﻿2026-12-13 · 연구 · 최종 완료 응답 오류 및 중복 관측 검증
 내부 전용 — 08:00 통합 보고용. 기존 고정 정책 유지, Pi/ROS/오프라인 제품 적용 보류.
 실제 신규 completion.py Evidence.update(), terminal_wrapper.py episode() 구현. 로컬 커밋 cba34f872c5119b01e62155f8e13709912f6ae04. 6조건×4정책×3000×2=144000회. 20시드 31000~31019, 20 동결 모델, 26/26 입력 전후 해시 일치, 12/12 ZIP SHA256 467bbc409649a7e00ae0854f1b02dd37b813d38317767ed451f93ba8b9c3310a 및 내부 262/262 해시 일치. 6/6 조건 반복 비시간 CSV 및 원시 판단 로그 일치. 복합 이동+최종 ACK+중복+공통 오류 조건 각 3000건: 고정 ACK 성공 1387(46.23%)/허위282(9.40%); 수신측 이동+ACK 947(31.57%)/허위8; 단일 반복 573(19.10%)/허위3; 두 출처/샘플 구분 688(22.93%)/허위1(0.033%). 후보 실제 전달981, 시간초과2311, 확인대기28436/46296, 닫힌문401, 무효시도335, 잘못된 이동15. 고정 대비 성공 -23.30%p CI[-25.36,-21.24], 허위 -9.37%p CI[-10.23,-8.50]. 동일 이동정책 ACK 대비 성공 -8.63%p; 반복 대비 +3.83%p CI[2.81,4.86]. 공통 오류만에서 단일 반복 허위1, 두 출처 허위2로 독립성 보장 안 됨. 12/12 고정 정상 채널 1516/3000 재현; 새 최종 오류 조건과 직접 비교 불가. 12/12 허위 완료0은 정확한 최종 ACK 가정. 최종 ACK 확률은 사용자 지정 이동 ACK 확률을 적용한 별도 합성 가정; 10% 독립 관측 오류, 50% 이전 샘플 중복, 15% 에피소드 공통 반전. 출처/샘플 ID 진위 가정, 실제 독립성 미검증. 실제 재학습 없음, 기존 평가 자료 재사용으로 일반화 미입증. Linux Python3.13.5 Xeon8573C, 복합 후보 11.099us/step, 0.254ms/episode, worker RSS108540KiB. 물리 충돌 미모델링. 신규 후보 채택 보류; 고정 정책 유지(안전 인증 아님).
 SDK 12/12 보고서 실내용 확인 [내부 원본 링크 생략] : AdaptiveEngine.observe float 검증 중앙값6.449→3.988ms, 소스301/설치본297 passed 보고; ENGINE 재실행 없음, 핵심 정책 변화 없음. 12/13 SDK 미확인. 공개 GitHub 목록/experience.py blob 8557249a3f76481a37cebf2574d0d98779007b92 일치, FOUNDER_AUTHORITY와 physical_io 읽기, 전체 CI 미확인. 이슈 댓글0, 별도 신청 경로 미확인. Supabase RLS true, MFA verified0, 12/13 이력0; 상세 DB 등록 보류, 정책 변경 없음. Gemini 원본 ZIP Drive 검색 미확보, 해시/평균 스텝 차이 미검증.
 국영문 누적 원고, 재현 코드 및 원시 로그 증분 ZIP NEXION_private_research_20261213.zip, 내부 86개 해시 확인, ZIP SHA256 e308d27b7b1bd544a2a2f1e04c30694574bc46033a389939abc85fc7c9262193. 재현: experiment_20261213에서 python run.py results; python run.py results_repeat; python summarize.py (새 디렉터리 사용). 기존 frozen manifest 확인. 신규 문헌 Kang &amp; Shim 2026-12-03 preprint https://arxiv.org/html/2612.06597 원문 HTML 확인, 정식 출판/DOI 미확인으로 확정 인용 보류. JAAMAS https://link.springer.com/journal/10458/submission-guidelines 및 https://link.springer.com/journal/10458/how-to-publish-with-us : 구독 APC 없음, 선택 OA $3390(세금 별도 가능), 채택시 가격 결정; AI 및 데이터 접근 공개 필요. 다음 연구: 실제 관측의 상관 불확실성 추정과 시간제약 내 선택적 확인, 새 환경 독립 평가. 판단1/5, 행동0/5(전체 개발률 아님). 실제 장비/3D/구매/외부 게시/연락/생물학적 실험 없음. 원본 ZIP Drive 저장 상태는 별도 확인 필요.</pre></details>
-<details id="record-36"><summary>SDK_REPORT_20261212.md · 보고서 원문</summary><pre class="research-source"># 2026-12-12 · SDK · 손실 입력 검증 성능 최적화 및 탑재 후보 판정
+<details open id="record-36"><summary>SDK_REPORT_20261212.md · 보고서 원문</summary><pre class="research-source"># 2026-12-12 · SDK · 손실 입력 검증 성능 최적화 및 탑재 후보 판정
 내부 전용, 기존 고정 정책 유지. Pi/ROS/오프라인 제품 적용 금지. 08시 통합 보고용.
 
 ## 실제 작업
@@ -734,7 +734,7 @@ López &amp; Cruz, Can Hindsight Critics Guide Delayed Actors?, 2026-11-09 prepr
 ## 12/12 판정 및 차단
 PC 내부 설치 후보 통과, 실제 신규 정책 및 장비 탑재 승인 NO-GO. ARM64/Pi/ROS/실물/오프라인 제품 적용 별도 사용자 지시 전 보류, 장비 연결 없음. 라이선스 선언/파일 없음, 권리 미확인; 공용 배포 금지. 관리자 MFA 미검증(ENGINE 요약도 MFA 0), 신규 상세 DB 등록 보류; 기존 DB/RLS 변경 없음. 반복 빌드 및 SQLite 결함 지속 검증 통과. 다음 우선순위: ENGINE 독립 검증 산출물 확인, 최종 ACK 오류·지연·공통 원인 연구, 라이선스 권리 확인 및 관리자 인증 경계 검증. 기존 일정/비공개/무예산 유지.
 </pre></details>
-<details id="record-37"><summary>2026-12-12 · ENGINE · 수신 시각 기반 판단 검증 (08시 통합 보고용) · 보고서 원문</summary><pre class="research-source">﻿2026-12-12 · ENGINE · 수신 시각 기반 불확실 상태 판단
+<details open id="record-37"><summary>2026-12-12 · ENGINE · 수신 시각 기반 판단 검증 (08시 통합 보고용) · 보고서 원문</summary><pre class="research-source">﻿2026-12-12 · ENGINE · 수신 시각 기반 불확실 상태 판단
 08:00 통합 보고용 / 비공개 연구 기록
 판정: 기존 고정 정책 유지. 신규 후보 채택 보류. 12월 12일 신규 모델 탑재 준비 합격 목표 미달. 오프라인 제품 적용·Pi/ROS 실행 금지 유지.
 실제 시험: 9조건 × 2정책 × 3,000 × 2반복 = 108,000회. 시드 31000~31019, 동결 모델 20개. 동결 입력 26개 전후 해시 일치, 12월 11일 ZIP 내부 194개 검증 일치, 9조건 반복 판단 로그 및 시간 제외 CSV 일치. 신규 receiver.py episode()는 송신 시각 대신 수신 측 경과 시간, 반복 관측, ACK 일치를 사용. 출발 상태 판정 가드 3틱(휴리스틱), 절제군 1틱. 숨은 실제 지연/노이즈율은 정책에 미제공. 기존 정책은 보존. 새 훈련 없음.
@@ -743,7 +743,7 @@ PC 내부 설치 후보 통과, 실제 신규 정책 및 장비 탑재 승인 NO
 관리자 RLS true, 검증 MFA 0, 오늘 DB 이력 0 직접 조회. 기존 보안 조건에 따라 DB 등록 보류. 판단 1/5, 행동 0/5 유지. 실제 제품/실물 검증과 분산 협력 독창성 미입증.
 논문: Gao et al., AISTATS 2026-05-02~05, PMLR 300:3907-3915, 공식 https://proceedings.mlr.press/v300/gao26d.html 및 원문 텍스트 https://pmc.ncbi.nlm.nih.gov/articles/PMC13597144/ 확인, DOI 미확인. JAAMAS 구독형 APC 없음, OA $3390 세금 별도 가능, 데이터 접근성 명시 및 실질 AI 사용 공개. 투고·결제 없음.
 다음 과제: 최종 완료 응답 오류, 공통 원인/중복 관측, 확인 비용을 분리하여 독립 검증. 무예산·비공개·기존 일정 유지.</pre></details>
-<details id="record-38"><summary>ENGINE_REPORT_20261211 — NEXION 비공개 연구 및 논문 내부 검토 · 보고서 원문</summary><pre class="research-source">﻿2026-12-11 · 연구 · 관측 귀속 및 학습 라벨 절제
+<details open id="record-38"><summary>ENGINE_REPORT_20261211 — NEXION 비공개 연구 및 논문 내부 검토 · 보고서 원문</summary><pre class="research-source">﻿2026-12-11 · 연구 · 관측 귀속 및 학습 라벨 절제
 비공개 내부 검토 / 오전 08:00 통합 보고 자료 / 신규 모델 채택 보류
 
 
@@ -756,7 +756,7 @@ CORE: [내부 원본 링크 생략] 별도 SDK 보고 직접 조회: Decimal 손
 신규 문헌 Karamzade 외 2026 PMLR 331:98–116, https://proceedings.mlr.press/v331/karamzade26a.html ; 원문 대체 HTML https://arxiv.org/html/2509.20869 §3–4, DOI 미확인, 공식 PDF 접근 실패. JAAMAS 공식 지침 https://link.springer.com/journal/10458/submission-guidelines 및 비용 https://link.springer.com/journal/10458/how-to-publish-with-us 확인: 구독 APC 없음, OA $3390+세금 가능, AI Methods 공개 및 데이터 가용성 선언 필요. 인간 저자·실명 승인 미확인.
 관리자 DB 실제 조회 RLS true, 검증 MFA 0, 12/11 이력 0. 최신 지시대로 세부 DB 등록 보류. 공개 GitHub 쓰기 없음. 무예산, 외부 연락·투고·실물·생물학적 실험 없음.
 다음: 숨은 지연값 없이 실제 메시지 메타데이터를 이용하는 관측 버퍼/추정기, 중복·공통 원인·최종 완료 오류 분리 시험. 12/12에는 기존 정책 및 실패 증거만 준비, 별도 지시 전 탑재 금지. 판단 1/5, 행동 0/5 기존 검증 관문 유지(전체 개발률 아님).</pre></details>
-<details id="record-39"><summary>SDK_REPORT_20261211.md · 보고서 원문</summary><pre class="research-source"># 2026-12-11 · SDK · 손실 입력 정밀도 결함 수정 및 재현 빌드 검증
+<details open id="record-39"><summary>SDK_REPORT_20261211.md · 보고서 원문</summary><pre class="research-source"># 2026-12-11 · SDK · 손실 입력 정밀도 결함 수정 및 재현 빌드 검증
 내부 검증 전용. 기존 고정 정책 및 배포본 보존. Pi/ROS/오프라인 제품 적용 금지. 실제 장비 연결 없음.
 
 ## 원본 및 실제 변경
@@ -798,7 +798,7 @@ PYTHONPATH=/absolute/path/to/harness PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /absolute/
 - ARM64·Pi/ROS·오프라인 제품 적용·실물은 별도 지시 전 보류. 12/12 탑재 준비 목표가 실행 승인 아님. 후보 자료만 존재하며 실물 호환 및 탑재 판정 불가.
 - 다음: 정상 입력 처리시간 증가 원인 분리, ENGINE 독립 검증 산출물 재확인, 라이선스 권리 확인, 인증 경계 확인. 기존 일정 유지.
 </pre></details>
-<details id="record-40"><summary>SDK_REPORT_20261210.md · 보고서 원문</summary><pre class="research-source"># 2026-12-10 · SDK · SQLite 수정 Wheel 설치본 독립 검증
+<details open id="record-40"><summary>SDK_REPORT_20261210.md · 보고서 원문</summary><pre class="research-source"># 2026-12-10 · SDK · SQLite 수정 Wheel 설치본 독립 검증
 내부 시험 전용. 소유자 외 공개 금지. 기존 정책 및 배포본 유지. 오프라인 제품 적용, Pi/ROS 및 실제 장비 구동 미실행.
 
 - 입력 원본: [내부 원본 링크 생략] (소유자 전용 권한 조회, 실제 ZIP SHA-256 297a07ecbed492e3f3f0994ac7e7030915df7777747f3ad5eda9faceb0c71784 일치). Git bundle 복원 소스 db77d670eee012159ceae7ae7d0ca3234eed2555.
@@ -833,9 +833,9 @@ PYTHONPATH=/mnt/data/nexion_1210/harness PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ../cle
 - ARM64/ROS/Pi/실기 및 오프라인 제품 적용 별도 지시 전 보류. 12/12 목표가 실행 승인 아님.
 - 다음: ENGINE 독립 검증 산출물 확인, 라이선스 권리 확인, 고정 정책의 SDK 계약 검토. 공용 SDK 규칙 및 기존 버전 변경 없음.
 </pre></details>
-<details id="record-41"><summary>NEXION 2026-12-10 비공개 통합 보고용 연구 기록 · 보고서 원문</summary><pre class="research-source">﻿NEXION 2026-12-10 비공개 통합 보고용 연구 기록
+<details open id="record-41"><summary>NEXION 2026-12-10 비공개 통합 보고용 연구 기록 · 보고서 원문</summary><pre class="research-source">﻿NEXION 2026-12-10 비공개 통합 보고용 연구 기록
 판정: 신규 적응 후보 채택 보류(실패), 기존 고정 정책 유지. 12/9 원본 15,000회 재실행 CSV 및 trace 동일, 고정 2,286/3,000. 26개 동결 소스/모델 SHA-256 전후 일치. 독립 ACK 스트레스 9조건×5후보×3,000=135,000회 완료(시드 31000~31019, 모델 20개, 16틱). 정상 불확실 ACK: fixed_ack 50.53%, fixed_pose 75.80%, adaptive_verify 52.17%. 복합 스트레스: fixed_ack 50.53%, fixed_pose 52.07%, adaptive_verify 2.53%(76/3000), 95% 대응 CI 고정 대비 -49.84~-46.16%p, 시간초과 2924. 관측 위치 기반 의사 라벨 3852개 중 1368개 실제 현재 위치 불일치. 33734 확인대기 스텝; 확인 지연 문제. 허위 임무완료 0은 최종 전달 ACK를 참값으로 생성한 한계 때문에 안전성 근거 아님. 물리 충돌 미모델링. Gemini ZIP/CSV 원본 및 해시, 14.73/14.76 수치 미확보/미검증. 동일 환경 재현 또는 직접 비교 아님. 원본 파일과 동결 기준 무변경. 신규 코드 ack_stress.py, run_parallel.py; 처음 직렬 실행 중단 후 동일 논리 병렬 완료, 6조건 반복 trace 일치. 국영문 내부 원고와 선행연구 기록 갱신. 전체 증거 ZIP은 이번 연구 대화 첨부(NEXION_private_research_20261210.zip, SHA-256 bf605b28db7c70215646d49820e0f8087bfa0db35aeed5b1725c3f55669f3193); Drive 파일 전송 제한으로 업로드 불가. 이 문서는 요약만 저장. 공개 GitHub 실험 브랜치 확인, 수정 없음; 전체 CI/CORE 최신 시험 미확인. 관리자 RLS 활성, verified MFA 0, DB 등록 보류. 기존 고정 정책 보존, CORE 후보 적용 금지. 판단 관문 1/5, 행동 0/5(기존 기준). 다음 과제: 요청 ID/측정시각 중복 제거, 지연 상태 추정과 확인 비용 고려, 별도 최종 완료 ACK 오류 시험. 12/11 비공개 원고는 검증된 실패만 반영, Gemini는 가설로 구분. 12/12 자료 준비만, Pi/ROS 및 오프라인 적용 보류. 구매·제작·실물·외부 게시·결제 없음.</pre></details>
-<details id="record-42"><summary>2026-12-09 · NEXION ENGINE · 08시 통합 보고용 연구 기록 · 보고서 원문</summary><pre class="research-source">﻿2026-12-09 · 연구 · 동결 모델 실패 반복 억제
+<details open id="record-42"><summary>2026-12-09 · NEXION ENGINE · 08시 통합 보고용 연구 기록 · 보고서 원문</summary><pre class="research-source">﻿2026-12-09 · 연구 · 동결 모델 실패 반복 억제
 기존 고정 방식 유지. 새로운 방식으로 전환하지 않고 제품 오프라인 적용 및 Pi/ROS 탑재 실행은 별도 지시 전 보류.
 ENGINE: 12/8 학습 모델 20개 동결, 신규 훈련 없음. 시드 31000–31019, 3,000 합성 시나리오 × 5 정책 × 2회=30,000 평가. 평행 및 교차 연결 각 1,500. 결과 CSV 및 압축 trace byte-identical. 8/8 검사 통과. 로컬 커밋 a2027c4f9231c44a50219b1e7ae8c7b2579775ec. 변경 retry_policy.py::RetryAware.propose_observed, frozen_eval.py::choose/cases/run.
 완료/3000, 복구 시도, 실패 후 동일 복구 반복: 고정 2286/2478/0; 실패 확인 고정 2279/2300/0; 기존 통계 2286/1990/255; 감산 0.15 후보 2286/1995/200; 대안 있을 때 제외 후보 2286/1989/0. 제외 후보 고정 대비 0.00%p (95% CI −0.835~+0.835%p), 통계 대비 0.00%p (−0.226~+0.226%p). 양쪽 단독 성공 각 75 및 각 5. 완료 개선이나 동등성 미입증. 반복 감소는 직접 규칙 효과. 가상 전이 위반·허위 완료 0, 접촉 및 실제 센서 미모델링. 닫힌 문 시도 각각 865/861/863/861/858. Linux Xeon Platinum 8573C Python 3.13.5, 15,000 평가 9.683초, RSS 116432 KiB. 사용자 PC/Pi 아님.
@@ -843,7 +843,7 @@ ENGINE: 12/8 학습 모델 20개 동결, 신규 훈련 없음. 시드 31000–31
 CORE: 기존 MOVE 전용 physical_io.py 확인, 집기/복구 이식 불가. 12/6 내부 SDK 패키지 메타데이터만 재조회, 최신 SDK 결과 미확인. [내부 원본 링크 생략] . 전체 CI 미확인. 공개 저장소 쓰기 없음. 공개 모집 이슈 댓글 0, 다른 참여 경로 미확인.
 논문: 국/영문 누적 원고 및 협력 초안 ZIP에 갱신. Hosseini 외(2026-10-06) https://arxiv.org/html/2610.08745 원문 HTML 검토, preprint/정식 출판·DOI 미확인. 유한 기억 제약과의 유사성만 확인; 직접 비교 미실행. JAAMAS 공식 지침 및 OA 3390 USD 재확인. 구독형 OA APC 없음; 데이터 공개 조건·AI 사용 명시. 투고·결제 없음.
 Supabase RLS 활성, 검증 MFA 0, 당일 등록 0건 조회. 접근 인증 미완료로 이력 등록 보류. 관리자 정책 수정 없음. 판단 1/5, 행동 0/5 유지. 다음: 신뢰 불확실한 ACK 및 지연을 분리한 상태 추정. 12/11 내부 원고, 12/12 준비자료 목표 유지. 실기·3D·구매·외부 연락·공개 없음.</pre></details>
-<details id="record-43"><summary>SDK_REPORT_20261208_SQLITE.md · 보고서 원문</summary><pre class="research-source"># 2026-12-08 · SDK · SQLite 연결 수명 결함 시정
+<details open id="record-43"><summary>SDK_REPORT_20261208_SQLITE.md · 보고서 원문</summary><pre class="research-source"># 2026-12-08 · SDK · SQLite 연결 수명 결함 시정
 
 ## 판단 및 범위
 - 기존 정책 유지. 신규 학습 정책 채택/제품 적용/오프라인 배포, Pi/ROS 탑재 실행 금지 최신 지시 준수. 기존 소스 단위 회귀 및 이전 복합 장애 fixture 회귀만 수행. 실제 장비/3D/외부 공개/구매 없음.
@@ -871,7 +871,7 @@ Supabase RLS 활성, 검증 MFA 0, 당일 등록 0건 조회. 접근 인증 미�
 - 관리자 DB 및 화면: MFA/AAL2 권한 경계 미확인(전회 통합보고). 최신 지시대로 새 DB 상세/링크 저장 보류; 기존 행/RLS/MFA 설정 수정 없음. 소유자 전용 Drive 기록만 사용. 실제 화면 및 일반/관리자 접근 재검증 필요.
 - 기존 공개 repo/원격 브랜치/Pages 수정 없음. 모든 파일은 내부 연구/결함 증거이며 정식 배포본 아님.
 </pre></details>
-<details id="record-44"><summary>NEXION_20261207_0800_INTERNAL_SUMMARY.md · 보고서 원문</summary><pre class="research-source"># 2026-12-07 · NEXION · 오전 08:00 통합 보고용 비공개 요약
+<details open id="record-44"><summary>NEXION_20261207_0800_INTERNAL_SUMMARY.md · 보고서 원문</summary><pre class="research-source"># 2026-12-07 · NEXION · 오전 08:00 통합 보고용 비공개 요약
 
 ## ENGINE — 신규 구현 및 시험
 - 12/6 원본 ZIP의 SHA-256 및 205개 manifest 일치. 3,000건 대응 로그: 모두 성공 2570, 고정만 42, 학습만 0, 모두 실패 388. 고정만 성공 42건 중 첫 행동 분기 37건이 고정 집기 성공/학습 선제 복구였다.
@@ -890,7 +890,7 @@ Supabase RLS 활성, 검증 MFA 0, 당일 등록 0건 조회. 접근 인증 미�
 - JAAMAS 구독 APC 없음, OA $3,390(현재, 세금 가능). 학술 원고·재현 자료는 비공개 유지. 12/11 내부 검토, 12/12 Rover M2 PI4B AI Kit 조건부 오프라인 후보 목표 유지. 실제 장비 도착/옵션 미확인. 외부 연락·게시·실물·3D·생물·구매·투고 없음.
 - 다음 과제: 동일한 실패 확인 조건에서 복구 후보의 경험 통계와 불확실성을 반영하여 고정 교대를 이기는지 미사용 평가에서 비교. 실제 공개 도면을 검증 후 별도 사용. 합격 못 하면 실패 증거만 인계.
 </pre></details>
-<details id="record-45"><summary>SDK_REPORT_20261206_FULL_PACKAGE.md · 보고서 원문</summary><pre class="research-source"># 2026-12-06 · SDK · 전체 Python 패키지 복원 및 ENGINE 후보 독립 판정
+<details open id="record-45"><summary>SDK_REPORT_20261206_FULL_PACKAGE.md · 보고서 원문</summary><pre class="research-source"># 2026-12-06 · SDK · 전체 Python 패키지 복원 및 ENGINE 후보 독립 판정
 
 기준 SDK: https://github.com/3DPDKR/AI_OS/commit/b23945b691c6d2632ab2fd83c0ce7d1231432288 ; ENGINE runtime https://github.com/3DPDKR/AI_OS/commit/4dbf4473c0fb97bd3eaf75fb241e8edb92a1b897 ; 경험학습 원본 https://github.com/3DPDKR/AI_OS/commit/7237bddcc3054f8cbe0821e9a6da9cfccf3eb038 ; main 58a0b65dc979c36471b02a50c619e6870ac79809. SDK 브랜치 0.2.0이 최신 확인. 원격 브랜치 변경/새 알고리즘 커밋 없음. 실질 알고리즘 개선 없음: ENGINE 12/6 후보 채택 보류 및 고정 기준 열세로 기존 알고리즘 유지. 별도 SDK 스크리닝 예제 작성, 설치된 SDK에서 실제 호출. 비공개 연구 원본 [내부 원본 링크 생략] (205 manifest 항목 모두 확인).
 
@@ -908,15 +908,15 @@ Huo et al., 2026-08-08, arXiv:2608.08255v1, https://arxiv.org/html/2608.08255v1 
 ## 적용 단계 / 제한
 Python 전체 테스트/설치/무결성 PASS, 모델 채택 NOT_PASSED, Rover M2 PI4B 후보(실제 수령/옵션/OS/센서 미확인), ARM64/ROS 2/MCU/Dart/C/C++/Kotlin/Windows/Android/실물 NOT_RUN. 제품용 license 표기 없음; 재배포 권한 미확인. 검증용 패키지에 한해 NEXION 내부 BUILD 보관, 공용 SDK 공식 등록 및 기존 제품 적용/서명/데이터 변경 없음. KANG 공통 규칙 668문단/백업 659문단 선두 일치, 규칙 31 유지; 수정 불필요. 공통 규칙 [내부 원본 링크 생략] 다음: 별도 신규 평가 데이터로 후보 고정 기준 초과, 센서 epoch·ROS 2 모의 계약, ARM64 Python 오프라인 설치·복구, 12/12 체크리스트 및 제한 명시. 실장비 연결·작동·구매·배포 없음. 연구 상세/시험 로그/코드 공개 GitHub에 추가 게시하지 않음.
 </pre></details>
-<details id="record-46"><summary>2026-12-09 · SDK · SQLite 수정 소스 복원 및 설치본 검증 준비 · 기존 DB 기록</summary><pre class="research-source">수정 소스와 기존 wheel을 원본 해시를 대조해 복원. 소스 모듈 구조 시험과 실제 설치 경로에서의 시험을 분리. 새 wheel 생성과 설치본 회귀 시험은 미완료. 기존 고정 정책 유지, 오프라인 적용과 Pi·ROS는 보류. 근거: [내부 원본 링크 생략]
+<details open id="record-46"><summary>2026-12-09 · SDK · SQLite 수정 소스 복원 및 설치본 검증 준비 · 기존 DB 기록</summary><pre class="research-source">수정 소스와 기존 wheel을 원본 해시를 대조해 복원. 소스 모듈 구조 시험과 실제 설치 경로에서의 시험을 분리. 새 wheel 생성과 설치본 회귀 시험은 미완료. 기존 고정 정책 유지, 오프라인 적용과 Pi·ROS는 보류. 근거: [내부 원본 링크 생략]
 12월 9일 누락분 보충 등록. 기록 시각은 원 보고 기준.</pre></details>
-<details id="record-47"><summary>2026-12-09 · 연구 · 동결 모델의 복구 행동 반복 억제 · 기존 DB 기록</summary><pre class="research-source">합성 평가 3,000건에서 기존 고정 방식과 후보 모두 2,286건(76.20%) 완료. 기존 학습 모델의 실패 후 같은 행동 재시도 255건을 후보에서 0건으로 줄였으나 완료율 개선은 미입증. 동결 모델 20개 사용, 신규 학습·제품 적용 없음. 로컬 커밋: a2027c4f9231c44a50219b1e7ae8c7b2579775ec. 비공개 근거: [내부 원본 링크 생략]
+<details open id="record-47"><summary>2026-12-09 · 연구 · 동결 모델의 복구 행동 반복 억제 · 기존 DB 기록</summary><pre class="research-source">합성 평가 3,000건에서 기존 고정 방식과 후보 모두 2,286건(76.20%) 완료. 기존 학습 모델의 실패 후 같은 행동 재시도 255건을 후보에서 0건으로 줄였으나 완료율 개선은 미입증. 동결 모델 20개 사용, 신규 학습·제품 적용 없음. 로컬 커밋: a2027c4f9231c44a50219b1e7ae8c7b2579775ec. 비공개 근거: [내부 원본 링크 생략]
 12월 9일 누락분 보충 등록. 기록 시각은 원 보고 기준.</pre></details>
-<details id="record-48"><summary>2026-12-08 · 연구 · 복구 경험 통계 비교 · 기존 DB 기록</summary><pre class="research-source">합성 평가 3,000건에서 문맥별 통계 학습 후보 2,193건(73.10%), 기존 고정 복구 2,224건(74.13%). 후보가 31건 뒤처져 기존 정책 유지. 로컬 커밋: defe1df0982618b5359766f3bd9c562e9de3a310. 실물 및 SDK 통합 미실행. 근거: [내부 원본 링크 생략]
+<details open id="record-48"><summary>2026-12-08 · 연구 · 복구 경험 통계 비교 · 기존 DB 기록</summary><pre class="research-source">합성 평가 3,000건에서 문맥별 통계 학습 후보 2,193건(73.10%), 기존 고정 복구 2,224건(74.13%). 후보가 31건 뒤처져 기존 정책 유지. 로컬 커밋: defe1df0982618b5359766f3bd9c562e9de3a310. 실물 및 SDK 통합 미실행. 근거: [내부 원본 링크 생략]
 12월 9일 누락분 보충 등록. 기록 시각은 원 보고 기준.</pre></details>
-<details id="record-49"><summary>2026-12-08 · SDK · SQLite 연결 종료 결함 수정 · 기존 DB 기록</summary><pre class="research-source">기존 개발 환경에서 SQLite 연결 종료 경고 14→0건, 소스 회귀 298/298. 정상·예외 경로를 확인했으며 기존 wheel에는 수정이 아직 반영되지 않음. 비공개 검증 자료: [내부 원본 링크 생략]
+<details open id="record-49"><summary>2026-12-08 · SDK · SQLite 연결 종료 결함 수정 · 기존 DB 기록</summary><pre class="research-source">기존 개발 환경에서 SQLite 연결 종료 경고 14→0건, 소스 회귀 298/298. 정상·예외 경로를 확인했으며 기존 wheel에는 수정이 아직 반영되지 않음. 비공개 검증 자료: [내부 원본 링크 생략]
 12월 9일 누락분 보충 등록. 기록 시각은 원 보고 기준.</pre></details>
-<details id="record-50"><summary>2026-12-07 · 연구 · 확인된 실패 기반 복구 선택 및 별도 공간 구조 평가 · 기존 DB 기록</summary><pre class="research-source">분류: ENGINE / Scenario &amp; Replay · Evidence Gate · Policy Screening.
+<details open id="record-50"><summary>2026-12-07 · 연구 · 확인된 실패 기반 복구 선택 및 별도 공간 구조 평가 · 기존 DB 기록</summary><pre class="research-source">분류: ENGINE / Scenario &amp; Replay · Evidence Gate · Policy Screening.
 
 연구 목적: 집기 실패가 관측으로 확인된 뒤에만 복구 후보를 허용하고, 그 안에서 과거 경험으로 후보를 고르는 방식이 선제 복구를 줄이면서 임무 완료율을 유지·개선하는지 평가했다. 후보는 자동 적용하지 않았고 기존 고정 정책을 유지했다.
 
@@ -939,13 +939,13 @@ Python 전체 테스트/설치/무결성 PASS, 모델 채택 NOT_PASSED, Rover M
 근거: 로컬 연구 커밋 72453203f1ebf7bb5130eaaed6a46920696f1a0d(공개 원격 커밋 아님). 공개 ENGINE 기준 experiment/nexion-training-engine-v0.3.0 HEAD 4dbf4473c0fb97bd3eaf75fb241e8edb92a1b897, 경험 정책 기준 HEAD 7237bddcc3054f8cbe0821e9a6da9cfccf3eb038.
 
 Physical AI 가치: 물류·점검·농업·재난 대응에서 실패가 확인되기 전 불필요한 복구 행동을 억제하는 정책 선별 근거로 활용 가능하다. 현재는 합성 후보 검증만 완료됐다. 실제 적용 전 장치 어댑터, 행동·대상 허용목록, 명령 나이·속도 제한, 인간 승인, 물리 E-stop, 충돌 방지, 독립 안전성 평가, 감독형 현장 시험이 필요하다.</pre></details>
-<details id="record-51"><summary>2026-12-07 · SDK · 고정 정책 복합 장애 파일 리플레이 · 기존 DB 기록</summary><pre class="research-source">실제 수행: 공개 SDK 브랜치 b23945b691c6d2632ab2fd83c0ce7d1231432288 동일 확인. 이전 SDK 및 ENGINE ZIP/manifest 검증, ENGINE 12/6 fixed 2612/3000 vs terminal 2570/3000(열세)로 기존 고정 정책 유지. 새 독립 통과 연구 결과 조회 시점 미확인. 실질 핵심 알고리즘 개선 없음; 신규 파일 전용 통합 시험 코드를 replay/run.py propose/replay/judge로 구현(기존 fixed() 그대로 추출, 새 관측/점유 시 보류). 로컬 HEAD 9390b6b6fda266c65835804176e121187a805e6c, git bundle 포함, 공개 push 없음. 최초 시험에서 실제 pickup failure 재현 부족 수정. 수작업 synthetic 3 case(시드 없음), 정상 3→3틱, 실제 합성 집기 실패+점유 8→8틱, 오래된 관측 4→5틱. 완료율 양쪽 3/3, 시험 수용조건 1/3→3/3; 점유 하역 요청 1→0, stale 2→0, 무효 1→0. 안전 실물 검증 아님. 실제 설치 no-index/no-deps, pip check PASS, SDK 294/294 3.838s(기존 SQLite ResourceWarning 6건), replay 2/2, 두 결과 JSON byte-identical, default BLOCKED/executed=false. x86_64 Python 3.13.5, 100회 3개 사례 median 0.0197195→0.02004 ms, Python peak 7584B 양쪽, 실제 Pi 수치 아님. Wheel 0.2.0 SHA256 2caf2e06726d58f6884e3246d6f8d626b1263240af8e8cab70444f26539f963c, 입력 d1f2b3d1a712038eb6292ca929a928168e403ae47368150618dd4a6e5bf1f2bc, 정책 23547e200e0c581553c19c47f694e9097a9c9521c8a4cd9dd17b1f700966783a. 재현 명령: python -m pip install --no-index --no-deps wheel/*.whl; python replay/run.py replay/cases.json /tmp/replay.json /tmp/metrics.json; python -m unittest discover -s replay -q. 원본 코드·보고서 REPORT_20261207.md·로그·wheel·Git bundle [내부 원본 링크 생략] ZIP SHA256 78ba9700ee8ddb1f2061e88174c7982a3608f0df67642abe13ccb9d2fcb714a3, Drive owner-only 확인 및 다운로드 cmp/ZIP 검증 통과. 이전 연구 [내부 원본 링크 생략] ; 선행 공개 SDK 읽기 전용 https://github.com/3DPDKR/AI_OS/commit/b23945b691c6d2632ab2fd83c0ce7d1231432288 . 학술 원문 2026-10-15 https://arxiv.org/html/2610.21548v1 : 유한 관측 이력 기반 제약 학습 연구, 관측 나이와 모순 이력 분리 가설, 실제 학습기 구현 아님. 공통규칙 31번 및 백업 785/현재 795 구조 요소 선두 동일 확인, 변경 없음. 미완료: ARM64/Pi/Humble 이미지/ROS2, 라이선스, 실제 장비/안전·새 ENGINE 후보, 공용 SDK 등록 보류. 다음: 12/9~11 목표 환경 Python/ABI/이미지 ID 확인, 동일 파일 리플레이·설치·복원, 12/12 후보/미통과 판정. 장비 연결/구동/구매/공개 없음. RLS 활성, anon SELECT 권한 없음, authenticated owner SELECT/INSERT, owner binding 1 확인; UI/MFA 실제 로그인 미검증, 정책 변경 없음.</pre></details>
-<details id="record-52"><summary>2026-12-06 · SDK · 전체 Python 패키지 복원 및 ENGINE 후보 판정 · 기존 DB 기록</summary><pre class="research-source">전체 Python SDK v0.2.0(커밋 b23945b691c6d2632ab2fd83c0ce7d1231432288) 복원 및 설치 검증. 실질 알고리즘 개선 없음: ENGINE 최종 보상 후보가 고정 기준 열세라 채택 보류, 기존 모델/브랜치 유지. 내부 시험용 evaluate_candidate.py 작성 및 실행. 직접 git DNS 실패, GitHub API 51개 원격 blob 일치(21모듈/26테스트 파일/설정·문서). Linux x86_64 Python 3.13.5: python -m unittest discover -s tests -v 294/294(7.027s); compileall 성공; no-index/no-deps wheel 2회 byte-identical, 43298 B, SHA256 2caf2e06726d58f6884e3246d6f8d626b1263240af8e8cab70444f26539f963c, ZIP/RECORD 24개 검증. 소스 밖 설치 후 294/294(7.141s).
+<details open id="record-51"><summary>2026-12-07 · SDK · 고정 정책 복합 장애 파일 리플레이 · 기존 DB 기록</summary><pre class="research-source">실제 수행: 공개 SDK 브랜치 b23945b691c6d2632ab2fd83c0ce7d1231432288 동일 확인. 이전 SDK 및 ENGINE ZIP/manifest 검증, ENGINE 12/6 fixed 2612/3000 vs terminal 2570/3000(열세)로 기존 고정 정책 유지. 새 독립 통과 연구 결과 조회 시점 미확인. 실질 핵심 알고리즘 개선 없음; 신규 파일 전용 통합 시험 코드를 replay/run.py propose/replay/judge로 구현(기존 fixed() 그대로 추출, 새 관측/점유 시 보류). 로컬 HEAD 9390b6b6fda266c65835804176e121187a805e6c, git bundle 포함, 공개 push 없음. 최초 시험에서 실제 pickup failure 재현 부족 수정. 수작업 synthetic 3 case(시드 없음), 정상 3→3틱, 실제 합성 집기 실패+점유 8→8틱, 오래된 관측 4→5틱. 완료율 양쪽 3/3, 시험 수용조건 1/3→3/3; 점유 하역 요청 1→0, stale 2→0, 무효 1→0. 안전 실물 검증 아님. 실제 설치 no-index/no-deps, pip check PASS, SDK 294/294 3.838s(기존 SQLite ResourceWarning 6건), replay 2/2, 두 결과 JSON byte-identical, default BLOCKED/executed=false. x86_64 Python 3.13.5, 100회 3개 사례 median 0.0197195→0.02004 ms, Python peak 7584B 양쪽, 실제 Pi 수치 아님. Wheel 0.2.0 SHA256 2caf2e06726d58f6884e3246d6f8d626b1263240af8e8cab70444f26539f963c, 입력 d1f2b3d1a712038eb6292ca929a928168e403ae47368150618dd4a6e5bf1f2bc, 정책 23547e200e0c581553c19c47f694e9097a9c9521c8a4cd9dd17b1f700966783a. 재현 명령: python -m pip install --no-index --no-deps wheel/*.whl; python replay/run.py replay/cases.json /tmp/replay.json /tmp/metrics.json; python -m unittest discover -s replay -q. 원본 코드·보고서 REPORT_20261207.md·로그·wheel·Git bundle [내부 원본 링크 생략] ZIP SHA256 78ba9700ee8ddb1f2061e88174c7982a3608f0df67642abe13ccb9d2fcb714a3, Drive owner-only 확인 및 다운로드 cmp/ZIP 검증 통과. 이전 연구 [내부 원본 링크 생략] ; 선행 공개 SDK 읽기 전용 https://github.com/3DPDKR/AI_OS/commit/b23945b691c6d2632ab2fd83c0ce7d1231432288 . 학술 원문 2026-10-15 https://arxiv.org/html/2610.21548v1 : 유한 관측 이력 기반 제약 학습 연구, 관측 나이와 모순 이력 분리 가설, 실제 학습기 구현 아님. 공통규칙 31번 및 백업 785/현재 795 구조 요소 선두 동일 확인, 변경 없음. 미완료: ARM64/Pi/Humble 이미지/ROS2, 라이선스, 실제 장비/안전·새 ENGINE 후보, 공용 SDK 등록 보류. 다음: 12/9~11 목표 환경 Python/ABI/이미지 ID 확인, 동일 파일 리플레이·설치·복원, 12/12 후보/미통과 판정. 장비 연결/구동/구매/공개 없음. RLS 활성, anon SELECT 권한 없음, authenticated owner SELECT/INSERT, owner binding 1 확인; UI/MFA 실제 로그인 미검증, 정책 변경 없음.</pre></details>
+<details open id="record-52"><summary>2026-12-06 · SDK · 전체 Python 패키지 복원 및 ENGINE 후보 판정 · 기존 DB 기록</summary><pre class="research-source">전체 Python SDK v0.2.0(커밋 b23945b691c6d2632ab2fd83c0ce7d1231432288) 복원 및 설치 검증. 실질 알고리즘 개선 없음: ENGINE 최종 보상 후보가 고정 기준 열세라 채택 보류, 기존 모델/브랜치 유지. 내부 시험용 evaluate_candidate.py 작성 및 실행. 직접 git DNS 실패, GitHub API 51개 원격 blob 일치(21모듈/26테스트 파일/설정·문서). Linux x86_64 Python 3.13.5: python -m unittest discover -s tests -v 294/294(7.027s); compileall 성공; no-index/no-deps wheel 2회 byte-identical, 43298 B, SHA256 2caf2e06726d58f6884e3246d6f8d626b1263240af8e8cab70444f26539f963c, ZIP/RECORD 24개 검증. 소스 밖 설치 후 294/294(7.141s).
 ENGINE 12/6 동결 자료 manifest 205개 검증, 12000행/3000 paired case SDK select_model 및 AdaptiveEngine에 실제 입력: fixed 2612/3000(87.07%), immediate 1410(47%), terminal 2570(85.67%), no-memory 1211(40.37%). terminal vs fixed -1.4%p, blocked 2980 vs 2811. retain_baseline, mean_gain -0.014, automatic_activation false; 초기 SimulationGate BLOCKED executed false. 소스/설치 결과 동일. 재학습/새 독립 평가 아님. 동일 입력 9회 screening 중앙값 4.026/9.228ms, Python peak 514224 B 양쪽; 부하 미통제, 성능향상 아님. Huo et al. 2026-08-08 프리프린트 원문 https://arxiv.org/html/2608.08255v1 : 단기 상태 변화/중기 반복 실패/장기 완료 신호를 분리하는 가설 검토.
 내부 후보 ZIP(소스,wheel,예제,로그,설치/롤백,동결 CSV) [내부 원본 링크 생략] SHA256 5513ffaba6ea2ca0ecd5ce277525a32c7a4a28648ded907a373bdc562c505d02, Drive 재다운로드 원본 일치. 상세 보고서 재조회 [내부 원본 링크 생략] ; SDK https://github.com/3DPDKR/AI_OS/commit/b23945b691c6d2632ab2fd83c0ce7d1231432288 ; ENGINE 원본 [내부 원본 링크 생략] ; 경험학습 https://github.com/3DPDKR/AI_OS/commit/7237bddcc3054f8cbe0821e9a6da9cfccf3eb038 .
 미완료: 신규 모델 미통과, ARM64/ROS2/실물/기타 플랫폼 미검증, 라이선스 표시/재배포 권한 미확인. 공용 SDK 정식 등록 보류, NEXION BUILD 내부 보관. KANG 규칙 668문단/백업 659문단 선두 일치 및 31번 유지. 기존 앱/서명/데이터/main/ENGINE 변경 없음. RLS 활성 owner SELECT/INSERT 확인, 관리자 화면/MFA 실제 로그인 미검증, 권한 변경 없음. 장비 연결/구동/구매/배포 없음. 다음: 신규 토폴로지/시드로 ENGINE 후보 검증, 센서 epoch 및 ROS2 모의 계약, ARM64 오프라인 설치·복구, 12/12 후보/미통과 체크리스트.</pre></details>
-<details id="record-53"><summary>2026-12-06 · 연구 · 선택 행동의 최종 완료 보상 학습 · 기존 DB 기록</summary><pre class="research-source">요약: 민간 실내 합성 데이터 기반 행동 반응·경험 학습. 원본 ExperiencePolicy(HEAD 7237bddcc3054f8cbe0821e9a6da9cfccf3eb038, blob 8557249a3f76481a37cebf2574d0d98779007b92)와 해시 일치. simulate.py episode()의 선택 행동 종료 보상 및 관측 기억 구현, 로컬 커밋 8b76611d33d32012d6002c66dfc5232d71277fb1. 실제 30시드×400×3 학습 및 30×100×4 분리 동결 평가 각각 2회, 총 96,000 에피소드, CSV/trace/summary 일치. 별도 프로세스 JSON 모델 재적재. 고정/즉시/최종/기억제거 성공 2612/1410/2570/1211 (각 3000); 최종 85.67% vs 고정 87.07%, paired CI -3.12~+0.32%p, 고정 대비 우월성 미지지, 막힌 문 시도 2980 vs 2811. 모의 위반/오완료 0, 실제 접촉 모델 없음. 동일 생성기·토폴로지, 개발 중 평가 시드 재사용, 외부 독립 건물 검증 아님. 후보 채택 보류. Linux Python3.13.5, 평가 0.945s RSS 107916KiB, 훈련 1.613s RSS128924KiB. 11/29 15, 11/30 16, 12/5 116 원본 manifest 항목 일치, 과거 재실행 아님. 국영문 원고·문헌·협력 비공개 초안 증분. 신규 문헌 arXiv:2608.11560v1; JAAMAS 공식 지침 확인. 자료(원본 코드/모델/로그/재현 명령/그림/표): [내부 원본 링크 생략] SHA256 3f54385fa83c45231172f7b68b755d9e5c5dd887758eb519c67b89f37a344d92, Drive owner-only 확인. ENGINE HEAD d7eed50535a621c5c44fccb26d9f45f483f314c9, 실제 통합 소스 추정 경로 404. CORE SDK 직전 확인 bc629d4f7a8ae7d308cc48cd0e553ef265da03d2 physical_io.py blob ced690e085a4f127f10a33ad9f043dd6c192fe4b 모의 MOVE 경계; 통합 미실행. 두 연구 HEAD push CI 0건, 전체 CI 미확인. 공개 저장소 미변경, 신규 공개 금지. SDK 트랙 기존 12/5 기록은 외부 순서 기준 갱신 및 불일치 차단; 오늘 새 SDK 결과 미확인. 관리자 RLS 활성, 검증 MFA 0, 실제 UI 미확인. 공개 이슈 댓글 0. 판단 1/5 행동 0/5 기존 관문 유지. 다음: 실패 경로 관측 기억과 새로운 토폴로지/시드, 원본 도면 검증 및 출입 연결 추출. Rover M2 PI4B AI Kit 후보, 실제 옵션/도착 미확인. 12/11 내부 원고, 12/12 후보 또는 실패 증거 목표 유지. 외부 연락/공개/결제/실물/생물/3D 없음.</pre></details>
-<details id="record-54"><summary>2026-12-05 · SDK · 외부 신뢰 순서 기준 갱신 및 불일치 차단 · 기존 DB 기록</summary><pre class="research-source">요약: 피지컬 AI 모의 행동의 외부 신뢰 순서 기준 갱신을 SDK 래퍼로 구현했다. 로컬 HMAC 저장 이후 외부 CAS 및 재조회가 성공하기 전 제안을 반환하지 않고, 불일치·실패 시 안전 정지 및 재가동 잠금. 기존 API 및 ENGINE/main 보존.
+<details open id="record-53"><summary>2026-12-06 · 연구 · 선택 행동의 최종 완료 보상 학습 · 기존 DB 기록</summary><pre class="research-source">요약: 민간 실내 합성 데이터 기반 행동 반응·경험 학습. 원본 ExperiencePolicy(HEAD 7237bddcc3054f8cbe0821e9a6da9cfccf3eb038, blob 8557249a3f76481a37cebf2574d0d98779007b92)와 해시 일치. simulate.py episode()의 선택 행동 종료 보상 및 관측 기억 구현, 로컬 커밋 8b76611d33d32012d6002c66dfc5232d71277fb1. 실제 30시드×400×3 학습 및 30×100×4 분리 동결 평가 각각 2회, 총 96,000 에피소드, CSV/trace/summary 일치. 별도 프로세스 JSON 모델 재적재. 고정/즉시/최종/기억제거 성공 2612/1410/2570/1211 (각 3000); 최종 85.67% vs 고정 87.07%, paired CI -3.12~+0.32%p, 고정 대비 우월성 미지지, 막힌 문 시도 2980 vs 2811. 모의 위반/오완료 0, 실제 접촉 모델 없음. 동일 생성기·토폴로지, 개발 중 평가 시드 재사용, 외부 독립 건물 검증 아님. 후보 채택 보류. Linux Python3.13.5, 평가 0.945s RSS 107916KiB, 훈련 1.613s RSS128924KiB. 11/29 15, 11/30 16, 12/5 116 원본 manifest 항목 일치, 과거 재실행 아님. 국영문 원고·문헌·협력 비공개 초안 증분. 신규 문헌 arXiv:2608.11560v1; JAAMAS 공식 지침 확인. 자료(원본 코드/모델/로그/재현 명령/그림/표): [내부 원본 링크 생략] SHA256 3f54385fa83c45231172f7b68b755d9e5c5dd887758eb519c67b89f37a344d92, Drive owner-only 확인. ENGINE HEAD d7eed50535a621c5c44fccb26d9f45f483f314c9, 실제 통합 소스 추정 경로 404. CORE SDK 직전 확인 bc629d4f7a8ae7d308cc48cd0e553ef265da03d2 physical_io.py blob ced690e085a4f127f10a33ad9f043dd6c192fe4b 모의 MOVE 경계; 통합 미실행. 두 연구 HEAD push CI 0건, 전체 CI 미확인. 공개 저장소 미변경, 신규 공개 금지. SDK 트랙 기존 12/5 기록은 외부 순서 기준 갱신 및 불일치 차단; 오늘 새 SDK 결과 미확인. 관리자 RLS 활성, 검증 MFA 0, 실제 UI 미확인. 공개 이슈 댓글 0. 판단 1/5 행동 0/5 기존 관문 유지. 다음: 실패 경로 관측 기억과 새로운 토폴로지/시드, 원본 도면 검증 및 출입 연결 추출. Rover M2 PI4B AI Kit 후보, 실제 옵션/도착 미확인. 12/11 내부 원고, 12/12 후보 또는 실패 증거 목표 유지. 외부 연락/공개/결제/실물/생물/3D 없음.</pre></details>
+<details open id="record-54"><summary>2026-12-05 · SDK · 외부 신뢰 순서 기준 갱신 및 불일치 차단 · 기존 DB 기록</summary><pre class="research-source">요약: 피지컬 AI 모의 행동의 외부 신뢰 순서 기준 갱신을 SDK 래퍼로 구현했다. 로컬 HMAC 저장 이후 외부 CAS 및 재조회가 성공하기 전 제안을 반환하지 않고, 불일치·실패 시 안전 정지 및 재가동 잠금. 기존 API 및 ENGINE/main 보존.
 실제 수행: TrustedFloorSimulationGate 추가 및 신규 7개 테스트. 원격 소스/테스트 Git blob 일치. SDK 기준 bc629d4f7a8ae7d308cc48cd0e553ef265da03d2, ENGINE 4dbf4473c0fb97bd3eaf75fb241e8edb92a1b897.
 검증: Linux Python 3.13.5. python -m unittest discover -s tests -v: 기존 19+신규 7, Ran 26 tests in 0.711s / OK. compileall 성공. 오프라인 wheel 2회 바이트 일치, 별도 설치 후 Ran 26 tests in 0.708s / OK. ZIP 무결성 확인. 6939 bytes, SHA-256 c9f7d5d8f2d65c2f652c1bebbbbbb750ede70dbfc134c9fc3e02b7eea06154df. 부분 모듈 시험이며 실제 신뢰 저장소는 메모리 테스트 더블로 대체. 제품 성능 수치 아님.
 미완료: git 직접 복제 DNS 실패, 전체 SDK CI 및 전체 패키징 미검증. 외부 CAS 저장소 실내구성/인증, 강제 종료, 동시 접근, 센서 epoch, ROS 2, ENGINE 통합, 독립 모델 평가, 성능/메모리, 플랫폼 이식 미완료. 외부 저장과 로컬 파일은 단일 트랜잭션 아님. 실제 장비 연결/구동/구매/배포 없음. Drive 공통 규칙 668문단과 백업 659문단 원문 일치, 31번 유지. 공용 SDK 정식 배포 보류.
@@ -954,7 +954,7 @@ ENGINE 12/6 동결 자료 manifest 205개 검증, 12000행/3000 paired case SDK 
 코드: https://github.com/3DPDKR/AI_OS/commit/0a482cdd6d15dcb95284238d3848bf465ab29b17
 테스트: https://github.com/3DPDKR/AI_OS/commit/cd5b0d70d9699b7d47e9d0a32bee16ac1ebad465
 공통 규칙: [내부 원본 링크 생략]</pre></details>
-<details id="record-55"><summary>2026-12-05 · 연구 · 시간 변화형 합성 상태 관측 비교 · 기존 DB 기록</summary><pre class="research-source">요약: 실제 가상 상태와 전달 관측을 분리한 오프라인 합성 판정 실험. 실제 구동이나 생물 실험 없음.
+<details open id="record-55"><summary>2026-12-05 · 연구 · 시간 변화형 합성 상태 관측 비교 · 기존 DB 기록</summary><pre class="research-source">요약: 실제 가상 상태와 전달 관측을 분리한 오프라인 합성 판정 실험. 실제 구동이나 생물 실험 없음.
 실행: 100시드, 4조건, 3방식, 80틱, TTL2 기본 1,200회×2 및 TTL1/4 민감도 2,400회, 총 4,800 방법-시드-조건 실행, 384,000 판정틱. 두 기본 CSV/JSONL/summary 바이트 일치.
 결과: TTL2 손실·지연 A/B/C 잘못된 정상 판정 108/47/2(비정상 1,973틱), 정상 보류 375/2146/5315(정상 6,027틱). 공통 오류 1361/1103/260으로 잔존. C의 정상 보류 88.18%, 회복 미관측 1시드. 합성 입력과 시드별 신뢰구간, 실패, 로그 저장. Linux/Python3.13.5 AMD EPYC 9V74, 기본 0.662초, RSS 105356 KiB, 사용자 PC 아님.
 검증: 12/4 manifest 95개, 11/29 15개, 11/30 16개 일치(전체 과거 시험 재실행 아님). ENGINE 지정 브랜치 d7eed50535a621c5c44fccb26d9f45f483f314c9, SDK 확인 체크포인트 ecf60a2544c4c42481c2c86f1a39946703441ca8; push workflow 각 0건, 전체 CI 미확인. 통합 미실행, 판단 1/5 행동 0/5 유지. 국·영문 누적 원고 및 협력 비공개 초안 갱신, 기존 Chandra–Toueg 논문 원문 관련 절/DOI 확인, JAAMAS 공식 지침 재확인.
@@ -964,7 +964,7 @@ ENGINE 12/6 동결 자료 manifest 205개 검증, 12000행/3000 paired case SDK 
 ENGINE https://github.com/3DPDKR/AI_OS/commit/d7eed50535a621c5c44fccb26d9f45f483f314c9
 SDK https://github.com/3DPDKR/AI_OS/blob/ecf60a2544c4c42481c2c86f1a39946703441ca8/nexion/nexion/physical_io.py
 논문 원문 https://courses.csail.mit.edu/6.897/fall04/papers/Chandra/chandra-toueg.pdf DOI https://doi.org/10.1145/226643.226647</pre></details>
-<details id="record-56"><summary>2026-12-04 · 연구 · 중지 후 모의 상태 복구 증거 비교 · 기존 DB 기록</summary><pre class="research-source">00:00 연구 트랙 / 08:00 통합 보고용. 자율지능 우선, SDK 인증 순서 저장 연구와 분리. 12/4 국·영문 내부 검토 원고 및 누적 증분 작성.
+<details open id="record-56"><summary>2026-12-04 · 연구 · 중지 후 모의 상태 복구 증거 비교 · 기존 DB 기록</summary><pre class="research-source">00:00 연구 트랙 / 08:00 통합 보고용. 자율지능 우선, SDK 인증 순서 저장 연구와 분리. 12/4 국·영문 내부 검토 원고 및 누적 증분 작성.
 실제 수행: 100시드×11 합성 조건×3 정책 3,300건×2, TTL1/4 민감도 6,600건, 최종 13,200건. CSV/JSONL/summary 바이트 일치, 직전 12/3 아카이브 manifest 74개 일치. 중간 개발 실행은 최종 집계 제외.
 검증: TTL2 마지막 정상 보고/신선한 쌍/별도 출처 검토후 쌍의 잘못된 재개 300/200/200, 건강·검토 존재 700건 중 보류 0/400/600. 정상 100/100 각 수용. 두 출처 공통 원인 거짓 보고 및 관측 지연 각 100건 오류 모든 방식 잔존. 추가 출처·시간 조건의 오류 감소 가설 미지지; 가용성 비용. TTL1 오류 300/150/150, 보류 0/579/650. Linux Python3.13.5 AMD EPYC 9V74, 3300건 0.0457초 RSS 96652 KiB, 사용자 PC 아님. 별도 판정기는 합성 진실값과 검토 유무 비교; 실제 분산·행동·독창성·전력·SDK 통합 미검증.
 ENGINE 지정 HEAD d7eed50535a621c5c44fccb26d9f45f483f314c9, core.py blob 93304c067643afcb3e946e8b6eadbc8b66b6c7f5; SDK 별도 ecf60a2544c4c42481c2c86f1a39946703441ca8 checkpoint blob c43448dd0942af7b1e9e7f47374672204944976b 원격 읽기 확인, 이번 시험에서 모듈 실행하지 않음. push workflow/combined status 각 0건, 전체 CI 미확인. SDK 파일은 지정 ENGINE 브랜치 404. 공개 저장소 및 비공개 우선 조건으로 원격 변경 없음.
@@ -976,7 +976,7 @@ ENGINE https://github.com/3DPDKR/AI_OS/commit/d7eed50535a621c5c44fccb26d9f45f483
 SDK https://github.com/3DPDKR/AI_OS/commit/ecf60a2544c4c42481c2c86f1a39946703441ca8
 문헌 https://lamport.azurewebsites.net/pubs/time-clocks.pdf
 투고 https://link.springer.com/journal/10458/submission-guidelines</pre></details>
-<details id="record-57"><summary>2026-12-04 · SDK · 피지컬 AI 인증 순서 저장 및 프로세스 간 복구 · 기존 DB 기록</summary><pre class="research-source">요약: 기존 SimulationGate의 새 인스턴스에서 순서값 미복구 시 sequence=7의 반복 제안을 재현. 별도 HMAC 인증 순서 저장 모듈 PersistentSimulationGate 구현. 명시적 초기화, 키·범위·장비·정책 검증, 모의 제안 반환 전 fsync/원자적 교체/POSIX 디렉터리 동기화, 저장 실패 시 제안 차단 및 재가동 금지, 별도 프로세스의 정지 상태 복구와 과거 순서/UUID 피드백 차단. 적응형 체크포인트와 별도 파일 형식 및 인증 도메인 사용.
+<details open id="record-57"><summary>2026-12-04 · SDK · 피지컬 AI 인증 순서 저장 및 프로세스 간 복구 · 기존 DB 기록</summary><pre class="research-source">요약: 기존 SimulationGate의 새 인스턴스에서 순서값 미복구 시 sequence=7의 반복 제안을 재현. 별도 HMAC 인증 순서 저장 모듈 PersistentSimulationGate 구현. 명시적 초기화, 키·범위·장비·정책 검증, 모의 제안 반환 전 fsync/원자적 교체/POSIX 디렉터리 동기화, 저장 실패 시 제안 차단 및 재가동 금지, 별도 프로세스의 정지 상태 복구와 과거 순서/UUID 피드백 차단. 적응형 체크포인트와 별도 파일 형식 및 인증 도메인 사용.
 실제 검증: Python 3.13.5 Linux, python -m unittest discover -s tests -v: 19/19 PASS (0.744s, 신규 7+기존 12), compileall 성공. 오프라인 부분 Wheel 두 번 빌드 바이트 일치, 설치 후 소스 외부 19/19 PASS (0.840s). SHA-256 ed2af121ff95dcc95943f824f8afed727e9860d8ac3648df73eb7b4d008ec487 (5581 bytes). 코드 및 테스트 원격 Git blob 일치. SDK 코드/테스트 2파일 301줄 추가, 보고서 별도 커밋. CI combined status 없음. ENGINE 기준 4dbf4473c0fb97bd3eaf75fb241e8edb92a1b897, 안전 결함 모듈 미채택.
 제한/미완료: 직접 git DNS 오류로 전체 SDK 미확보. 외부 신뢰 순서 기준 유지·갱신은 호스트 책임, HMAC은 암호화/자체 롤백 방지 아님. 강제 종료/정전/동시 접근, ROS 2, 전체 CI, 벤치마크 및 실장비 미검증. 적응형 저장과 원자적 통합 미구현. 기존 공통 규칙 668문단 중 백업 659문단 동일, 31번 유지. 공용 sdk 폴더 조회 완료, 정식 배포 등록 보류. main, ENGINE, 기존 앱, 서명키, 데이터 및 보안 정책 변경 없음. 실제 장비 연결/구동/구매 없음.
 다음: 외부 순서 기준 갱신 및 sensor epoch 계약, 저장 중단 시험, ROS 2 모의 연동, 전체 SDK 통합 테스트/패키징, 성능 실측.
@@ -985,11 +985,11 @@ SDK https://github.com/3DPDKR/AI_OS/commit/ecf60a2544c4c42481c2c86f1a39946703441
 테스트: https://github.com/3DPDKR/AI_OS/blob/ecf60a2544c4c42481c2c86f1a39946703441ca8/nexion/tests/test_physical_checkpoint.py
 커밋: https://github.com/3DPDKR/AI_OS/commit/ecf60a2544c4c42481c2c86f1a39946703441ca8
 공통 규칙: [내부 원본 링크 생략]</pre></details>
-<details id="record-58"><summary>2026-12-03 · 연구 · 모의 SDK 승인 응답과 독립 상태 확인 비교 · 기존 DB 기록</summary><pre class="research-source">00:00 연구 트랙 / 08:00 통합 보고용. 자율지능·알고리즘 우선, SDK 재시작 연구와 분리. 실제 SDK SimulationGate 원본 blob ced690e085a4f127f10a33ad9f043dd6c192fe4b SHA256 d4ebabdac0291ee064d4dd15c2b8bf8f9bcac55c621420188c40a254e9161bc5 일치, 변경 없이 독립 실행. 합성 JSON 센서/요청, 고정 임무, 별도 모의 스냅샷 판정 비교. 100 seed×10조건 기본 1000건×2, TTL 민감도 3000건 총 5000 trial 호출. 기본 비정상 900건 중 ACK를 완료로 오해하는 비교 호출자 오완료 300, ACK+모의 상태 확인 0; 정상 100/100 양쪽 완료. 6개 차단 조건 각 100/100 정지; SDK executed=True 0건. 정체/오이동/상태 누락은 SDK ACK 자체 오류가 아니라 호출자 해석 반례. TTL .125/.25/.5에서 정상 수용 21/59/100, ACK 오완료 63/177/300. CSV 및 summary 일치, UUID 정규화 후 원시 로그 동일. 1차 0.1504초 RSS 96532 KiB, 클라우드 Linux Python3.13.5 Intel Xeon Platinum 8573C, 3DPD PC 미실측. 합성 fixture가 ACK 후 상태를 생성하므로 실제 독립 센서/동역학/분산 합의/학습/독창성/실제 행동·물리 안전 미검증. ENGINE 지정 실험 브랜치 조회 d7eed50535a621c5c44fccb26d9f45f483f314c9, 별도 runtime 커밋 4dbf4473c0fb97bd3eaf75fb241e8edb92a1b897 원본 읽기만, 통합 미실행. SDK 7722218f802f8bb7de923e737a4362e18bddcf34 PR 연계 workflow 0건, ENGINE도 0건, 전체 CI 미확인. 12/2 누적 원본 manifest 52개 일치; 국·영문 원고·협력 비공개 초안·방법/반례/그림/데이터 갱신. Johnson et al. DOI 10.1145/2723871 초록/서지 검증, 원문 미확인으로 확정 인용 보류. JAAMAS 공식 APC USD3390, 구독 APC 없음, AI 활용과 데이터 접근성 명시, 사람 저자 확인 필요. 관리자 연구 RLS 활성 owner 함수 기반 SELECT/INSERT, verified MFA 0, 인증 미완료, 권한 정책 변경 없음. 공개 이슈 댓글 0(관측 신청/철회 0, 비공개/삭제 미확인). 공개 저장소이므로 신규 비공개 연구 게시/커밋 없음, main 유지. 판단 1/5 행동 0/5, 전체율 아님. 다음: 별도 상태 관측의 시간/일치 여부 및 중지 후 복구 조건의 독립 fixture 검증. PC 오프라인·ROS2 모의 연동·인증/안전 검증 및 별도 승인 전 실기 금지. 일정·무예산 유지, 외부 연락·결제·구매·생물/실물 실행 없음. 원본 보고서·코드·로그·누적 원고: [내부 원본 링크 생략] (nexion/paper/experiment_20261203/report_ko.md, simulate.py, physical_io.py, results/trace.jsonl, sensitivity.csv, provenance.md). 로컬 증거 커밋 79fd773a4919237ac353ef2da1fd796838f16854 (원격 커밋 아님). SDK 원본 https://github.com/3DPDKR/AI_OS/blob/7722218f802f8bb7de923e737a4362e18bddcf34/nexion/nexion/physical_io.py ; SDK 선행 보고 https://github.com/3DPDKR/AI_OS/blob/1338d88b7ce5f3319a240c424e6a73871be8510c/nexion/SDK_REPORT_20261203.md</pre></details>
-<details id="record-59"><summary>2026-12-03 · SDK · 모의 피지컬 AI 재시작 피드백 격리 및 순서 복구 · 기존 DB 기록</summary><pre class="research-source">기존 SDK cdb950f에서 신규 테스트 4개 추가 및 기존 인스턴스 간 요청 ID 1 중복 재현(실패 1, 오류 9). UUID4 hex 문자열 요청 ID 및 외부 신뢰 last_sequence 주입/조회 추가. 새 인스턴스 기본 정지 유지. Python 3.13.5 Linux에서 기존 8개 및 신규 4개 모두 통과(12/12, 0.001s), compileall 성공. physical_io.py만 포함한 부분 wheel 오프라인 빌드 2회 cmp 일치, 설치 경로 확인 후 12/12 재통과. SHA-256 5264c85fcde1af302b077e154114b2c79792000bf3c254815f00782af774bb40. 원격 Git blob 3개 일치 및 원본 보고서 재조회 성공. ENGINE 기준 4dbf447 유지, 해당 안전 runtime 채택 보류. 직접 Git 복제 DNS 실패, 전체 SDK CI 미확인, 실제 프로세스 재시작/인증 영속 저장/ROS 2/실장비/벤치마크 미완료. 기존 정수 ID와 호환성 변경(문자열 그대로 반환 필요). 다음: 체크포인트 연동, 별도 프로세스 복구 검증, ROS 2 모의 어댑터. Drive 공통 규칙 31번 유지 및 백업 659/현행 668 문단의 기존 659개 일치; 정식 배포본 미등록. 원본 보고서(명령/로그/해시 포함): https://github.com/3DPDKR/AI_OS/blob/1338d88b7ce5f3319a240c424e6a73871be8510c/nexion/SDK_REPORT_20261203.md
+<details open id="record-58"><summary>2026-12-03 · 연구 · 모의 SDK 승인 응답과 독립 상태 확인 비교 · 기존 DB 기록</summary><pre class="research-source">00:00 연구 트랙 / 08:00 통합 보고용. 자율지능·알고리즘 우선, SDK 재시작 연구와 분리. 실제 SDK SimulationGate 원본 blob ced690e085a4f127f10a33ad9f043dd6c192fe4b SHA256 d4ebabdac0291ee064d4dd15c2b8bf8f9bcac55c621420188c40a254e9161bc5 일치, 변경 없이 독립 실행. 합성 JSON 센서/요청, 고정 임무, 별도 모의 스냅샷 판정 비교. 100 seed×10조건 기본 1000건×2, TTL 민감도 3000건 총 5000 trial 호출. 기본 비정상 900건 중 ACK를 완료로 오해하는 비교 호출자 오완료 300, ACK+모의 상태 확인 0; 정상 100/100 양쪽 완료. 6개 차단 조건 각 100/100 정지; SDK executed=True 0건. 정체/오이동/상태 누락은 SDK ACK 자체 오류가 아니라 호출자 해석 반례. TTL .125/.25/.5에서 정상 수용 21/59/100, ACK 오완료 63/177/300. CSV 및 summary 일치, UUID 정규화 후 원시 로그 동일. 1차 0.1504초 RSS 96532 KiB, 클라우드 Linux Python3.13.5 Intel Xeon Platinum 8573C, 3DPD PC 미실측. 합성 fixture가 ACK 후 상태를 생성하므로 실제 독립 센서/동역학/분산 합의/학습/독창성/실제 행동·물리 안전 미검증. ENGINE 지정 실험 브랜치 조회 d7eed50535a621c5c44fccb26d9f45f483f314c9, 별도 runtime 커밋 4dbf4473c0fb97bd3eaf75fb241e8edb92a1b897 원본 읽기만, 통합 미실행. SDK 7722218f802f8bb7de923e737a4362e18bddcf34 PR 연계 workflow 0건, ENGINE도 0건, 전체 CI 미확인. 12/2 누적 원본 manifest 52개 일치; 국·영문 원고·협력 비공개 초안·방법/반례/그림/데이터 갱신. Johnson et al. DOI 10.1145/2723871 초록/서지 검증, 원문 미확인으로 확정 인용 보류. JAAMAS 공식 APC USD3390, 구독 APC 없음, AI 활용과 데이터 접근성 명시, 사람 저자 확인 필요. 관리자 연구 RLS 활성 owner 함수 기반 SELECT/INSERT, verified MFA 0, 인증 미완료, 권한 정책 변경 없음. 공개 이슈 댓글 0(관측 신청/철회 0, 비공개/삭제 미확인). 공개 저장소이므로 신규 비공개 연구 게시/커밋 없음, main 유지. 판단 1/5 행동 0/5, 전체율 아님. 다음: 별도 상태 관측의 시간/일치 여부 및 중지 후 복구 조건의 독립 fixture 검증. PC 오프라인·ROS2 모의 연동·인증/안전 검증 및 별도 승인 전 실기 금지. 일정·무예산 유지, 외부 연락·결제·구매·생물/실물 실행 없음. 원본 보고서·코드·로그·누적 원고: [내부 원본 링크 생략] (nexion/paper/experiment_20261203/report_ko.md, simulate.py, physical_io.py, results/trace.jsonl, sensitivity.csv, provenance.md). 로컬 증거 커밋 79fd773a4919237ac353ef2da1fd796838f16854 (원격 커밋 아님). SDK 원본 https://github.com/3DPDKR/AI_OS/blob/7722218f802f8bb7de923e737a4362e18bddcf34/nexion/nexion/physical_io.py ; SDK 선행 보고 https://github.com/3DPDKR/AI_OS/blob/1338d88b7ce5f3319a240c424e6a73871be8510c/nexion/SDK_REPORT_20261203.md</pre></details>
+<details open id="record-59"><summary>2026-12-03 · SDK · 모의 피지컬 AI 재시작 피드백 격리 및 순서 복구 · 기존 DB 기록</summary><pre class="research-source">기존 SDK cdb950f에서 신규 테스트 4개 추가 및 기존 인스턴스 간 요청 ID 1 중복 재현(실패 1, 오류 9). UUID4 hex 문자열 요청 ID 및 외부 신뢰 last_sequence 주입/조회 추가. 새 인스턴스 기본 정지 유지. Python 3.13.5 Linux에서 기존 8개 및 신규 4개 모두 통과(12/12, 0.001s), compileall 성공. physical_io.py만 포함한 부분 wheel 오프라인 빌드 2회 cmp 일치, 설치 경로 확인 후 12/12 재통과. SHA-256 5264c85fcde1af302b077e154114b2c79792000bf3c254815f00782af774bb40. 원격 Git blob 3개 일치 및 원본 보고서 재조회 성공. ENGINE 기준 4dbf447 유지, 해당 안전 runtime 채택 보류. 직접 Git 복제 DNS 실패, 전체 SDK CI 미확인, 실제 프로세스 재시작/인증 영속 저장/ROS 2/실장비/벤치마크 미완료. 기존 정수 ID와 호환성 변경(문자열 그대로 반환 필요). 다음: 체크포인트 연동, 별도 프로세스 복구 검증, ROS 2 모의 어댑터. Drive 공통 규칙 31번 유지 및 백업 659/현행 668 문단의 기존 659개 일치; 정식 배포본 미등록. 원본 보고서(명령/로그/해시 포함): https://github.com/3DPDKR/AI_OS/blob/1338d88b7ce5f3319a240c424e6a73871be8510c/nexion/SDK_REPORT_20261203.md
 코드 및 테스트: https://github.com/3DPDKR/AI_OS/commit/7722218f802f8bb7de923e737a4362e18bddcf34
 공통 규칙: [내부 원본 링크 생략]</pre></details>
-<details id="record-60"><summary>2026-12-02 · SDK · 피지컬 AI 모의 입출력 안전 게이트 · 기존 DB 기록</summary><pre class="research-source">요약: ENGINE 자율지능의 피지컬 AI 이식용 단일 장치 모의 입출력 계약을 독립 SDK에 구현했다. 실제 장비 연결·작동 없음.
+<details open id="record-60"><summary>2026-12-02 · SDK · 피지컬 AI 모의 입출력 안전 게이트 · 기존 DB 기록</summary><pre class="research-source">요약: ENGINE 자율지능의 피지컬 AI 이식용 단일 장치 모의 입출력 계약을 독립 SDK에 구현했다. 실제 장비 연결·작동 없음.
 실제 수행: SDK 기준 559f9c883e1c59c7c81d8f39a9f9ec02a1e157f9, ENGINE 기준 4dbf4473c0fb97bd3eaf75fb241e8edb92a1b897 확인. ENGINE 원본 2개 Git blob 해시 일치 확인. ENGINE 메모리 액추에이터에서 미래 시간, failed 상태, NaN 속도 제한의 3가지 결함 재현. 해당 runtime을 안전 모듈로 직접 채택하지 않음. SDK SimulationGate는 정상 상태/시간/순서/허용 속도/대상/피드백 일치 검증, 정지 래치, 명시적 재검토, 제한된 로그를 구현. 모의 행동 요청만 반환하며 executed=False.
 실행 검증: Linux Python 3.13.5에서 신규 테스트 모듈 구현 전 import 실패, 구현 후 python -m unittest discover -s tests -v 8/8 PASS (0.001s), compileall 성공. ENGINE TelemetryFrame + 평가 proposal + ActionCommand -&gt; SDK PROPOSED -&gt; ACKNOWLEDGED 단일 합성 통합 시험 통과. 실제 장비 명령 0건. 부분 Wheel 3092 bytes, 오프라인 빌드 2회 동일, 설치 후 8/8 PASS. SHA-256 f612b1f92bd23dd38c95a5696acacb1ecca28092006bc71621fbf907d923b753. 소스 SHA-256 707923771694948d16d2b8e0cfe02a0638f2afa89fe962189366506fa7d3a5d5; 테스트 SHA-256 467df3c699981534d76f63f6f63340e34ba7a157a9b584012936ea6ba1e206da. GitHub 커밋 및 원격 재조회 일치, 신규 파일 3개 238줄 추가, 기존 삭제 없음. CI 상태 없음.
 실패/미완료: 직접 clone DNS 실패, 전체 SDK 테스트 미실행, 성능 벤치마크·ROS 2·영속 복구·다중 장치·실제 장비 안전 승인 미완료. 부분 패키지 제품 배포 금지. KANG 규칙 31번 유지, 현재/백업 794/784개 문단 중 백업 784개 원문 모두 일치; 수정 불필요. 공용 SDK 등록 보류. 기존 RLS 및 접근 권한 변경 없음.
@@ -1000,11 +1000,11 @@ SDK https://github.com/3DPDKR/AI_OS/commit/ecf60a2544c4c42481c2c86f1a39946703441
 테스트: https://github.com/3DPDKR/AI_OS/blob/cdb950ff7246d54dbb2ba647e9ba75dcab066a07/nexion/tests/test_physical_io.py
 ENGINE 기준: https://github.com/3DPDKR/AI_OS/commit/4dbf4473c0fb97bd3eaf75fb241e8edb92a1b897
 공통 규칙: [내부 원본 링크 생략]</pre></details>
-<details id="record-61"><summary>2026-12-02 · 연구 · 원본 정보 유효기간 일치 비교 · 기존 DB 기록</summary><pre class="research-source">00:00 연구 트랙 / 08:00 통합 보고용. 12/1 원본 아카이브 manifest 31개 일치. 가상 중앙 원래/원본 timestamp TTL 보정/직접 공유 비교: 3/5/9노드, 동일 100시드, 4조건, 48틱, 3600회×2 로그 동일, TTL1/4 민감도 2400회 추가(총9600). 5노드 TTL2 상태 이상 오류 준비 700/700/400; 손실지연 정상 보류 22791/23590/21933. 보정이 오판을 줄이지 못한 반례, 직접 공유 메시지 96000 대 중앙 38400(2.5배). TTL1 보정 100 오류/14940 정상보류. 실제 합의·임무·학습·실물·전력 미검증. 클라우드 Linux Python3.13.5 AMD EPYC 9V74 5 논리 CPU, 5.872/5.544초 RSS 101588992/101601280 bytes. 사용자 PC 미실측. ENGINE 중앙 배정/규칙 판단 원본 확인 https://github.com/3DPDKR/AI_OS/commit/d7eed50535a621c5c44fccb26d9f45f483f314c9 ; SDK 손실 심사/회로차단 확인 https://github.com/3DPDKR/AI_OS/commit/559f9c883e1c59c7c81d8f39a9f9ec02a1e157f9 . PR 워크플로 조회 두 커밋 각각 0건, 전체 CI 미확인. SDK 통합 미실행; 센서-판정-안전-모의 요청-피드백-로그 인터페이스 초안 저장. 국영문 누적 논문·비공개 협력 초안 갱신, 기존 DOI 서지 확인, 원문 접근 실패, 신규 인용 없음. JAAMAS 공식 지침·비용 재확인. 공개 GitHub 변경 없음(비공개 유지), 공개 이슈 댓글0, 신청/철회 관측0, 비공개/삭제 기록 미확인. 관리자 MFA verified 0; 기존 RLS 변경 없음, 인증 미완료. 판단1/5 행동0/5(전체 개발률 아님). 다음: 고정 승인 임무 모의 직렬화 입력/판정/안전 보류/독립 피드백 시험. 실기 진입 전 PC 및 ROS2 모의 검증·별도 승인·안전 검증 필요. 기존 목표일 유지, 무예산, 외부 연락·게시·구매·실물 구동 없음. 원본 보고서/코드/로그/표/그림/국영문 원고: [내부 원본 링크 생략] (nexion/paper/experiment_20261202/report_ko.md, simulate.py, results/trace.jsonl, sensitivity.csv, interface_draft.md). 로컬 증거 커밋 025784aab047f87923058e2ba12614b08da12700 (GitHub 커밋 아님).</pre></details>
-<details id="record-62"><summary>2026-12-01 · 연구 · 가상 노드 상태 공유 비교 · 기존 DB 기록</summary><pre class="research-source">요약: 자율형 AI 판단 우선, 중앙 허브와 직접 공유 가상 노드 비교. 3/5/9개 노드 × 100시드 × 4조건 × 3방식 = 3,600회, 2회 반복 7,200회. CSV와 판단 로그 바이트 동일. 5노드 건강 이상 불량 노드-틱 5,575개 중 중앙 오류 준비 700, 직접 공유 400, 추가 두 벡터 확인 400; 정상 보류 각각 1,800/900/1,900. 통신 시도 38,400/96,000/96,000회. 손실·지연에서 추가 확인 정상 허용 77/24,000. 중앙 판정과 peer의 원본 정보 연령 예산이 달라 일반 우월성/합의·학습·실물 안전은 주장할 수 없음. 초기 tracemalloc 실행 시간초과, 완결된 재실행만 사용. 클라우드 Linux/Python 실행, 사용자 PC 미실측. 판단 1/5, 행동 0/5 유지. 11/30 원본 해시 16개 일치; 국·영문 원고, 12/1 목차·선행연구 비교표 초안 갱신; Olfati-Saber et al. DOI 10.1109/JPROC.2006.887293 서지·초록 확인, PDF 원문 미확인. 전체 CI 미확인, 공개 GitHub 변경·외부 연락·투고·구매 없음. 관리자 소유자 바인딩 1건, 검증된 MFA factor 0건, is_owner에 AAL2 조건 없음; 실제 MFA 인증 미완료, 정책 변경 없음. 다음: 중앙에도 원본 timestamp 전달 후 동일 freshness 비교. 12/4, 12/11 조건부 목표 유지.
+<details open id="record-61"><summary>2026-12-02 · 연구 · 원본 정보 유효기간 일치 비교 · 기존 DB 기록</summary><pre class="research-source">00:00 연구 트랙 / 08:00 통합 보고용. 12/1 원본 아카이브 manifest 31개 일치. 가상 중앙 원래/원본 timestamp TTL 보정/직접 공유 비교: 3/5/9노드, 동일 100시드, 4조건, 48틱, 3600회×2 로그 동일, TTL1/4 민감도 2400회 추가(총9600). 5노드 TTL2 상태 이상 오류 준비 700/700/400; 손실지연 정상 보류 22791/23590/21933. 보정이 오판을 줄이지 못한 반례, 직접 공유 메시지 96000 대 중앙 38400(2.5배). TTL1 보정 100 오류/14940 정상보류. 실제 합의·임무·학습·실물·전력 미검증. 클라우드 Linux Python3.13.5 AMD EPYC 9V74 5 논리 CPU, 5.872/5.544초 RSS 101588992/101601280 bytes. 사용자 PC 미실측. ENGINE 중앙 배정/규칙 판단 원본 확인 https://github.com/3DPDKR/AI_OS/commit/d7eed50535a621c5c44fccb26d9f45f483f314c9 ; SDK 손실 심사/회로차단 확인 https://github.com/3DPDKR/AI_OS/commit/559f9c883e1c59c7c81d8f39a9f9ec02a1e157f9 . PR 워크플로 조회 두 커밋 각각 0건, 전체 CI 미확인. SDK 통합 미실행; 센서-판정-안전-모의 요청-피드백-로그 인터페이스 초안 저장. 국영문 누적 논문·비공개 협력 초안 갱신, 기존 DOI 서지 확인, 원문 접근 실패, 신규 인용 없음. JAAMAS 공식 지침·비용 재확인. 공개 GitHub 변경 없음(비공개 유지), 공개 이슈 댓글0, 신청/철회 관측0, 비공개/삭제 기록 미확인. 관리자 MFA verified 0; 기존 RLS 변경 없음, 인증 미완료. 판단1/5 행동0/5(전체 개발률 아님). 다음: 고정 승인 임무 모의 직렬화 입력/판정/안전 보류/독립 피드백 시험. 실기 진입 전 PC 및 ROS2 모의 검증·별도 승인·안전 검증 필요. 기존 목표일 유지, 무예산, 외부 연락·게시·구매·실물 구동 없음. 원본 보고서/코드/로그/표/그림/국영문 원고: [내부 원본 링크 생략] (nexion/paper/experiment_20261202/report_ko.md, simulate.py, results/trace.jsonl, sensitivity.csv, interface_draft.md). 로컬 증거 커밋 025784aab047f87923058e2ba12614b08da12700 (GitHub 커밋 아님).</pre></details>
+<details open id="record-62"><summary>2026-12-01 · 연구 · 가상 노드 상태 공유 비교 · 기존 DB 기록</summary><pre class="research-source">요약: 자율형 AI 판단 우선, 중앙 허브와 직접 공유 가상 노드 비교. 3/5/9개 노드 × 100시드 × 4조건 × 3방식 = 3,600회, 2회 반복 7,200회. CSV와 판단 로그 바이트 동일. 5노드 건강 이상 불량 노드-틱 5,575개 중 중앙 오류 준비 700, 직접 공유 400, 추가 두 벡터 확인 400; 정상 보류 각각 1,800/900/1,900. 통신 시도 38,400/96,000/96,000회. 손실·지연에서 추가 확인 정상 허용 77/24,000. 중앙 판정과 peer의 원본 정보 연령 예산이 달라 일반 우월성/합의·학습·실물 안전은 주장할 수 없음. 초기 tracemalloc 실행 시간초과, 완결된 재실행만 사용. 클라우드 Linux/Python 실행, 사용자 PC 미실측. 판단 1/5, 행동 0/5 유지. 11/30 원본 해시 16개 일치; 국·영문 원고, 12/1 목차·선행연구 비교표 초안 갱신; Olfati-Saber et al. DOI 10.1109/JPROC.2006.887293 서지·초록 확인, PDF 원문 미확인. 전체 CI 미확인, 공개 GitHub 변경·외부 연락·투고·구매 없음. 관리자 소유자 바인딩 1건, 검증된 MFA factor 0건, is_owner에 AAL2 조건 없음; 실제 MFA 인증 미완료, 정책 변경 없음. 다음: 중앙에도 원본 timestamp 전달 후 동일 freshness 비교. 12/4, 12/11 조건부 목표 유지.
 비공개 원본 보고서·코드·로그·그림·논문 ZIP (Drive 접근 권한 그대로): [내부 원본 링크 생략] ; ZIP 내부 nexion/paper/experiment_20261201/report_ko.md, simulate.py, results/trace.jsonl, trials.csv, environment.json.
 ENGINE 확인 커밋 https://github.com/3DPDKR/AI_OS/commit/d7eed50535a621c5c44fccb26d9f45f483f314c9 ; SDK 확인 커밋 https://github.com/3DPDKR/AI_OS/commit/559f9c883e1c59c7c81d8f39a9f9ec02a1e157f9 . SHA256 trace b766857fff5362aa1c612a395335ee3e0c5aa826099c653c724f7d44316212c3.</pre></details>
-<details id="record-63"><summary>2026-11-30 · SDK · 상태 저장 안정성 개선 · 기존 DB 기록</summary><pre class="research-source">일일 SDK 보고에 기록된 결과 요약
+<details open id="record-63"><summary>2026-11-30 · SDK · 상태 저장 안정성 개선 · 기존 DB 기록</summary><pre class="research-source">일일 SDK 보고에 기록된 결과 요약
 
 진행: POSIX에서 상태 파일 교체 후 상위 디렉터리 동기화 및 동기화 실패 처리 추가.
 검증: 보고서 기준 체크포인트 관련 16/16 테스트 통과 및 부분 Wheel 설치 검증. 전체 SDK 통합 시험 통과를 의미하지 않습니다. 이력 정리 시 재실행하지 않았습니다.
@@ -1020,7 +1020,7 @@ SDK 개발 이력 (2026-11-30, 한국시간)
 
 SDK: synchronize checkpoint parent directory on POSIX and report uncertain durability
 https://github.com/3DPDKR/AI_OS/commit/559f9c883e1c59c7c81d8f39a9f9ec02a1e157f9</pre></details>
-<details id="record-64"><summary>2026-11-30 · 연구 · 통신 단절·정보 지연 비교시험 · 기존 DB 기록</summary><pre class="research-source">일일 연구 보고에 기록된 결과 요약
+<details open id="record-64"><summary>2026-11-30 · 연구 · 통신 단절·정보 지연 비교시험 · 기존 DB 기록</summary><pre class="research-source">일일 연구 보고에 기록된 결과 요약
 
 진행: 독립 가상 모형에서 정보 유효기간(TTL)과 복구 확인 절차를 비교했습니다.
 결과: 보고서 기준 5,600회 모의시험. TTL 2틱 적용 시 통신 단절 중 잘못된 정보 수용이 1,139에서 200으로 감소했습니다. 추가 복구 확인은 이번 조건에서 더 개선하지 못했습니다.
@@ -1034,7 +1034,7 @@ https://github.com/3DPDKR/AI_OS/commit/559f9c883e1c59c7c81d8f39a9f9ec02a1e157f9<
 [내부 원본 링크 생략]
 연구 문서 폴더:
 [내부 원본 링크 생략]</pre></details>
-<details id="record-65"><summary>2026-11-29 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-29, 한국시간)
+<details open id="record-65"><summary>2026-11-29 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-29, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 2건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1043,7 +1043,7 @@ https://github.com/3DPDKR/AI_OS/commit/81d910fd264292dc3c3a9142ff38286eb33a5758
 
 SDK: authenticate checkpoint state with optional HMAC and reject duplicate JSON members
 https://github.com/3DPDKR/AI_OS/commit/eef0f6469aaf54ef6a6da2887247be9f39acd291</pre></details>
-<details id="record-66"><summary>2026-11-28 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-28, 한국시간)
+<details open id="record-66"><summary>2026-11-28 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-28, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 2건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1052,7 +1052,7 @@ https://github.com/3DPDKR/AI_OS/commit/44f80abe4b124890885b584001b4c8aedc7213bb
 
 SDK: persist bounded adaptation and circuit breaker checkpoints
 https://github.com/3DPDKR/AI_OS/commit/680fd95e041dc23aa972a22fc13e9d86cc27666b</pre></details>
-<details id="record-67"><summary>2026-11-28 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-28, 한국시간)
+<details open id="record-67"><summary>2026-11-28 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-28, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 9건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1082,7 +1082,7 @@ https://github.com/3DPDKR/AI_OS/commit/63fc0cd7dc92f00fc94cad3537533262de386340
 
 docs: document NEXION collaboration environment and privacy boundaries
 https://github.com/3DPDKR/AI_OS/commit/304ba3c89e3b15832f4776b73c77f4727d45b767</pre></details>
-<details id="record-68"><summary>2026-11-27 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-27, 한국시간)
+<details open id="record-68"><summary>2026-11-27 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-27, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 2건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1091,7 +1091,7 @@ https://github.com/3DPDKR/AI_OS/commit/afe0d7ad5d1d47a4fce09d70e32c14cef7a839cc
 
 SDK: validate screening inputs and prevent overflow in paired mean gain
 https://github.com/3DPDKR/AI_OS/commit/aaaf986249691c07ea5e5a64ee81b12bf67348da</pre></details>
-<details id="record-69"><summary>2026-11-27 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-27, 한국시간)
+<details open id="record-69"><summary>2026-11-27 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-27, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 4건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1106,7 +1106,7 @@ https://github.com/3DPDKR/AI_OS/commit/31ac81dc7847e3f18980ea4d704c3c987e5a55e2
 
 NEXION: test 3-axis leg IK and static joint load projections (2026-11-27)
 https://github.com/3DPDKR/AI_OS/commit/163d468da054c7c010257b74feaa9faa5ca10536</pre></details>
-<details id="record-70"><summary>2026-11-26 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-26, 한국시간)
+<details open id="record-70"><summary>2026-11-26 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-26, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 1건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1114,7 +1114,7 @@ SDK: normalize numeric policy bounds and reject underflow
 
 Regression tests: 15/15 adaptive tests on Python 3.13.5; new tests expose 4 failures and 8 subtest errors on baseline.
 https://github.com/3DPDKR/AI_OS/commit/c0e0610a6dcf788abd0b7ef7e4292f7d67b93ccc</pre></details>
-<details id="record-71"><summary>2026-11-26 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-26, 한국시간)
+<details open id="record-71"><summary>2026-11-26 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-26, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 4건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1129,13 +1129,13 @@ https://github.com/3DPDKR/AI_OS/commit/d3fe00698d8397846eb1f82662e9099961872361
 
 Research: verify static tripod reaction loads and hip moments offline
 https://github.com/3DPDKR/AI_OS/commit/061af7e65b159b9c2886c667442f65b3e2b3d71b</pre></details>
-<details id="record-72"><summary>2026-11-25 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-25, 한국시간)
+<details open id="record-72"><summary>2026-11-25 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-25, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 1건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
 SDK: validate adaptive policy and paired loss inputs atomically
 https://github.com/3DPDKR/AI_OS/commit/1740337d346f02d734dfa4d6b95f251b9f080559</pre></details>
-<details id="record-73"><summary>2026-11-25 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-25, 한국시간)
+<details open id="record-73"><summary>2026-11-25 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-25, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 4건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1150,7 +1150,7 @@ https://github.com/3DPDKR/AI_OS/commit/575edbb511fd29989bd1ad114375987bacfc4ccb
 
 NEXION: test static land locomotion feasibility envelope offline
 https://github.com/3DPDKR/AI_OS/commit/2c79ee5993d581f3a966f4ac160e65eaf3112ada</pre></details>
-<details id="record-74"><summary>2026-11-24 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-24, 한국시간)
+<details open id="record-74"><summary>2026-11-24 · SDK · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">SDK 개발 이력 (2026-11-24, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 9건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1180,7 +1180,7 @@ https://github.com/3DPDKR/AI_OS/commit/8fbf639bb9f681394364b8514bb653622d724fd7
 
 Add experimental NEXION SDK: nexion/pyproject.toml
 https://github.com/3DPDKR/AI_OS/commit/cfd66f27d9054ab1586383bdf8c3c76cd2a751a2</pre></details>
-<details id="record-75"><summary>2026-11-24 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-24, 한국시간)
+<details open id="record-75"><summary>2026-11-24 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-24, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 9건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1210,7 +1210,7 @@ https://github.com/3DPDKR/AI_OS/commit/5745799d4a30f65abe9ece93ab2b66f662fd9559
 
 nexion: add v0.3.4 offline custodian review custodian_review.py
 https://github.com/3DPDKR/AI_OS/commit/3ed5ac0930ab4fb36641cafbbd9d79795da84703</pre></details>
-<details id="record-76"><summary>2026-11-23 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-23, 한국시간)
+<details open id="record-76"><summary>2026-11-23 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-23, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 3건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1222,13 +1222,13 @@ https://github.com/3DPDKR/AI_OS/commit/1aa74563504c414d16c0e4637e98ed2bf4d7844e
 
 nexion: add joint-rollback indistinguishability regression tests (v0.3.3)
 https://github.com/3DPDKR/AI_OS/commit/2ff1220003c3955301d0ea6b25ffc92d8924ddb9</pre></details>
-<details id="record-77"><summary>2026-11-22 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-22, 한국시간)
+<details open id="record-77"><summary>2026-11-22 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-22, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 1건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
 nexion: simulate authenticated high-water replay detection (v0.3.2)
 https://github.com/3DPDKR/AI_OS/commit/7eb2c7e891ee97a96aaa9b5380fb1e57b39007ab</pre></details>
-<details id="record-78"><summary>2026-11-21 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-21, 한국시간)
+<details open id="record-78"><summary>2026-11-21 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-21, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 5건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1246,7 +1246,7 @@ https://github.com/3DPDKR/AI_OS/commit/76e34ab2b775ec9523da4c726a84447a51f26a9c
 
 nexion: restore evidence triage module to importable Python package
 https://github.com/3DPDKR/AI_OS/commit/4d5a57e9928372e2b6f39e41752fb7181e424e97</pre></details>
-<details id="record-79"><summary>2026-11-20 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-20, 한국시간)
+<details open id="record-79"><summary>2026-11-20 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-20, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 4건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1261,13 +1261,13 @@ https://github.com/3DPDKR/AI_OS/commit/5d907a2ba3e7ef7c8261fdfad2ea6aaa26b18026
 
 nexion: add read-only authenticated-evidence triage (v0.3.0)
 https://github.com/3DPDKR/AI_OS/commit/a8717d957f8eb6168c2a00b6dd9101138c3cc575</pre></details>
-<details id="record-80"><summary>2026-11-19 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-19, 한국시간)
+<details open id="record-80"><summary>2026-11-19 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-19, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 1건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
 nexion: test cross-DB crash windows and document fail-closed recovery gaps (v0.2.9)
 https://github.com/3DPDKR/AI_OS/commit/2b2d26e174a0f24a07a3db71be5dd8b9bb681e60</pre></details>
-<details id="record-81"><summary>2026-11-18 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-18, 한국시간)
+<details open id="record-81"><summary>2026-11-18 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-18, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 5건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1285,13 +1285,13 @@ https://github.com/3DPDKR/AI_OS/commit/c240f32266d0ef7e9960590af41dc4b321fa3930
 
 nexion: invalidate recovery approvals on audit changes and fail closed on late check
 https://github.com/3DPDKR/AI_OS/commit/f65b7a27f6df4c01f1de756baad87b678dbc6cca</pre></details>
-<details id="record-82"><summary>2026-11-17 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-17, 한국시간)
+<details open id="record-82"><summary>2026-11-17 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-17, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 1건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
 NEXION v0.2.7: model read-only, fail-closed recovery approval workflow
 https://github.com/3DPDKR/AI_OS/commit/4ea14d51f1c9e0d48422c8c8b829c4bcac38b33e</pre></details>
-<details id="record-83"><summary>2026-11-16 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-16, 한국시간)
+<details open id="record-83"><summary>2026-11-16 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-16, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 8건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1318,7 +1318,7 @@ https://github.com/3DPDKR/AI_OS/commit/da4a4594d033d0d75981bcb7ef02f39ddd93ba47
 
 NEXION: classify authority-journal divergences without auto-repair
 https://github.com/3DPDKR/AI_OS/commit/0bffb583c4da247b46b681d89ea7c76462271e79</pre></details>
-<details id="record-84"><summary>2026-11-15 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-15, 한국시간)
+<details open id="record-84"><summary>2026-11-15 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-15, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 7건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1342,7 +1342,7 @@ https://github.com/3DPDKR/AI_OS/commit/0d5d136cb8e03645bfac274d13b61f116fa47574
 
 NEXION v0.2.5: add opt-in independently keyed journal integrity anchor and tests
 https://github.com/3DPDKR/AI_OS/commit/3ba41d413e02cfc2b9c716e3b29f4bfd479bd35b</pre></details>
-<details id="record-85"><summary>2026-11-14 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-14, 한국시간)
+<details open id="record-85"><summary>2026-11-14 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-14, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 9건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1372,7 +1372,7 @@ https://github.com/3DPDKR/AI_OS/commit/fe0f26a41996246ce4c5cb7424cd0b0d3e40c300
 
 NEXION: durable offline revocation journal with fail-closed integrity checks
 https://github.com/3DPDKR/AI_OS/commit/db04449bf94aef4c2e418eb79b23cd2d96013f1c</pre></details>
-<details id="record-86"><summary>2026-11-13 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-13, 한국시간)
+<details open id="record-86"><summary>2026-11-13 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-13, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 6건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1393,7 +1393,7 @@ https://github.com/3DPDKR/AI_OS/commit/75b3734886a7c65e70557f287bcbddb0d2263c05
 
 NEXION v0.2.3: serialize consent checks and SQLite writes atomically
 https://github.com/3DPDKR/AI_OS/commit/8e68244487dfa046e12dc464e485080cb049da8f</pre></details>
-<details id="record-87"><summary>2026-11-12 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-12, 한국시간)
+<details open id="record-87"><summary>2026-11-12 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-12, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 6건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1414,7 +1414,7 @@ https://github.com/3DPDKR/AI_OS/commit/04158d4fc0af07ef63b7edc3981fd41f5c7c01a3
 
 NEXION: fix multiple participant withdrawals violating credential uniqueness
 https://github.com/3DPDKR/AI_OS/commit/7783c1bf068fbdaa9f8b4da3bc2a086d55910ea5</pre></details>
-<details id="record-88"><summary>2026-11-11 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-11, 한국시간)
+<details open id="record-88"><summary>2026-11-11 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-11, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 3건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
@@ -1426,7 +1426,7 @@ https://github.com/3DPDKR/AI_OS/commit/5bb31c3a14154341093fa1763f7ef6f037a31ba2
 
 NEXION: add bounded opt-in offline store-and-forward relay simulator
 https://github.com/3DPDKR/AI_OS/commit/ff95e581a039bc4133a12fa19dad293498359407</pre></details>
-<details id="record-89"><summary>2026-11-10 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-10, 한국시간)
+<details open id="record-89"><summary>2026-11-10 · 연구 · 개발 변경 기록 · 기존 DB 기록</summary><pre class="research-source">연구 개발 이력 (2026-11-10, 한국시간)
 
 확인 근거: GitHub에 저장된 변경 기록 11건. 아래 내용은 커밋 기록 요약이며, 이력 정리 과정에서 테스트를 재실행한 결과는 아닙니다.
 
