@@ -1,4 +1,26 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="NEXION 검증 결과"><title>검증 결과 | NEXION</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/research.css"><link rel="stylesheet" href="../assets/page-navigation.css"></head><body><a class="skip-link" href="#main">본문으로 이동</a><header class="page-header"><a class="brand" href="/AI_OS/"><span class="brand-mark">N</span><span>NEXION</span></a><nav class="page-navigation" aria-label="연구 페이지"><a href="/AI_OS/">홈</a><a  href="/AI_OS/research/process.html">연구 과정</a><a aria-current="page" href="/AI_OS/research/results.html">검증 결과</a><a  href="/AI_OS/research/downloads.html">SDK 다운로드</a><a href="/AI_OS/#account">계정</a></nav></header><main id="main" class="detail-page"><h1>검증 결과</h1><p class="lead">공개된 실험의 수치·그래프·재현 근거와 실패·한계를 확인합니다. 연구용 모의시험 결과이며 현장 실증 결과와 구분합니다.</p><!-- latest-research-status:start -->
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="NEXION 검증 결과"><title>검증 결과 | NEXION</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/research.css"><link rel="stylesheet" href="../assets/page-navigation.css"></head><body><a class="skip-link" href="#main">본문으로 이동</a><header class="page-header"><a class="brand" href="/AI_OS/"><span class="brand-mark">N</span><span>NEXION</span></a><nav class="page-navigation" aria-label="연구 페이지"><a href="/AI_OS/">홈</a><a  href="/AI_OS/research/process.html">연구 과정</a><a aria-current="page" href="/AI_OS/research/results.html">검증 결과</a><a  href="/AI_OS/research/downloads.html">SDK 다운로드</a><a href="/AI_OS/#account">계정</a></nav></header><main id="main" class="detail-page"><h1>검증 결과</h1><p class="lead">공개된 실험의 수치·그래프·재현 근거와 실패·한계를 확인합니다. 연구용 모의시험 결과이며 현장 실증 결과와 구분합니다.</p><!-- research-progress-summary:start -->
+<section class="card nexion-delta-results" data-range="2026-12-20..2026-12-29" aria-labelledby="researchProgressResults">
+<h2 id="researchProgressResults">확보된 성과와 보완 과제 · 2026-12-29</h2>
+<p><strong>검증 범위:</strong> 원본 연구 보고서와 공개 기록을 대조한 요약입니다. 합성·모의 및 Linux x86-64 내부 결과이며, 이번 문서 갱신에서 학습·시험 로그를 독립 재실행하지 않았습니다.</p>
+<h3>통과·확보한 기준</h3>
+<ul>
+<li><strong>CORE SDK:</strong> 소스 456/456건·설치본 452/452건, 각각 154개 하위 시험, replay 3/3 통과. 설치본 24모듈 바이트 일치 및 720개 검출 결과·2,160회 판단 일치(12/29 보고). 기능·재현 검증이며 인식 성능과 물리 안전성의 통과를 뜻하지 않습니다.</li>
+<li><strong>TinyDetector 연구 기준:</strong> 전체 합성 데이터 912프레임 중 시험 240프레임에서 mAP@0.5 74.82%(고정 OpenCV 1.45%), 정밀도 75.66%, 재현율 76.22%. 재검출 73건 중 기존 ID 유지 64건(87.67%), CPU 추론 중앙값 1.247ms(12/27). 동일 생성기·단일 학습 시드이며 Pi·실제 카메라 성능이 아닙니다. 동결 모델의 SDK 리플레이 연결은 12/29 보고서에서 확인했습니다.</li>
+</ul>
+<h3>부분 개선과 동반 비용</h3>
+<div class="table-wrap"><table><caption>각 행의 동일 시험 안에서만 비교합니다. 12/28과 12/29의 신규 시퀀스는 서로 다릅니다.</caption><thead><tr><th scope="col">시험</th><th scope="col">확인한 개선</th><th scope="col">동반 악화·판정</th></tr></thead><tbody>
+<tr><th scope="row">12/22 SDK 이중 관측 · 800건</th><td>충돌 57→19건, 7.125%→2.375%</td><td>완료 589→550건. 기본 정책 유지</td></tr>
+<tr><th scope="row">12/26 ENGINE 시간 기억 · 공통 오류 3,000건</th><td>충돌 662→380건, 충돌률 −9.40%p</td><td>완료 2,119→2,016건(−3.43%p). 후보 채택 보류</td></tr>
+<tr><th scope="row">12/28 ENGINE 흐림 증강 · 강한 흐림 240프레임</th><td>재현율 60.19%→64.94%(+4.75%p)</td><td>FP 268→382건, 회귀 mAP50 74.82%→69.29%. 후보 기각</td></tr>
+<tr><th scope="row">12/29 ENGINE 어려운 배경 학습 · 강한 흐림 240프레임</th><td>전일 모델 대비 FP 476→306건(−35.71%), 정밀도 52.96%→63.40%</td><td>12/27 기준 대비 회귀 mAP50 74.82%→66.02%, 강한 흐림 ID 변경 18→22. 후보 기각</td></tr>
+<tr><th scope="row">12/29 SDK 확정 기억 · 720이벤트</th><td>전일 외관 기억 대비 오선택 32→31건</td><td>정확 선택 283→275건, 보류 405→414건. 기존 신규 오선택 5건 잔존. 후보 기각</td></tr>
+</tbody></table></div>
+<h3>남은 검증과 배포 상태</h3>
+<p>카메라 6DoF 위치·절대 거리, AprilTag 실측, 실제 영상 일반화, 실제 로봇·ROS 2·ARM64/Pi·Windows 전체 회귀 및 SDK 메모리 실측은 NOT_RUN / PENDING입니다. 새 승인 ZIP과 배포 권리가 확인되지 않아 공개 ENGINE v0.3.0·CORE SDK v0.2.0을 유지합니다.</p>
+<p>근거: NEXION_research_report_20261226.md, NEXION_research_report_20261227.md, NEXION_REPORT_20261228.md, NEXION_ENGINE_REPORT_20261229.md, SDK_REPORT_20261229.md 및 <a href="process.html#research-2026-12-22">12/22 공개 시험 기록</a>. 연구 보고서 원문은 아래 공개 자료실에서 확인할 수 있습니다. 신규 모델 가중치·원시 로그 ZIP의 배포 승인을 뜻하지 않습니다.</p>
+</section>
+<!-- research-progress-summary:end -->
+<!-- latest-research-status:start -->
 <section class="visual-results" aria-labelledby="latestVerificationHeading"><h2 id="latestVerificationHeading">최신 검증 · <time datetime="2026-12-29">2026-12-29</time></h2><div class="archive-list">
 <article class="card"><div class="tag">ENGINE · 합성 이동 영상</div><h3>어려운 배경 학습 후보 기각</h3><p>합성 학습 영상 576장, 18 epoch으로 어려운 배경 사례를 강조한 CNN 후보를 학습했습니다. 동일 720프레임에서 3개 모델의 2,160회 추론을 비교했습니다. 전일 후보 대비 강한 흐림 오검출은 476 → 306건(35.71% 감소), 재현율 56.72% → 56.08%였으나 기존 회귀 mAP@0.5는 69.29% → 66.02%(기준 모델 74.82%)로 낮아졌고 객체 ID 변경도 증가했습니다. 신규 후보를 기각하고 12월 27일 기준 모델을 유지합니다. 동일 합성 생성기·단일 학습 시드의 결과이며 실제 영상 일반화·거리·폐루프 주행은 미검증입니다.</p></article>
 <article class="card"><div class="tag">CORE SDK · 내부 검증</div><h3>확정 기억과 잠정 재인식 분리 후보 기각</h3><p>기존 CNN의 합성 영상 720프레임으로 위치·외관·확정 기억 3정책(2,160회 판단)을 비교했습니다. 전일 외관 기억 대비 확정 기억 후보는 정확 선택 283 → 275건, 오선택 32 → 31건, 보류 405 → 414건, 추적 상실 166 → 176건(보류의 부분집합)이었습니다. 정확 선택 감소로 후보를 기각하고 기존 정책을 유지합니다. 소스 456건, 설치본 452건 및 각 154개 하위 시험 통과, 소스·설치본 판단 2,160건 일치를 보고했습니다. 당일 신규 ENGINE 모델 통합, 실제 영상, Raspberry Pi·ROS 2·실물 주행은 미검증입니다.</p></article>
@@ -108,4 +130,4 @@
           <article class="card"><div class="tag">2026-11-28 · ENGINE / SDK</div><h3>연구 기반과 포털 구축 상태</h3><p>ENGINE과 CORE SDK 실험 브랜치, 연구 정책, 논문 계획 및 제한 자료 승인 체계를 정리했습니다. 자동 배포, 실제 제품 적용, 전체 CI와 관리자 MFA 종단 검증은 완료로 보지 않습니다.</p><a class="text-link" href="/AI_OS/research/2026-11-28.html">구축 상태와 검증 범위 보기</a></article>
         </div>
         <p><a class="button ghost archive-button" href="/AI_OS/research/">날짜별 공개 연구 전체 보기</a></p>
-      </div></main><footer><span>NEXION · 3DPDKR</span><a href="/AI_OS/">홈으로</a></footer></body></html>
+      </div><section class="card"><h2>연구 원문 공개 자료실</h2><p>보고서와 기존 연구 DB 기록 89건을 로그인 없이 열람합니다.</p><a class="button primary" href="archive.html">연구 원문 보기</a> <a class="button ghost" href="../admin.html">공개 운영 센터</a></section></main><footer><span>NEXION · 3DPDKR</span><a href="/AI_OS/">홈으로</a></footer></body></html>
