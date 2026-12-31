@@ -1,6 +1,15 @@
 <!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="NEXION 검증 결과"><title>검증 결과 | NEXION</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/research.css"><link rel="stylesheet" href="../assets/page-navigation.css"></head><body><a class="skip-link" href="#main">본문으로 이동</a><header class="page-header"><a class="brand" href="/AI_OS/"><span class="brand-mark">N</span><span>NEXION</span></a><nav class="page-navigation" aria-label="연구 페이지"><a href="/AI_OS/">홈</a><a  href="/AI_OS/research/process.html">연구 과정</a><a aria-current="page" href="/AI_OS/research/results.html">검증 결과</a><a  href="/AI_OS/research/downloads.html">SDK 다운로드</a><a href="/AI_OS/#account">계정</a></nav></header><main id="main" class="detail-page"><h1>검증 결과</h1><p class="lead">공개된 실험의 수치·그래프·재현 근거와 실패·한계를 확인합니다. 연구용 모의시험 결과이며 현장 실증 결과와 구분합니다.</p><!-- research-progress-summary:start -->
-<section class="card nexion-delta-results" data-range="2026-12-20..2026-12-29" aria-labelledby="researchProgressResults">
-<h2 id="researchProgressResults">확보된 성과와 보완 과제 · 2026-12-29</h2>
+<section class="card nexion-delta-results" data-range="2026-12-20..2027-01-01" data-base-commit="6be470981f5946a71c1abe5bf18b093b0e085648" aria-labelledby="researchProgressResults">
+<h2 id="researchProgressResults">추가 검증 결과: 통과 기준 및 보완 과제 (2026-12-20~2027-01-01)</h2>
+<p class="muted">제공된 연구 요약에 따른 합성·모의 및 Linux 내부 결과입니다. 이번 문서 갱신에서 학습·시험을 독립 재실행하지 않았습니다.</p>
+<ul>
+<li><strong>확보된 통과 기준 (합성·Linux 내부):</strong> CORE SDK는 01/01 기준 소스 469/469건·설치본 465/465건(+154 subtests, replay 3/3, wheel 바이트 일치, 8,640판단 일치)을 통과했습니다. ENGINE은 12/27 2D 합성 다중 클래스 검출 데이터 전체 912프레임 중 시험 240프레임에서 CNN <code>mAP@0.5</code> 74.82%(OpenCV 1.45%), precision 75.66%, recall 76.22%, 재검출 ID 유지 87.67%를 달성했습니다.</li>
+<li><strong>효과가 확인된 부분 개선 지표:</strong> 이중 관측 충돌률 7.125%→2.375%(12/22), 시간 기억 공통 오류 충돌 -9.40%p(12/26), 어려운 배경 학습 강한 흐림 FP -35.71%(12/29), 12/31 GIoU 미세조정 mAP 회복에 이어, 01/01 ENGINE 품질 기반 보정은 전 구간 Brier 점오차 감소(새 영상 0.137925→0.130267), SDK <code>AxisConsistencyTracker</code>는 오선택 50→41(-9건, 신규 오선택 0건)을 확인했습니다.</li>
+<li><strong>승격 보류 사유 및 경계:</strong> 01/01 ENGINE 확률 보정은 시퀀스 bootstrap 95% CI가 모두 0을 포함해 채택을 보류했고, SDK <code>AxisConsistencyTracker</code>는 정확 567→514(-3.6806%p) 하락으로 행동 승격을 보류했습니다. 실제 로봇·ROS 2·Windows 전체 회귀 및 AprilTag 6DoF 정밀도는 <code>NOT_RUN</code>이며, 기존 <code>ENGINE v0.3.0</code> 및 <code>CORE SDK v0.2.0</code>을 유지합니다.</li>
+</ul>
+</section>
+<section class="card" data-range="2026-12-20..2026-12-29" aria-labelledby="researchProgressResultsArchive">
+<h2 id="researchProgressResultsArchive">확보된 성과와 보완 과제 · 2026-12-29</h2>
 <p><strong>검증 범위:</strong> 원본 연구 보고서와 공개 기록을 대조한 요약입니다. 합성·모의 및 Linux x86-64 내부 결과이며, 이번 문서 갱신에서 학습·시험 로그를 독립 재실행하지 않았습니다.</p>
 <h3>통과·확보한 기준</h3>
 <ul>
